@@ -1,10 +1,19 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var imageVisParam = {"opacity":1,"bands":["NDVI"],"min":-1,"max":1,"palette":["0000ff","ffffff","008000"]};
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Define a region of interest (ROI) for visualization (e.g., Sacramento)
-var roi = ee.Geometry.Point([-121.4944, 38.5781]);
+var roi = ee.Geometry.Point([-117.1611, 32.7157]);
 // Load a Landsat 8 image from 2020
+//Notes: the date changed for different verisons of the map
 var image = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
     .filterBounds(roi)
-    .filterDate('2020-01-01', '2020-12-31')
+    .filterDate('2025-01-01', '2025-12-31')
     .median();  // Take the median image for the year
 // Visualize the image (true color)
 Map.centerObject(roi, 10);  // Center the map on ROI
-Map.addLayer(image, {bands: ['B4', 'B3', 'B2'], min: 0, max: 0.3}, 'Landsat 8 (True Color)');
+Map.addLayer(image, {bands: ['B6', 'B5', 'B4'], min: 0, max: 0.3}, 'Landsat 8 (True Color)');
+
+// Calculate NDVI
+var ndvi = image.normalizedDifference(['B5', 'B4']).rename('NDVI');
+// Visualize NDVI (use a color palette from red to green)
+Map.addLayer(ndvi, {min: -0.5, max: 1, palette: ['blue', 'white', 'green']}, 'NDVI');

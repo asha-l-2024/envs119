@@ -1,5 +1,6 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var imageVisParam = {"opacity":1,"bands":["NDVI"],"min":-1,"max":1,"palette":["0000ff","ffffff","008000"]};
+var imageVisParam = {"opacity":1,"bands":["NDVI"],"min":-1,"max":1,"palette":["0000ff","ffffff","008000"]},
+    geometry = /* color: #d63000 */ee.Geometry.MultiPoint();
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Define a region of interest (ROI) for visualization (e.g., Sacramento)
 var roi = ee.Geometry.Point([-122.0363, 37.3688]);
@@ -20,7 +21,7 @@ Map.addLayer(ndvi, {min: -0.5, max: 1, palette: ['blue', 'white', 'green']}, 'ND
 // Create time series for NDVI
 var timeSeries = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
     .filterBounds(roi)
-    .filterDate('2015-01-01', '2020-12-31')
+    .filterDate('2020-01-01', '2025-12-31')
     .map(function(image) {
         // Calculate NDVI and add system:time_start as a property
         var ndvi = image.normalizedDifference(['B5', 'B4']).rename('NDVI');
@@ -29,7 +30,7 @@ var timeSeries = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
     .select('NDVI');
 
 
-// Create a time series chart
+// Create a chart for all available years (Sunnyvale)
 var chart = ui.Chart.image.series({
   imageCollection: timeSeries,
   region: roi,
@@ -39,68 +40,4 @@ var chart = ui.Chart.image.series({
 
 print(chart);
 
-//Single Image Export
-Export.image.toDrive({
-  image: ndvi,
-  description: 'NDVI_Export',
-  scale: 30,
-  region: roi
-});
-
-//Export Median
-var ndvi2025 = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
-  .filterBounds(roi)
-  .filterDate('2025-01-01', '2025-12-31')
-  .map(function(img) {
-    return img.normalizedDifference(['B5','B4']).rename('NDVI');
-  })
-  .median();
-
-Export.image.toDrive({
-  image: ndvi2025,
-  description: 'NDVI_2025_Median',
-  scale: 30,
-  region: roi.buffer(5000)
-});
-
-//Export dates of entire range
-var ndviAllRange = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
-  .filterBounds(roi)
-  .filterDate('2013-01-01', '2026-04-02')
-  .map(function(img) {
-    return img.normalizedDifference(['B5','B4']).rename('NDVI');
-  })
-  .mean();
-
-Export.image.toDrive({
-  image: ndviAllRange,
-  description: 'NDVI_Mean_AllRange',
-  scale: 30,
-  region: roi.buffer(5000)
-});
-
-
-// Create a time series chart
-var ndviAllRange = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
-  .filterBounds(roi)
-  .filterDate('2013-01-01', '2025-12-31')
-  .map(function(img) {
-    var ndvi = img.normalizedDifference(['B5','B4']).rename('NDVI');
-    
-    return ndvi.copyProperties(img, ['system:time_start']);
-  });
-var chart = ui.Chart.image.series({
-  imageCollection: ndviAllRange,
-  region: roi,
-  reducer: ee.Reducer.mean(),
-  scale: 30
-}).setOptions({
-  title: 'NDVI Time Series',
-  vAxis: {title: 'NDVI'},
-  hAxis: {title: 'Date'}
-});
-
-print(chart);
-
-//Answering the 7 questions
-
+// Create a chart for all available years (NYC)

@@ -21,7 +21,7 @@ Map.addLayer(ndvi, {min: -0.5, max: 1, palette: ['blue', 'white', 'green']}, 'ND
 // Create time series for NDVI
 var timeSeries = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
     .filterBounds(roi)
-    .filterDate('2020-01-01', '2025-12-31')
+    .filterDate('2013-01-01', '2026-04-02')
     .map(function(image) {
         // Calculate NDVI and add system:time_start as a property
         var ndvi = image.normalizedDifference(['B5', 'B4']).rename('NDVI');
@@ -40,4 +40,32 @@ var chart = ui.Chart.image.series({
 
 print(chart);
 
+Export.image.toDrive({
+  image: ndvi,
+  description: 'NDVI_Export',
+  scale: 30,
+  region: roi
+});
+
 // Create a chart for all available years (NYC)
+
+var nyc = ee.Geometry.Point([-74.0060, 40.7128]);
+
+Map.centerObject(nyc, 10);
+
+var ndviTimeSeriesNYC = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
+  .filterBounds(nyc)
+  .filterDate('2013-01-01', '2025-12-31')
+  .map(function(img) {
+    var ndvi = img.normalizedDifference(['B5','B4']).rename('NDVI');
+    return ndvi.copyProperties(img, ['system:time_start']);
+  });
+
+var chartNYC = ui.Chart.image.series({
+  imageCollection: ndviTimeSeriesNYC,
+  region: nyc,
+  reducer: ee.Reducer.mean(),
+  scale: 30
+}).setChartType('LineChart');
+
+print(chartNYC);

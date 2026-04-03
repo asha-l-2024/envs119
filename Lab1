@@ -78,3 +78,29 @@ Export.image.toDrive({
   scale: 30,
   region: roi.buffer(5000)
 });
+
+
+// Create a time series chart
+var ndviAllRange = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
+  .filterBounds(roi)
+  .filterDate('2013-01-01', '2025-12-31')
+  .map(function(img) {
+    var ndvi = img.normalizedDifference(['B5','B4']).rename('NDVI');
+    
+    return ndvi.copyProperties(img, ['system:time_start']);
+  });
+var chart = ui.Chart.image.series({
+  imageCollection: ndviAllRange,
+  region: roi,
+  reducer: ee.Reducer.mean(),
+  scale: 30
+}).setOptions({
+  title: 'NDVI Time Series',
+  vAxis: {title: 'NDVI'},
+  hAxis: {title: 'Date'}
+});
+
+print(chart);
+
+//Answering the 7 questions
+

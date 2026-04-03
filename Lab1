@@ -61,7 +61,8 @@ var ndvi2025 = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
 var mean2025 = ndvi2025.mean();
 
 var median2025 = ndvi2025.median();
-// Export MEAN
+
+//Exporting mean sunnyvale 2025
 Export.image.toDrive({
   image: mean2025,
   description: 'NDVI_Mean_2025_Sunnyvale',
@@ -69,7 +70,7 @@ Export.image.toDrive({
   region: roi.buffer(5000)
 });
 
-// Export MEDIAN
+// Exporting median sunnyvale 2025
 Export.image.toDrive({
   image: median2025,
   description: 'NDVI_Median_2025_Sunnyvale',

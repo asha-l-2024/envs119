@@ -48,6 +48,36 @@ Export.image.toDrive({
   region: roi
 });
 
+
+//Sunnyvale 2025 Mean and Median
+var ndvi2025 = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
+  .filterBounds(roi)
+  .filterDate('2025-01-01', '2025-12-31')
+  .map(function(image) {
+    var ndvi = image.normalizedDifference(['B5', 'B4']).rename('NDVI');
+    return ndvi.copyProperties(image, ['system:time_start']);
+  });
+
+var mean2025 = ndvi2025.mean();
+
+var median2025 = ndvi2025.median();
+// Export MEAN
+Export.image.toDrive({
+  image: mean2025,
+  description: 'NDVI_Mean_2025_Sunnyvale',
+  scale: 30,
+  region: roi.buffer(5000)
+});
+
+// Export MEDIAN
+Export.image.toDrive({
+  image: median2025,
+  description: 'NDVI_Median_2025_Sunnyvale',
+  scale: 30,
+  region: roi.buffer(5000)
+});
+
+
 // Create a chart for all available years (NYC)
 
 var nyc = ee.Geometry.Point([-74.0060, 40.7128]);

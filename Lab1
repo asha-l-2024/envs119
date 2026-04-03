@@ -13,7 +13,8 @@ var image = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
 Map.centerObject(roi, 10);  // Center the map on ROI
 Map.addLayer(image, {bands: ['B4', 'B3', 'B2'], min: 0, max: 0.3}, 'Landsat 8 (True Color)');
 
-// Calculate NDVI
+
+// Calculate NDVI (for Sunnyvale and San Diego, I mainly changed location and time variables)
 var ndvi = image.normalizedDifference(['B5', 'B4']).rename('NDVI');
 // Visualize NDVI (use a color palette from red to green)
 Map.addLayer(ndvi, {min: -0.5, max: 1, palette: ['blue', 'white', 'green']}, 'NDVI');

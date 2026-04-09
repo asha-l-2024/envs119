@@ -53,6 +53,6 @@ var compositeSF = landsatSF.median().clip(sf);
 
 print(compositeSF);
 
-Map.addLayer(compositeSF, trueColorVis, 'RGB True Color');
+Map.addLayer(compositeSF, trueColorVis, 'SF RGB True Color');
 
-Map.addLayer(compositeSF, FalseColorVis, 'False Color Composite');
+Map.addLayer(compositeSF, FalseColorVis, 'SF False Color Composite');

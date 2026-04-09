@@ -9,3 +9,4 @@ Map.addLayer(sacramento, {color: 'red'}, 'Sacramento');
 
 //load landsat surface reflectance
 var landsat = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
+  .filterBounds(sacramento)

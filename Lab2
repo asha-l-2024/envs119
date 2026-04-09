@@ -14,4 +14,30 @@ var hillshade = ee.Terrain.hillshade(SRTM);
 Map.addLayer(hillshade, {min: 150, max:255}, 'Hillshade');
 
 var slope = ee.Terrain.slope(SRTM);
-Map.addLayer(slope, {min: 0, max: 50, palette: [ '6a2325', 'c3aa69', 'b76031', 'd9903d', '91af40']}, 'Slope')
+Map.addLayer(slope, {min: 0, max: 50, palette: [ '6a2325', 'c3aa69', 'b76031', 'd9903d', '91af40']}, 'Slope');
+
+var aspect = ee.Terrain.aspect(SRTM);
+// Circular palette (N→E→S→W→N)
+var aspectPalette = [
+  'red',     // 0° (North)
+  'orange',
+  'yellow',
+  'green',
+  'cyan',
+  'blue',
+  'purple',
+  'magenta',
+  'red'      // back to North
+];
+
+// Add to map
+Map.addLayer(aspect, {min: 0, max: 360, palette: aspectPalette}, 'Aspect');
+// Create a mask for high elevation AND steep slope
+var highElev = SRTM.gt(2000);   // elevation > 2000 m
+var steepSlope = slope.gt(30);  // slope > 30 degrees
+// Combine conditions
+var highSteep = highElev.and(steepSlope);
+
+// Add to map
+Map.addLayer(highSteep.selfMask(), {palette: ['red']}, 'High & Steep Areas');
+

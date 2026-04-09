@@ -4,5 +4,7 @@ var Tehran = /* color: #d63000 */ee.Geometry.Point([51.368345629882825, 35.82384
 Map.setCenter(51.3347, 35.7219, 10);
 var SRTM = ee.Image("USGS/SRTMGL1_003");
 print(SRTM);
-Map.addLayer(SRTM);
-Map.addLayer(SRTM, {min: 900, max: 3000});
+Map.addLayer(SRTM, {}, "SRTM Raw Data");
+Map.addLayer(SRTM, {min: 900, max: 3000}, "SRTM Topography");
+// Map.addLayer(SRTM, {min: 900, max: 3000}, 'Elevation above sea level');
+Map.addLayer(SRTM, {min: 900, max: 3000, palette: ['blue', 'yellow', 'red']}, 'Elevation above sea level');

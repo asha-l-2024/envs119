@@ -16,6 +16,12 @@ var landsat = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
 var composite = landsat.median().clip(sacramento);
 
 print(composite);
+var trueColorVis = {
+  bands: ['SR_B4', 'SR_B3', 'SR_B2'],
+  min: 8900,
+  max: 16000,
+  gamma: 1.2,
+};
 
 
 

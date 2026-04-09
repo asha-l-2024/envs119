@@ -32,3 +32,4 @@ var FalseColorVis = {
   gamma: 1.2,
 };
 
+Map.addLayer(composite, FalseColorVis, 'False Color Composite');

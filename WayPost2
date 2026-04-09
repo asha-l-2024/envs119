@@ -27,8 +27,8 @@ Map.addLayer(composite, trueColorVis, 'RGB True Color');
 
 var FalseColorVis = {
   bands: ['SR_B5', 'SR_B4', 'SR_B3'],
-  min: 8900,
-  max: 16000,
+  min: 9000,
+  max: 21000,
   gamma: 1.2,
 };
 

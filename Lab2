@@ -12,3 +12,6 @@ Map.addLayer(SRTM, {min: 900, max: 3000, palette: [ '6a2325', 'c3aa69', 'b76031'
 
 var hillshade = ee.Terrain.hillshade(SRTM);
 Map.addLayer(hillshade, {min: 150, max:255}, 'Hillshade');
+
+var slope = ee.Terrain.slope(SRTM);
+Map.addLayer(slope, {min: 0, max: 50}, 'Slope')

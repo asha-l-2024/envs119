@@ -1,5 +1,6 @@
 var counties = ee.FeatureCollection('TIGER/2018/Counties');
 
+//Sacramento 2014
 var sacramento = counties
 .filter(ee.Filter.eq('STATEFP', '06'))
 .filter(ee.Filter.eq('NAME', 'Sacramento'));
@@ -10,7 +11,7 @@ Map.addLayer(sacramento, {color: 'red'}, 'Sacramento');
 //load landsat surface reflectance
 var landsat = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
   .filterBounds(sacramento)
-  .filterDate('2023-06-01', '2023-08-31')
+  .filterDate('2014-06-01', '2014-08-31')
   .filter(ee.Filter.lt('CLOUD_COVER', 10));
   
 var composite = landsat.median().clip(sacramento);
@@ -33,3 +34,25 @@ var FalseColorVis = {
 };
 
 Map.addLayer(composite, FalseColorVis, 'False Color Composite');
+
+//San Francisco
+var sf = counties
+.filter(ee.Filter.eq('STATEFP', '06'))
+.filter(ee.Filter.eq('NAME', 'San Francisco'));
+
+Map.centerObject(sf, 9);
+Map.addLayer(sf, {color: 'red'}, 'San Francisco');
+
+//load landsat surface reflectance
+var landsatSF = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
+  .filterBounds(sf)
+  .filterDate('2014-06-01', '2014-08-31')
+  .filter(ee.Filter.lt('CLOUD_COVER', 10));
+  
+var compositeSF = landsatSF.median().clip(sf);
+
+print(compositeSF);
+
+Map.addLayer(compositeSF, trueColorVis, 'RGB True Color');
+
+Map.addLayer(compositeSF, FalseColorVis, 'False Color Composite');

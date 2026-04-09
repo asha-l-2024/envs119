@@ -1,6 +1,9 @@
 var counties = ee.FeatureCollection('TIGER/2018/Counties');
+
 var sacramento = counties
 .filter(ee.Filter.eq('STATEFP', '06'))
 .filter(ee.Filter.eq('NAME', 'Sacramento'));
+
 Map.centerObject(sacramento, 9);
 Map.addLayer(sacramento, {color: 'red'}, 'Sacramento');
+

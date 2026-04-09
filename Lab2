@@ -4,7 +4,11 @@ var Tehran = /* color: #d63000 */ee.Geometry.Point([51.368345629882825, 35.82384
 Map.setCenter(51.3347, 35.7219, 10);
 var SRTM = ee.Image("USGS/SRTMGL1_003");
 print(SRTM);
+
 Map.addLayer(SRTM, {}, "SRTM Raw Data");
 Map.addLayer(SRTM, {min: 900, max: 3000}, "SRTM Topography");
 // Map.addLayer(SRTM, {min: 900, max: 3000}, 'Elevation above sea level');
 Map.addLayer(SRTM, {min: 900, max: 3000, palette: [ '6a2325', 'c3aa69', 'b76031', 'd9903d', '91af40']}, 'Elevation above sea level');
+
+var hillshade = ee.Terrain.hillshade(SRTM);
+Map.addLayer(hillshade, {min: 150, max:255}, 'Hillshade');

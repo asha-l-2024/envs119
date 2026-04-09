@@ -23,5 +23,7 @@ var trueColorVis = {
   gamma: 1.2,
 };
 
+Map.addLayer(composite, trueColorVis, 'RGB True Color');
+
 
 

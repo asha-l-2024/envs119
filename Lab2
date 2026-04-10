@@ -44,7 +44,7 @@ var highSteep = highElev.and(steepSlope);
 // Add to map
 Map.addLayer(highSteep.selfMask(), {palette: ['red']}, 'High & Steep Areas');
 
-////////////////////////////////////////////////////////////////
+// ////////////////////////////////////////////////////////////////
 //Santa Barabara
 
 Map.setCenter(-119.70, 34.48, 10);

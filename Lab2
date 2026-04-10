@@ -1,6 +1,8 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var Tehran = /* color: #d63000 */ee.Geometry.Point([51.368345629882825, 35.823849898303564]);
+var Tehran = /* color: #d63000 */ee.Geometry.Point([51.368345629882825, 35.823849898303564]),
+    SantaCruz = /* color: #d609d4 */ee.Geometry.Point([-122.02918823242189, 36.991666198725824]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
+//Starting Mountain Range
 Map.setCenter(51.3347, 35.7219, 10);
 var SRTM = ee.Image("USGS/SRTMGL1_003");
 print(SRTM);
@@ -10,6 +12,7 @@ Map.addLayer(SRTM, {min: 900, max: 3000}, "SRTM Topography");
 // Map.addLayer(SRTM, {min: 900, max: 3000}, 'Elevation above sea level');
 Map.addLayer(SRTM, {min: 900, max: 3000, palette: [ '6a2325', 'c3aa69', 'b76031', 'd9903d', '91af40']}, 'Elevation above sea level');
 
+//hillshade, slope, aspect
 var hillshade = ee.Terrain.hillshade(SRTM);
 Map.addLayer(hillshade, {min: 150, max:255}, 'Hillshade');
 
@@ -41,3 +44,40 @@ var highSteep = highElev.and(steepSlope);
 // Add to map
 Map.addLayer(highSteep.selfMask(), {palette: ['red']}, 'High & Steep Areas');
 
+////////////////////////////////////////////////////////////////
+//Santa Barabara
+
+Map.setCenter(-119.70, 34.48, 10);
+
+var elevVisSB = {
+  min: 0, 
+  max: 1500, 
+  palette: ['6a2325', 'c3aa69', 'b76031', 'd9903d', '91af40']
+};
+
+Map.addLayer(SRTM, {}, "SB SRTM Raw Data", false);
+Map.addLayer(SRTM, elevVisSB, 'SB Elevation above sea level');
+
+var highElev = SRTM.gt(800);    // elevation > 800 m
+var steepSlope = slope.gt(20);  // slope > 20 degrees
+var highSteep = highElev.and(steepSlope);
+
+Map.addLayer(highSteep.selfMask(), {palette: ['red']}, 'High & Steep Areas (SB Mountains)');
+
+////////////////////////////////////////////////////////////////
+// Santa Cruz
+Map.setCenter(-122.08, 37.15, 10);
+
+var elevParamsSC = {
+  min: 0, 
+  max: 1200, 
+  palette: ['6a2325', 'c3aa69', 'b76031', 'd9903d', '91af40']
+};
+
+// Re-calculating with Santa Cruz specific thresholds
+var highElevSC = SRTM.gt(800);    
+var steepSlopeSC = slope.gt(25);   
+var highSteepSC = highElevSC.and(steepSlopeSC);
+
+// Fix: Change 'brightred' to 'red'
+Map.addLayer(highSteepSC.selfMask(), {palette: ['red']}, 'High & Steep Areas SC');

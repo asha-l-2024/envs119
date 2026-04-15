@@ -7,6 +7,13 @@ var ROI = /* color: #98ff00 */ee.Geometry.Polygon(
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 Map.setCenter(55.2708, 25.2048, 11);
 var S2 =ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").filterBounds(ROI);
+
 var S2_collection = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
   .filterBounds(ROI)
   .filterDate('2016-01-01', '2016-02-28');
+
+var S2_bands = ['B8', 'B4', 'B3'];
+var S2_mosaic = S2_collection.median().select(S2_bands).clip(ROI);
+var S2_display = {bands: S2_bands, min: 0, max: 3000};
+
+Map.addLayer(S2_mosaic, S2_display, "S2_Image_16");

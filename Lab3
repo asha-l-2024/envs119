@@ -7,3 +7,6 @@ var ROI = /* color: #98ff00 */ee.Geometry.Polygon(
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 Map.setCenter(55.2708, 25.2048, 11);
 var S2 =ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").filterBounds(ROI);
+var S2_collection = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
+  .filterBounds(ROI)
+  .filterDate('2016-01-01', '2016-02-28');

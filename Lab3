@@ -1,0 +1,9 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var ROI = /* color: #98ff00 */ee.Geometry.Polygon(
+        [[[54.867348644568985, 25.1200528500743],
+          [55.361733410193985, 24.79135431115516],
+          [55.710549328162735, 25.331248601446298],
+          [55.276589367225235, 25.44538950629225]]]);
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+Map.setCenter(55.2708, 25.2048, 11);
+var S2 =ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").filterBounds(ROI);

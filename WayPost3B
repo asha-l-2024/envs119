@@ -30,4 +30,12 @@ var ndvisept = sept2016
 var ndvidec = dec2016 
 .normalizedDifference(['SR_B5', 'SR_B4'])
 .rename('NDVI');
+var ndviVis = {
+  min: -0.2,
+  max: 0.8,
+  palette: ['brown', 'yellow', 'green', 'darkgreen']
+};
+
+Map.addLayer(ndvisept, ndviVis, 'NDVI in September')
+
 

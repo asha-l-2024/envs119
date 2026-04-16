@@ -69,3 +69,5 @@ Map.setCenter(-117.3758, 33.9825, 11);
 var S2_collectionRiverside16 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
   .filterBounds(ROI)
   .filterDate('2016-01-01', '2016-02-28');
+  
+var S2_mosaicRiverside16 =  S2_collectionRiverside16.median().select(S2_bands).clip(ROI);

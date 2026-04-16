@@ -1,2 +1,7 @@
 var rmnp_boundary = ee.FeatureCollection("users/calekochenour/Rocky_Mountain_National_Park__Boundary_Polygon");
 Map.centerObject(rmnp_boundary, 10);
+
+Map.addLayer(rmnp_boundary, {}, "Rocky Mountain");
+
+var landsat8_t1_sr = ee.ImageCollection("LANDSAT/LC08/C02/T1_TOA");
+

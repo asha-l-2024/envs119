@@ -60,4 +60,4 @@ var ndviVis = {
 };
 
 
-Map.addLayer(S2_mosaicSWIR, S2_SWIRdisplay, "S2_Image_16SWIRCC");
+Map.addLayer(ndvi_image, ndviVis, 'NDVI Dubai');

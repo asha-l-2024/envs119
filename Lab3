@@ -61,3 +61,6 @@ var ndviVis = {
 
 
 Map.addLayer(ndvi_image, ndviVis, 'NDVI Dubai');
+
+//Riverside Change in Development
+Map.setCenter(-117.3758, 33.9825, 11);

@@ -39,3 +39,22 @@ var S2_mosaicSWIR = S2_collection.median().select(S2_SWIR).clip(ROI);
 Map.addLayer(S2_mosaicSWIR, S2_SWIRdisplay, "S2_Image_16SWIRCC");
 
 //Create another color composite
+var addNDVI = function(image) {
+  var ndvi = image.normalizedDifference(['B8', 'B4']).rename('NDVI');
+  return image.addBands(ndvi);
+};
+// Apply the function to the image collection
+var S2_with_NDVI = S2_collection.map(addNDVI);
+
+// Get the median image from the collection
+var median_image = S2_with_NDVI.median();
+
+// Select the NDVI band
+var ndvi_image = median_image.select('NDVI');
+
+// Define visualization parameters for NDVI
+var ndviVis = {
+  min: -0.2,
+  max: 0.8,
+  palette: ['blue', 'white', 'red', 'orange', 'green']
+};

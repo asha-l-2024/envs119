@@ -32,3 +32,9 @@ var S2_mosaic = S2_collection25.median().select(S2_bands).clip(ROI);
 var S2_display2025 = {bands: S2_bands, min: 0, max: 4000};
 
 Map.addLayer(S2_mosaic, S2_display2025, "S2_Image_25");
+
+var S2_SWIR = ['B12', 'B8', 'B4'];
+var S2_SWIRdisplay = {bands: S2_SWIR, min: 0, max: 6000};
+var S2_mosaicSWIR = S2_collection.median().select(S2_SWIR).clip(ROI);
+Map.addLayer(S2_mosaicSWIR, S2_SWIRdisplay, "S2_Image_16SWIRCC");
+

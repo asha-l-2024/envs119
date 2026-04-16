@@ -1,0 +1,13 @@
+var counties = ee.FeatureCollection('TIGER/2018/Counties');
+var fresno = counties.filter(
+ ee.Filter.and(
+ ee.Filter.eq('STATEFP', '06'),   // California
+ ee.Filter.eq('NAME', 'Fresno')
+  )
+);
+Map.centerObject(fresno, 9);
+Map.addLayer(fresno, {color: 'red'}, 'Fresno County');
+
+var landsat = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
+.filterBounds(fresno)
+.filter(ee.Filter.lt('CLOUD_COVER', 20));

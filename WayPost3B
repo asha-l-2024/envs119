@@ -11,3 +11,4 @@ Map.addLayer(fresno, {color: 'red'}, 'Fresno County');
 var landsat = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
 .filterBounds(fresno)
 .filter(ee.Filter.lt('CLOUD_COVER', 20));
+

@@ -38,3 +38,4 @@ var S2_SWIRdisplay = {bands: S2_SWIR, min: 0, max: 6000};
 var S2_mosaicSWIR = S2_collection.median().select(S2_SWIR).clip(ROI);
 Map.addLayer(S2_mosaicSWIR, S2_SWIRdisplay, "S2_Image_16SWIRCC");
 
+//Create another color composite

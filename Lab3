@@ -1,12 +1,14 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var ROI = 
-    /* color: #98ff00 */
-    /* shown: false */
-    ee.Geometry.Polygon(
+var ROI = /* color: #98ff00 */ee.Geometry.Polygon(
         [[[54.867348644568985, 25.1200528500743],
           [55.361733410193985, 24.79135431115516],
           [55.710549328162735, 25.331248601446298],
-          [55.276589367225235, 25.44538950629225]]]);
+          [55.276589367225235, 25.44538950629225]]]),
+    ROIRiverside = /* color: #d63000 */ee.Geometry.Polygon(
+        [[[-117.82170915815585, 33.99440522281156],
+          [-117.49898576948398, 33.73098553650283],
+          [-117.08150530073398, 33.861086428257416],
+          [-117.2202076933121, 33.993266630351165]]]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 Map.setCenter(55.2708, 25.2048, 11);
 var S2 =ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").filterBounds(ROI);

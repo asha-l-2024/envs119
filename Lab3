@@ -92,3 +92,6 @@ var S2_mosaic = S2_collection25.median().select(S2_bands).clip(ROI);
 var S2_display2025 = {bands: S2_bands, min: 0, max: 4000};
 
 Map.addLayer(S2_mosaic, S2_display2025, "S2_Image_Riverside25");
+
+var S2_mosaicSWIR = S2_collectionRiverside25.median().select(S2_SWIR).clip(ROI);
+Map.addLayer(S2_mosaicSWIR, S2_SWIRdisplay, "S2_Image_16RiversideSWIRCC");

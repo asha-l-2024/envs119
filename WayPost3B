@@ -23,4 +23,5 @@ var dec2016 = landsat
   .clip(fresno);
 
 //Calculate SR
-print(sept2016);
+var ndvisept = sept2016 
+.normalizedDifference(['SR_B5', 'SR_B4'])

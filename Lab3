@@ -58,3 +58,6 @@ var ndviVis = {
   max: 0.8,
   palette: ['blue', 'white', 'red', 'orange', 'green']
 };
+
+
+Map.addLayer(S2_mosaicSWIR, S2_SWIRdisplay, "S2_Image_16SWIRCC");

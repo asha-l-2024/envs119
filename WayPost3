@@ -16,3 +16,22 @@ var co_snow_off_2018 = landsat8_t1_sr
   .sort('CLOUD_COVER')
   .first();
 
+var rmnp_snow_on_2018 = co_snow_on_2018.clip(rmnp_boundary);
+var rmnp_snow_off_2018 = co_snow_off_2018.clip(rmnp_boundary);
+//Visual Parameters
+var l8_vis_params_rgb = {
+  'bands': ['B4', 'B3', 'B2'],
+  'min': 0.03,
+  'max': 0.13
+};
+
+
+var l8_vis_params_cir = {
+  'bands': ['B5', 'B4', 'B3'],
+  'min': 0.05,
+  'max': 0.17
+};
+
+Map.addLayer(rmnp_snow_on_2018, l8_vis_params_rgb, 'Landsat 8 RGB RMNP Snow on');
+
+

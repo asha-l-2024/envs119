@@ -15,3 +15,17 @@ var co_snow_off_2018 = landsat8_t1_sr
   .sort('CLOUD_COVER')
   .first();
 
+var landsat8_t1_sr = ee.ImageCollection("LANDSAT/LC08/C02/T1_TOA");
+var co_snow_on_2018 = landsat8_t1_sr
+  .filterDate('2018-03-01', '2018-04-30')
+  .filterBounds(rmnp_boundary)
+  .sort('CLOUD_COVER')
+  .first();  
+
+//Late summer image
+var co_snow_off_2018 = landsat8_t1_sr
+  .filterDate('2018-07-01', '2018-08-31')
+  .filterBounds(rmnp_boundary)
+  .sort('CLOUD_COVER')
+  .first();
+

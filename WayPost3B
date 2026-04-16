@@ -12,3 +12,12 @@ var landsat = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
 .filterBounds(fresno)
 .filter(ee.Filter.lt('CLOUD_COVER', 20));
 
+var sept2016 = landsat
+  .filterDate('2016-09-01', '2016-09-30')
+  .median()
+  .clip(fresno);
+var dec2016 = landsat
+  .filterDate('2016-12-01', '2016-12-31')
+  .median()
+  .clip(fresno);
+

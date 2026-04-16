@@ -25,3 +25,4 @@ var dec2016 = landsat
 //Calculate SR
 var ndvisept = sept2016 
 .normalizedDifference(['SR_B5', 'SR_B4'])
+.rename('NDVI');

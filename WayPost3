@@ -34,4 +34,17 @@ var l8_vis_params_cir = {
 
 Map.addLayer(rmnp_snow_on_2018, l8_vis_params_rgb, 'Landsat 8 RGB RMNP Snow on');
 
+Map.addLayer(
+rmnp_snow_on_2018,
+l8_vis_params_cir,
+'Landsat 8 - CIR - 2018 - RMNP - Snow On');
+Map.addLayer(
+rmnp_snow_off_2018,
+l8_vis_params_rgb,
+'Landsat 8 - RGB - 2018 - RMNP - Snow Off');
+Map.addLayer(
+rmnp_snow_off_2018,
+l8_vis_params_cir,
+ 'Landsat 8 - CIR - 2018 - RMNP - Snow Off');
+
 

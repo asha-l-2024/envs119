@@ -37,5 +37,14 @@ var ndviVis = {
 };
 
 Map.addLayer(ndvisept, ndviVis, 'NDVI in September')
+Map.addLayer(ndvidec, ndviVis, 'NDVI in December')
+
+var ndviDiff = ndvisept.subtract(ndvidec);
+var diffVis = {
+  min: -0.4,
+  max: 0.4,
+  palette: ['red', 'white', 'blue']
+};
+Map.addLayer(ndviDiff, diffVis, 'NDVI Change (Sept – Dec)');
 
 

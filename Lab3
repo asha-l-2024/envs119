@@ -155,3 +155,25 @@ var S2_mosaicGeoRiv = S2_collectionRiverside16
   .clip(ROIRiverside);
 
 Map.addLayer(S2_mosaicGeoRiv, S2_geodisplay, "Riverside Geology Composite");
+
+var S2_bands = ['B8', 'B4', 'B3'];
+
+var S2_display = {bands: S2_bands, min: 0, max: 3000};
+var S2_display2025 = {bands: S2_bands, min: 0, max: 4000};
+
+// S2 2016
+var S2_mosaicRiverside16 = S2_collectionRiverside16
+  .median()
+  .select(S2_bands)
+  .clip(ROIRiverside);
+
+Map.addLayer(S2_mosaicRiverside16, S2_display, "S2_Image_Riverside16");
+
+
+//S2 2025
+var S2_mosaicRiverside25 = S2_collectionRiverside25
+  .median()
+  .select(S2_bands)
+  .clip(ROIRiverside);
+
+Map.addLayer(S2_mosaicRiverside25, S2_display2025, "S2_Image_Riverside25");

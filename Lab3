@@ -109,7 +109,13 @@ var ndviVis = {
   max: 0.8,
   palette: ['blue', 'white', 'red', 'orange', 'green']
 };
+var S2_collectionRiverside16 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
+  .filterBounds(ROIRiverside)
+  .filterDate('2016-01-01', '2016-02-28');
 
+var S2_collectionRiverside25 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
+  .filterBounds(ROIRiverside)
+  .filterDate('2025-01-01', '2025-02-28');
 // NDVI 2016
 var S2_with_NDVI_Riv16 = S2_collectionRiverside16.map(addNDVI);
 var ndvi_Riv16 = S2_with_NDVI_Riv16

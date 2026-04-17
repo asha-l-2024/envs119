@@ -177,3 +177,23 @@ var S2_mosaicRiverside25 = S2_collectionRiverside25
   .clip(ROIRiverside);
 
 Map.addLayer(S2_mosaicRiverside25, S2_display2025, "S2_Image_Riverside25");
+
+// SWIR 2016
+var S2_SWIR = ['B12', 'B8', 'B4'];
+var S2_SWIRdisplay = {bands: S2_SWIR, min: 0, max: 6000};
+
+var S2_mosaicSWIR_Riv16 = S2_collectionRiverside16
+  .median()
+  .select(S2_SWIR)
+  .clip(ROIRiverside);
+
+Map.addLayer(S2_mosaicSWIR_Riv16, S2_SWIRdisplay, "Riverside SWIR 2016");
+
+
+// SWIR 2025
+var S2_mosaicSWIR_Riv25 = S2_collectionRiverside25
+  .median()
+  .select(S2_SWIR)
+  .clip(ROIRiverside);
+
+Map.addLayer(S2_mosaicSWIR_Riv25, S2_SWIRdisplay, "Riverside SWIR 2025");

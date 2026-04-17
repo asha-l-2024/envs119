@@ -98,26 +98,54 @@ Map.addLayer(ndvi_diff, diffVis, 'NDVI Change (2025 - 2016)');
 
 
 // //Riverside Change in Development
-// Map.setCenter(-117.3758, 33.9825, 11);
-// // var ROIRiverside = ee.Geometry.Point([-117.3758, 33.9825]).buffer(20000);
 
-// //2016
-// var S2_collectionRiverside16 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
-//   .filterBounds(ROIRiverside)
-//   .filterDate('2016-01-01', '2016-02-28');
-  
-// var S2_mosaicRiverside16 =  S2_collectionRiverside16.median().select(S2_bands).clip(ROIRiverside);
+var addNDVI = function(image) {
+  var ndvi = image.normalizedDifference(['B8', 'B4']).rename('NDVI');
+  return image.addBands(ndvi);
+};
 
-// Map.addLayer(S2_mosaicRiverside16, S2_display, "S2_Image_Riverside16");
+var ndviVis = {
+  min: -0.2,
+  max: 0.8,
+  palette: ['blue', 'white', 'red', 'orange', 'green']
+};
 
-// //2025
-// var S2_collectionRiverside25 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
-//   .filterBounds(ROIRiverside)
-//   .filterDate('2025-01-01', '2025-02-28');
+// NDVI 2016
+var S2_with_NDVI_Riv16 = S2_collectionRiverside16.map(addNDVI);
+var ndvi_Riv16 = S2_with_NDVI_Riv16
+  .median()
+  .select('NDVI')
+  .clip(ROIRiverside);
 
-// var S2_mosaicRiverside25 = S2_collectionRiverside25.median().select(S2_bands).clip(ROIRiverside);
+Map.addLayer(ndvi_Riv16, ndviVis, 'NDVI Riverside 2016');
 
-// Map.addLayer(S2_mosaicRiverside25, S2_display2025, "S2_Image_Riverside25");
+// NDVI 2025
+var S2_with_NDVI_Riv25 = S2_collectionRiverside25.map(addNDVI);
+var ndvi_Riv25 = S2_with_NDVI_Riv25
+  .median()
+  .select('NDVI')
+  .clip(ROIRiverside);
 
-// var S2_mosaicSWIRRiv = S2_collectionRiverside25.median().select(S2_SWIR).clip(ROIRiverside);
-// Map.addLayer(S2_mosaicSWIRRiv, S2_SWIRdisplay, "S2_Image_RiversideSWIRCC");
+Map.addLayer(ndvi_Riv25, ndviVis, 'NDVI Riverside 2025');
+
+//NDVI Change
+var ndvi_diff_Riv = ndvi_Riv25.subtract(ndvi_Riv16);
+
+var diffVis = {
+  min: -0.5,
+  max: 0.5,
+  palette: ['red', 'white', 'green']
+};
+
+Map.addLayer(ndvi_diff_Riv, diffVis, 'NDVI Change Riverside (2025 - 2016)');
+
+//Geology Composite
+var S2_geo = ['B12', 'B11', 'B4'];
+var S2_geodisplay = {bands: S2_geo, min: 0, max: 6000};
+
+var S2_mosaicGeoRiv = S2_collectionRiverside16
+  .median()
+  .select(S2_geo)
+  .clip(ROIRiverside);
+
+Map.addLayer(S2_mosaicGeoRiv, S2_geodisplay, "Riverside Geology Composite");

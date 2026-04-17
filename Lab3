@@ -1,5 +1,8 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var ROI = /* color: #98ff00 */ee.Geometry.Polygon(
+var ROI = 
+    /* color: #98ff00 */
+    /* shown: false */
+    ee.Geometry.Polygon(
         [[[54.867348644568985, 25.1200528500743],
           [55.361733410193985, 24.79135431115516],
           [55.710549328162735, 25.331248601446298],
@@ -79,8 +82,17 @@ var S2_geodisplay = {bands: S2_geo, min: 0, max: 6000};
 var S2_mosaicGeo = S2_collection.median().select(S2_geo).clip(ROI);
 
 Map.addLayer(S2_mosaicGeo, S2_geodisplay, "Geology Composite");
+//NDVI 2016 and 2025 Difference
+var ndvi_diff = ndvi_25.subtract(ndvi_image);
 
-Map.addLayer(ndvi_image, ndviVis, 'NDVI Dubai');
+var diffVis = {
+  min: -0.5,
+  max: 0.5,
+  palette: ['red', 'white', 'green']
+};
+
+Map.addLayer(ndvi_diff, diffVis, 'NDVI Change (2025 - 2016)');
+
 
 // //Riverside Change in Development
 // Map.setCenter(-117.3758, 33.9825, 11);

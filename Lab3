@@ -98,7 +98,7 @@ Map.addLayer(ndvi_diff, diffVis, 'NDVI Change (2025 - 2016)');
 
 
 // //Riverside Change in Development
-
+Map.setCenter(-117.3758, 33.9825, 11);
 var addNDVI = function(image) {
   var ndvi = image.normalizedDifference(['B8', 'B4']).rename('NDVI');
   return image.addBands(ndvi);

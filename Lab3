@@ -66,32 +66,25 @@ Map.addLayer(ndvi_image, ndviVis, 'NDVI Dubai');
 
 //Riverside Change in Development
 Map.setCenter(-117.3758, 33.9825, 11);
+var ROIRiverside = ee.Geometry.Point([-117.3758, 33.9825]).buffer(20000);
 
 //2016
 var S2_collectionRiverside16 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
-  .filterBounds(ROI)
+  .filterBounds(ROIRiverside)
   .filterDate('2016-01-01', '2016-02-28');
   
-var S2_mosaicRiverside16 =  S2_collectionRiverside16.median().select(S2_bands).clip(ROI);
+var S2_mosaicRiverside16 =  S2_collectionRiverside16.median().select(S2_bands).clip(ROIRiverside);
 
 Map.addLayer(S2_mosaicRiverside16, S2_display, "S2_Image_Riverside16");
 
 //2025
 var S2_collectionRiverside25 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
-  .filterBounds(ROI)
+  .filterBounds(ROIRiverside)
   .filterDate('2025-01-01', '2025-02-28');
 
-var S2_mosaicRiverside25 = S2_collectionRiverside25.median().select(S2_bands).clip(ROI);
-//2025
-var S2_collection25 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
-  .filterBounds(ROI)
-  .filterDate('2025-01-01', '2025-02-28');
+var S2_mosaicRiverside25 = S2_collectionRiverside25.median().select(S2_bands).clip(ROIRiverside);
 
-var S2_mosaic = S2_collection25.median().select(S2_bands).clip(ROI);
+Map.addLayer(S2_mosaicRiverside25, S2_display2025, "S2_Image_Riverside25");
 
-var S2_display2025 = {bands: S2_bands, min: 0, max: 4000};
-
-Map.addLayer(S2_mosaic, S2_display2025, "S2_Image_Riverside25");
-
-var S2_mosaicSWIR = S2_collectionRiverside25.median().select(S2_SWIR).clip(ROI);
-Map.addLayer(S2_mosaicSWIR, S2_SWIRdisplay, "S2_Image_16RiversideSWIRCC");
+var S2_mosaicSWIRRiv = S2_collectionRiverside25.median().select(S2_SWIR).clip(ROIRiverside);
+Map.addLayer(S2_mosaicSWIRRiv, S2_SWIRdisplay, "S2_Image_16RiversideSWIRCC");

@@ -22,21 +22,21 @@ var S2_collection = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
   .filterDate('2016-01-01', '2016-02-28');
 
 var S2_bands = ['B8', 'B4', 'B3'];
-var S2_mosaic = S2_collection.median().select(S2_bands).clip(ROI);
+var S2_mosaic16 = S2_collection.median().select(S2_bands).clip(ROI);
 var S2_display = {bands: S2_bands, min: 0, max: 3000};
 
-Map.addLayer(S2_mosaic, S2_display, "S2_Image_16");
+Map.addLayer(S2_mosaic16, S2_display, "S2_Image_16");
 
 //2025
 var S2_collection25 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
   .filterBounds(ROI)
   .filterDate('2025-01-01', '2025-02-28');
 
-var S2_mosaic = S2_collection25.median().select(S2_bands).clip(ROI);
+var S2_mosaic25 = S2_collection25.median().select(S2_bands).clip(ROI);
 
 var S2_display2025 = {bands: S2_bands, min: 0, max: 4000};
 
-Map.addLayer(S2_mosaic, S2_display2025, "S2_Image_25");
+Map.addLayer(S2_mosaic25, S2_display2025, "S2_Image_25");
 
 var S2_SWIR = ['B12', 'B8', 'B4'];
 var S2_SWIRdisplay = {bands: S2_SWIR, min: 0, max: 6000};
@@ -48,15 +48,12 @@ var addNDVI = function(image) {
   var ndvi = image.normalizedDifference(['B8', 'B4']).rename('NDVI');
   return image.addBands(ndvi);
 };
-// Apply the function to the image collection
 var S2_with_NDVI = S2_collection.map(addNDVI);
 
 // Get the median image from the collection
 var median_image = S2_with_NDVI.median();
 
 // Select the NDVI band
-var ndvi_image = median_image.select('NDVI');
-
 // Define visualization parameters for NDVI
 var ndviVis = {
   min: -0.2,
@@ -64,30 +61,48 @@ var ndviVis = {
   palette: ['blue', 'white', 'red', 'orange', 'green']
 };
 
+// 2016 NDVI
+
+var ndvi_image = S2_with_NDVI.median().select('NDVI').clip(ROI);
+
+Map.addLayer(ndvi_image, ndviVis, 'NDVI Dubai 2016');
+
+// 2025 NDVI
+var S2_with_NDVI_25 = S2_collection25.map(addNDVI);
+var ndvi_25 = S2_with_NDVI_25.median().select('NDVI').clip(ROI);
+
+Map.addLayer(ndvi_25, ndviVis, 'NDVI Dubai 2025');
+
+var S2_geo = ['B12', 'B11', 'B4'];
+var S2_geodisplay = {bands: S2_geo, min: 0, max: 6000};
+
+var S2_mosaicGeo = S2_collection.median().select(S2_geo).clip(ROI);
+
+Map.addLayer(S2_mosaicGeo, S2_geodisplay, "Geology Composite");
 
 Map.addLayer(ndvi_image, ndviVis, 'NDVI Dubai');
 
-//Riverside Change in Development
-Map.setCenter(-117.3758, 33.9825, 11);
-// var ROIRiverside = ee.Geometry.Point([-117.3758, 33.9825]).buffer(20000);
+// //Riverside Change in Development
+// Map.setCenter(-117.3758, 33.9825, 11);
+// // var ROIRiverside = ee.Geometry.Point([-117.3758, 33.9825]).buffer(20000);
 
-//2016
-var S2_collectionRiverside16 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
-  .filterBounds(ROIRiverside)
-  .filterDate('2016-01-01', '2016-02-28');
+// //2016
+// var S2_collectionRiverside16 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
+//   .filterBounds(ROIRiverside)
+//   .filterDate('2016-01-01', '2016-02-28');
   
-var S2_mosaicRiverside16 =  S2_collectionRiverside16.median().select(S2_bands).clip(ROIRiverside);
+// var S2_mosaicRiverside16 =  S2_collectionRiverside16.median().select(S2_bands).clip(ROIRiverside);
 
-Map.addLayer(S2_mosaicRiverside16, S2_display, "S2_Image_Riverside16");
+// Map.addLayer(S2_mosaicRiverside16, S2_display, "S2_Image_Riverside16");
 
-//2025
-var S2_collectionRiverside25 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
-  .filterBounds(ROIRiverside)
-  .filterDate('2025-01-01', '2025-02-28');
+// //2025
+// var S2_collectionRiverside25 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
+//   .filterBounds(ROIRiverside)
+//   .filterDate('2025-01-01', '2025-02-28');
 
-var S2_mosaicRiverside25 = S2_collectionRiverside25.median().select(S2_bands).clip(ROIRiverside);
+// var S2_mosaicRiverside25 = S2_collectionRiverside25.median().select(S2_bands).clip(ROIRiverside);
 
-Map.addLayer(S2_mosaicRiverside25, S2_display2025, "S2_Image_Riverside25");
+// Map.addLayer(S2_mosaicRiverside25, S2_display2025, "S2_Image_Riverside25");
 
-var S2_mosaicSWIRRiv = S2_collectionRiverside25.median().select(S2_SWIR).clip(ROIRiverside);
-Map.addLayer(S2_mosaicSWIRRiv, S2_SWIRdisplay, "S2_Image_RiversideSWIRCC");
+// var S2_mosaicSWIRRiv = S2_collectionRiverside25.median().select(S2_SWIR).clip(ROIRiverside);
+// Map.addLayer(S2_mosaicSWIRRiv, S2_SWIRdisplay, "S2_Image_RiversideSWIRCC");

@@ -46,6 +46,9 @@ var S2_SWIRdisplay = {bands: S2_SWIR, min: 0, max: 6000};
 var S2_mosaicSWIR = S2_collection.median().select(S2_SWIR).clip(ROI);
 Map.addLayer(S2_mosaicSWIR, S2_SWIRdisplay, "S2_Image_16SWIRCC");
 
+var S2_mosaicSWIR25 = S2_collection25.median().select(S2_SWIR).clip(ROI);
+Map.addLayer(S2_mosaicSWIR25, S2_SWIRdisplay, "S2_Image_25SWIRCC");
+
 //Create another color composite
 var addNDVI = function(image) {
   var ndvi = image.normalizedDifference(['B8', 'B4']).rename('NDVI');
@@ -86,8 +89,8 @@ Map.addLayer(S2_mosaicGeo, S2_geodisplay, "Geology Composite");
 var ndvi_diff = ndvi_25.subtract(ndvi_image);
 
 var diffVis = {
-  min: -0.5,
-  max: 0.5,
+  min: -0.3,
+  max: 0.2,
   palette: ['red', 'white', 'green']
 };
 

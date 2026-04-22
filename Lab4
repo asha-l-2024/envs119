@@ -175,3 +175,40 @@ var pointsUni = ee.FeatureCollection(
 );
 Map.centerObject(pointsUni, 8);
 Map.addLayer(pointsUni, {color: 'red'}, 'University Points');
+
+var monthlyRainCollectionUni = ee.ImageCollection([
+  monthlyTotal(2024, 12),
+   monthlyTotal(2025, 12),
+]);
+
+//Monthly for 12/2024 Layer already added
+
+Map.addLayer(
+  monthlyTotal(2025, 12),
+  rainVis,
+  'Rainfall 2025-12'
+);
+
+var pointsIDUni = pointsUni.map(function(f) {
+  return f.set('point_id_Uni', f.id());
+});
+
+var extractedDec2024Uni = rainDec2024.sampleRegions({
+  collection: pointsIDUni,
+  scale: 5000,       // CHIRPS resolution
+  geometries: true
+});
+
+print(extractedDec2024Uni);
+
+var rainDec2025 = monthlyTotal(2025, 12)
+  .rename('rain_mm');
+
+var extractedDec2025Uni = rainDec2025.sampleRegions({
+  collection: pointsIDUni,
+  scale: 5000,       // CHIRPS resolution
+  geometries: true
+});
+
+print(extractedDec2025Uni);
+

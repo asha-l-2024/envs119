@@ -1,0 +1,24 @@
+var counties = ee.FeatureCollection('TIGER/2018/Counties');
+var california = counties.filter(ee.Filter.eq('STATEFP', '06'));
+
+Map.centerObject(california, 6);
+Map.addLayer(california, {}, 'California');
+
+var coords = [
+  [-120.98921, 37.56185],
+  [-120.992, 37.55947],
+  [-120.9854, 37.51799],
+  [-120.98248, 37.51673],
+  [-120.75896, 37.42748],
+  [-120.75129, 37.42213],
+  [-119.894908, 37.07579],
+  [-119.894908, 36.71425],
+  [-119.25022, 36.53774]
+];
+var points = ee.FeatureCollection(
+  coords.map(function(c) {
+    return ee.Feature(ee.Geometry.Point(c));
+  })
+);
+Map.centerObject(points, 8);
+Map.addLayer(points, {color: 'red'}, 'Sample Points');

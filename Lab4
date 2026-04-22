@@ -156,3 +156,6 @@ var pointsWithCounty = california.map(function(county) {
 }).flatten();
 
 print(pointsWithCounty);
+
+///////////////////////////////////
+//Question 3, Rainfall for different CA universities

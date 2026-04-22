@@ -64,14 +64,61 @@ var pointsID = points.map(function(f) {
   return f.set('point_id', f.id());
 });
 
+//Nov 2024
 var rainNov2024 = monthlyTotal(2024, 11)
   .rename('rain_mm');
 
-var extracted = rainNov2024.sampleRegions({
+var extractedNov2024 = rainNov2024.sampleRegions({
   collection: pointsID,
   scale: 5000,       // CHIRPS resolution
   geometries: true
 });
 
-print(extracted);
+print(extractedNov2024);
 
+//Dec 2024
+var rainDec2024 = monthlyTotal(2024, 12)
+  .rename('rain_mm');
+
+var extractedDec2024 = rainDec2024.sampleRegions({
+  collection: pointsID,
+  scale: 5000,       // CHIRPS resolution
+  geometries: true
+});
+
+print(extractedDec2024);
+//Jan 2025
+var rainJan2025 = monthlyTotal(2025, 1)
+  .rename('rain_mm');
+
+var extractedJan2025 = rainJan2025.sampleRegions({
+  collection: pointsID,
+  scale: 5000,       // CHIRPS resolution
+  geometries: true
+});
+
+print(extractedJan2025);
+
+//Feb 2025
+var rainFeb2025 = monthlyTotal(2025, 2)
+  .rename('rain_mm');
+
+var extractedFeb2025 = rainFeb2025.sampleRegions({
+  collection: pointsID,
+  scale: 5000,       // CHIRPS resolution
+  geometries: true
+});
+
+print(extractedFeb2025);
+
+//Mar 2025
+var rainMar2025 = monthlyTotal(2025, 3)
+  .rename('rain_mm');
+
+var extractedMar2025 = rainMar2025.sampleRegions({
+  collection: pointsID,
+  scale: 5000,       // CHIRPS resolution
+  geometries: true
+});
+
+print(extractedMar2025);

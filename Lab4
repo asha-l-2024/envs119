@@ -22,3 +22,56 @@ var points = ee.FeatureCollection(
 );
 Map.centerObject(points, 8);
 Map.addLayer(points, {color: 'red'}, 'Sample Points');
+
+var chirpsDaily = ee.ImageCollection('UCSB-CHG/CHIRPS/DAILY')
+    .select('precipitation'); 
+
+function monthlyTotal(year, month) {
+  var start = ee.Date.fromYMD(year, month, 1);
+  var end = start.advance(1, 'month');
+  var monthlyRain = chirpsDaily
+    .filterDate(start, end)
+    .sum()
+    .clip(california)
+    .set('year', year)
+    .set('month', month)
+    .set('system:time_start', start.millis());
+
+  return monthlyRain;
+}
+
+var monthlyRainCollection = ee.ImageCollection([
+  monthlyTotal(2024, 11),
+  monthlyTotal(2024, 12),
+  monthlyTotal(2025, 1),
+  monthlyTotal(2025, 2),
+  monthlyTotal(2025, 3)
+]);
+
+var rainVis = {
+  min: 0,
+  max: 300,
+  palette: ['ffffff', 'a1dab4', '41b6c4', '2c7fb8', '253494']
+};
+
+Map.addLayer(
+  monthlyTotal(2024, 11),
+  rainVis,
+  'Rainfall 2024-11'
+);
+
+var pointsID = points.map(function(f) {
+  return f.set('point_id', f.id());
+});
+
+var rainNov2024 = monthlyTotal(2024, 11)
+  .rename('rain_mm');
+
+var extracted = rainNov2024.sampleRegions({
+  collection: pointsID,
+  scale: 5000,       // CHIRPS resolution
+  geometries: true
+});
+
+print(extracted);
+

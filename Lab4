@@ -166,5 +166,12 @@ var coordsUni = [
   [-117.2344, 32.8812],
   [-121.4240, 38.5608],
   [-119.7462, 36.8137],
- 
 ];
+
+var pointsUni = ee.FeatureCollection(
+  coordsUni.map(function(c) {
+    return ee.Feature(ee.Geometry.Point(c));
+  })
+);
+Map.centerObject(pointsUni, 8);
+Map.addLayer(pointsUni, {color: 'red'}, 'University Points');

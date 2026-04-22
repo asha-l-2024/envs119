@@ -87,7 +87,7 @@ var extractedDec2024 = rainDec2024.sampleRegions({
 });
 
 Map.addLayer(
-  monthlyTotal(2025, 12),
+  monthlyTotal(2024, 12),
   rainVis,
   'Rainfall 2024-12'
 );
@@ -148,12 +148,12 @@ Map.addLayer(
 print(extractedMar2025);
 
 //Question 2: Find Counties
-var pointsWithCounty = california.map(function(county) {
-  var pts = points.filterBounds(county.geometry());
-  return pts.map(function(pt) {
-    return pt.set('county', county.get('NAME'));
-  });
-}).flatten();
+var pointsWithCounty = points.map(function(pt) {
+  var county = california
+    .filterBounds(pt.geometry())
+    .first();
+  return pt.set('county', county.get('NAME'));
+});
 
 print(pointsWithCounty);
 

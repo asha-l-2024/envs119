@@ -86,6 +86,12 @@ var extractedDec2024 = rainDec2024.sampleRegions({
   geometries: true
 });
 
+Map.addLayer(
+  monthlyTotal(2025, 12),
+  rainVis,
+  'Rainfall 2024-12'
+);
+
 print(extractedDec2024);
 //Jan 2025
 var rainJan2025 = monthlyTotal(2025, 1)
@@ -96,6 +102,12 @@ var extractedJan2025 = rainJan2025.sampleRegions({
   scale: 5000,       // CHIRPS resolution
   geometries: true
 });
+
+Map.addLayer(
+  monthlyTotal(2025, 1),
+  rainVis,
+  'Rainfall 2025-01'
+);
 
 print(extractedJan2025);
 
@@ -109,6 +121,12 @@ var extractedFeb2025 = rainFeb2025.sampleRegions({
   geometries: true
 });
 
+Map.addLayer(
+  monthlyTotal(2025, 2),
+  rainVis,
+  'Rainfall 2025-02'
+);
+
 print(extractedFeb2025);
 
 //Mar 2025
@@ -121,4 +139,20 @@ var extractedMar2025 = rainMar2025.sampleRegions({
   geometries: true
 });
 
+Map.addLayer(
+  monthlyTotal(2025, 3),
+  rainVis,
+  'Rainfall 2025-03'
+);
+
 print(extractedMar2025);
+
+//Question 2: Find Counties
+var pointsWithCounty = california.map(function(county) {
+  var pts = points.filterBounds(county.geometry());
+  return pts.map(function(pt) {
+    return pt.set('county', county.get('NAME'));
+  });
+}).flatten();
+
+print(pointsWithCounty);

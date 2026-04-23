@@ -4,3 +4,10 @@ var Kern = counties
   .filter(ee.Filter.eq('STATEFP', '06')); 
 Map.centerObject(Kern, 8);
 Map.addLayer(Kern, {color: 'black'}, 'Kern County'); 
+
+var landsat = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
+  .filterBounds(Kern)
+  .filterDate('2025-06-01', '2025-08-31')
+  .filter(ee.Filter.lt('CLOUD_COVER', 20));
+var composite = landsat.median().clip(Kern);
+

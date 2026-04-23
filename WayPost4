@@ -28,4 +28,10 @@ var ndviVis = {
 };
 Map.addLayer(ndvi, ndviVis, 'NDVI');  
 
+var ndviSeries = landsat.map(function(img) {
+  var ndviImg = img.normalizedDifference(['SR_B5', 'SR_B4'])
+    .rename('NDVI');
+  return ndviImg.copyProperties(img, ['system:time_start']);
+});
+   
 

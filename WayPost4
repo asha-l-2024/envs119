@@ -1,0 +1,6 @@
+var counties = ee.FeatureCollection('TIGER/2018/Counties');
+var Kern = counties
+  .filter(ee.Filter.eq('NAME', 'Kern'))
+  .filter(ee.Filter.eq('STATEFP', '06')); 
+Map.centerObject(Kern, 8);
+Map.addLayer(Kern, {color: 'black'}, 'Kern County'); 

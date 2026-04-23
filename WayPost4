@@ -34,4 +34,17 @@ var ndviSeries = landsat.map(function(img) {
   return ndviImg.copyProperties(img, ['system:time_start']);
 });
    
+var chart = ui.Chart.image.series({
+  imageCollection: ndviSeries,
+  region: Kern,
+  reducer: ee.Reducer.mean(),
+  scale: 500,
+}).setOptions({
+  title: 'Average NDVI Over Time (Kern County)',
+  hAxis: {title: 'Date'},
+  vAxis: {title: 'NDVI'},
+  lineWidth: 2,
+  pointSize: 4
+});  
+print(chart);
 

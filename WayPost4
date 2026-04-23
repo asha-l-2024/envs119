@@ -48,4 +48,17 @@ var chart = ui.Chart.image.series({
 });  
 print(chart);
 
+ar hist = ui.Chart.image.histogram({
+  image: ndvi,
+  region: Kern,
+  scale: 500,        // VERY IMPORTANT
+  maxBuckets: 30     // Controls smoothness
+})
+.setOptions({
+  title: 'NDVI Distribution',
+  hAxis: {title: 'NDVI'},
+  vAxis: {title: 'Pixel Count'},
+  colors: ['#2ca25f']
+});
+print(hist);  
 

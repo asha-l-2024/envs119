@@ -18,3 +18,4 @@ var rgbVis = {
 };
 Map.addLayer(composite, rgbVis, 'True Color RGB');
 print(composite); 
+

@@ -11,3 +11,10 @@ var landsat = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
   .filter(ee.Filter.lt('CLOUD_COVER', 20));
 var composite = landsat.median().clip(Kern);
 
+var rgbVis = {
+  bands: ['SR_B4', 'SR_B3', 'SR_B2'], // Red, Green, Blue
+  min: 8000,
+  max: 16000
+};
+Map.addLayer(composite, rgbVis, 'True Color RGB');
+print(composite); 

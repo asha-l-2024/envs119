@@ -48,7 +48,7 @@ var chart = ui.Chart.image.series({
 });  
 print(chart);
 
-ar hist = ui.Chart.image.histogram({
+var hist = ui.Chart.image.histogram({
   image: ndvi,
   region: Kern,
   scale: 500,        // VERY IMPORTANT

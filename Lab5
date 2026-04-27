@@ -1,0 +1,23 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var ROI = ee.FeatureCollection("users/alamanqueENVS119/Cairo"),
+    Landsat8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_RT");
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+
+var sum2023 = ee.DateRange('2023-06-01', '2023-06-29');
+
+var collection = Landsat8
+    .filterDate(sum2023) 
+    .filterBounds(ROI) 
+    .filterMetadata('CLOUD_COVER', 'less_than', 45);
+
+ 
+var ndvi = collection.map(function(image)
+          {
+              return image.addBands(
+                image.expression(
+                '(NIR - RED) / (NIR + RED)', 
+              { 
+                'NIR': ee.Algorithms.Landsat.calibratedRadiance(image.select('B5')),
+                'RED': ee.Algorithms.Landsat.calibratedRadiance(image.select('B4'))
+              }).rename('ndvi'));
+          });

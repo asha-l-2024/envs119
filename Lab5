@@ -91,3 +91,10 @@ var dwVisParams = {
 };
 
 Map.addLayer(classification, dwVisParams, 'Classified Image');
+
+Export.image.toDrive({
+  image: cLST,
+  description: 'LST_2023', // change to match desired date range
+  scale: 30,
+  region: ROI // change depending on defined boundary
+});

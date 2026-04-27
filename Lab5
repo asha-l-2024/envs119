@@ -76,3 +76,18 @@ Map.setCenter(31.2357, 30.0444, 11);
 
 Map.setZoom(12);
 
+var dwImage = ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1')
+             .filterDate(sum2023)
+             .filterBounds(ROI);
+
+var classification = dwImage.select('label');
+var dwVisParams = {
+  min: 0,
+  max: 8,
+  palette: [
+    '#419BDF', '#397D49', '#88B053', '#7A87C6', '#E49635', '#DFC35A',
+    '#C4281B', '#A59B8F', '#B39FE1'
+  ]
+};
+
+Map.addLayer(classification, dwVisParams, 'Classified Image');

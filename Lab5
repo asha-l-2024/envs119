@@ -46,3 +46,33 @@ var emissivity = brightTemp.map(function(image)
                     })).rename('emissivity'));
           }
           );
+          
+var LST = emissivity.map(function(image)
+          {
+            return image.expression(
+            'A / (1 +(0.0000115 * (A / 0.01438) * log(B)))',
+            {
+              'A' : image.select('brightTemp'),
+              'B' : image.select('emissivity')
+            }).rename('LST');
+          });
+
+
+var cLST = LST.median();
+cLST = cLST.clip(ROI); // change "cairo" to the specified boundary
+
+var Cairo_LST = {
+  min: 90,
+  max: 125,
+  palette: [
+    'ffffff',  'df923d', 'f1b555', 'fcd163', '99b718', '74a901',
+    '66a000', '529400',  '207401', '004c00', 
+    '012e01', '011d01'
+  ],
+};
+Map.addLayer(cLST,Cairo_LST, 'CairoLST');
+
+Map.setCenter(31.2357, 30.0444, 11);
+
+Map.setZoom(12);
+

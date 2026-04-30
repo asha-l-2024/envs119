@@ -16,3 +16,26 @@ function addNDVI(image) {
     .rename('NDVI')
   return image.addBands(ndvi);
 }
+
+var landsatNDVI = landsat
+  .map(addNDVI)
+  .select('NDVI')
+  .mean();   
+  
+print('NDVIComposite', landsatNDVI);
+
+var ndviClip = landsatNDVI.clip(Imperial);
+
+function scaleLST(image) {
+  var lst = image.select('ST_B10')
+    .multiply(0.00341802)
+    .add(149.0)
+    .subtract(273.15); 
+  return image.addBands(lst.rename('LST_C'));
+}
+var landsatLST = landsat.map(scaleLST);
+var summerLST = landsatLST
+  .select('LST_C')
+  .mean()
+  .clip(Imperial);
+

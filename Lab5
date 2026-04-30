@@ -121,3 +121,14 @@ var ndviPhoenix = collectionPhoenix.map(function(image)
                 'RED': ee.Algorithms.Landsat.calibratedRadiance(image.select('B4'))
               }).rename('ndvi'));
           });
+          
+          
+var brightTempPhoenix = ndviPhoenix.map(function(image)
+          {
+          return image.addBands(
+            image.expression(
+            '(1321.08 / log(774.89 / L + 1)) * (9/5) - 459.67',
+            {
+              'L' : ee.Algorithms.Landsat.calibratedRadiance(image.select('B10'))
+            }).rename('brightTemp'));
+          });

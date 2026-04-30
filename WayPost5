@@ -39,3 +39,4 @@ var summerLST = landsatLST
   .mean()
   .clip(Imperial);
 
+

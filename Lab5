@@ -103,3 +103,9 @@ Export.image.toDrive({
   scale: 30,
   region: ROI // change depending on defined boundary
 });
+
+//Phoenix, Arizona
+var collection = Landsat8
+    .filterDate(sum2023) 
+    .filterBounds(phoenix) 
+    .filterMetadata('CLOUD_COVER', 'less_than', 45);

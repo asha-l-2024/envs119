@@ -107,90 +107,90 @@ Export.image.toDrive({
   region: ROI // change depending on defined boundary
 });
 
-//Phoenix, Arizona
-var collectionPhoenix = Landsat8
-    .filterDate(sum2023) 
-    .filterBounds(phoenix) 
-    .filterMetadata('CLOUD_COVER', 'less_than', 45);
+// //Phoenix, Arizona
+// var collectionPhoenix = Landsat8
+//     .filterDate(sum2023) 
+//     .filterBounds(phoenix) 
+//     .filterMetadata('CLOUD_COVER', 'less_than', 45);
     
 
-var ndviPhoenix = collectionPhoenix.map(function(image)
-          {
-              return image.addBands(
-                image.expression(
-                '(NIR - RED) / (NIR + RED)', 
-              { 
-                'NIR': ee.Algorithms.Landsat.calibratedRadiance(image.select('B5')),
-                'RED': ee.Algorithms.Landsat.calibratedRadiance(image.select('B4'))
-              }).rename('ndvi'));
-          });
+// var ndviPhoenix = collectionPhoenix.map(function(image)
+//           {
+//               return image.addBands(
+//                 image.expression(
+//                 '(NIR - RED) / (NIR + RED)', 
+//               { 
+//                 'NIR': ee.Algorithms.Landsat.calibratedRadiance(image.select('B5')),
+//                 'RED': ee.Algorithms.Landsat.calibratedRadiance(image.select('B4'))
+//               }).rename('ndvi'));
+//           });
           
           
-var brightTempPhoenix = ndviPhoenix.map(function(image)
-          {
-          return image.addBands(
-            image.expression(
-            '(1321.08 / log(774.89 / L + 1)) * (9/5) - 459.67',
-            {
-              'L' : ee.Algorithms.Landsat.calibratedRadiance(image.select('B10'))
-            }).rename('brightTemp'));
-          });
+// var brightTempPhoenix = ndviPhoenix.map(function(image)
+//           {
+//           return image.addBands(
+//             image.expression(
+//             '(1321.08 / log(774.89 / L + 1)) * (9/5) - 459.67',
+//             {
+//               'L' : ee.Algorithms.Landsat.calibratedRadiance(image.select('B10'))
+//             }).rename('brightTemp'));
+//           });
           
-var emissivityPhoenix = brightTempPhoenix.map(function(image)
-          {
-            return image.addBands(image.select('ndvi')
-              .where(image.select('ndvi').lt(0), 0.9925)
-              .where(image.select('ndvi').gte(0) && image.select('ndvi').lt(0.15), 0.923)
-              .where(image.select('ndvi').gt(0.727), 0.986)
-              .where(image.select('ndvi').gte(0.15) && image.select('ndvi').lt(0.727), 
-                image.expression(
-                  '1.0094 + 0.047 * log(A)',
-                    {
-                      'A' : image.select('ndvi')
-                    })).rename('emissivity'));
-          }
-          );
+// var emissivityPhoenix = brightTempPhoenix.map(function(image)
+//           {
+//             return image.addBands(image.select('ndvi')
+//               .where(image.select('ndvi').lt(0), 0.9925)
+//               .where(image.select('ndvi').gte(0) && image.select('ndvi').lt(0.15), 0.923)
+//               .where(image.select('ndvi').gt(0.727), 0.986)
+//               .where(image.select('ndvi').gte(0.15) && image.select('ndvi').lt(0.727), 
+//                 image.expression(
+//                   '1.0094 + 0.047 * log(A)',
+//                     {
+//                       'A' : image.select('ndvi')
+//                     })).rename('emissivity'));
+//           }
+//           );
           
-var LSTPhoenix = emissivityPhoenix.map(function(image)
-          {
-            return image.expression(
-            'A / (1 +(0.0000115 * (A / 0.01438) * log(B)))',
-            {
-              'A' : image.select('brightTemp'),
-              'B' : image.select('emissivity')
-            }).rename('LST');
-          });
+// var LSTPhoenix = emissivityPhoenix.map(function(image)
+//           {
+//             return image.expression(
+//             'A / (1 +(0.0000115 * (A / 0.01438) * log(B)))',
+//             {
+//               'A' : image.select('brightTemp'),
+//               'B' : image.select('emissivity')
+//             }).rename('LST');
+//           });
           
 
-var cLSTPhoenix = LSTPhoenix.median();
-cLSTPhoenix = cLSTPhoenix.clip(phoenix); 
+// var cLSTPhoenix = LSTPhoenix.median();
+// cLSTPhoenix = cLSTPhoenix.clip(phoenix); 
 
-//Same visualization parameters as Cairo
-Map.addLayer(cLSTPhoenix,Cairo_LST, 'PhoenixLST');
+// //Same visualization parameters as Cairo
+// Map.addLayer(cLSTPhoenix,Cairo_LST, 'PhoenixLST');
 
-Map.setCenter(-112.0725, 33.4483, 11);
+// Map.setCenter(-112.0725, 33.4483, 11);
 
-Map.setZoom(12);
+// Map.setZoom(12);
 
-var dwImagePhoenix = ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1')
-             .filterDate(sum2023)
-             .filterBounds(phoenix);
+// var dwImagePhoenix = ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1')
+//             .filterDate(sum2023)
+//             .filterBounds(phoenix);
 
-var classificationPhoenix = dwImagePhoenix.select('label');
-var dwVisParamsPhoenix = {
-  min: 0,
-  max: 8,
-  palette: [
-    '#419BDF', '#397D49', '#88B053', '#7A87C6', '#E49635', '#DFC35A',
-    '#C4281B', '#A59B8F', '#B39FE1'
-  ]
-};
+// var classificationPhoenix = dwImagePhoenix.select('label');
+// var dwVisParamsPhoenix = {
+//   min: 0,
+//   max: 8,
+//   palette: [
+//     '#419BDF', '#397D49', '#88B053', '#7A87C6', '#E49635', '#DFC35A',
+//     '#C4281B', '#A59B8F', '#B39FE1'
+//   ]
+// };
 
-Map.addLayer(classificationPhoenix, dwVisParamsPhoenix, 'Classified Image');
+// Map.addLayer(classificationPhoenix, dwVisParamsPhoenix, 'Classified Image');
 
-Export.image.toDrive({
-  image: cLSTPhoenix,
-  description: 'PhoenixLST_2023', // change to match desired date range
-  scale: 30,
-  region: phoenix // change depending on defined boundary
-});
+// Export.image.toDrive({
+//   image: cLSTPhoenix,
+//   description: 'PhoenixLST_2023', // change to match desired date range
+//   scale: 30,
+//   region: phoenix // change depending on defined boundary
+// });

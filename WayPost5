@@ -4,7 +4,7 @@ var Imperial = counties
   .filter(ee.Filter.eq('STATEFP', '06'));
 
 Map.centerObject(Imperial, 8);
-Map.addLayer(Imperioal, {color: 'black'}, 'Imperial');
+Map.addLayer(Imperial, {color: 'black'}, 'Imperial');
 
 var landsat = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
   .filterBounds(Imperial)

@@ -1,0 +1,13 @@
+var counties = ee.FeatureCollection('TIGER/2018/Counties');
+var Imperial = counties
+  .filter(ee.Filter.eq('NAME', 'Imperial'))
+  .filter(ee.Filter.eq('STATEFP', '06'));
+
+Map.centerObject(Imperial, 8);
+Map.addLayer(Imperioal, {color: 'black'}, 'Imperial');
+
+var landsat = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
+  .filterBounds(Imperial)
+  .filterDate('2024-06-01', '2024-08-31')
+  .filter(ee.Filter.lt('CLOUD_COVER', 10));
+

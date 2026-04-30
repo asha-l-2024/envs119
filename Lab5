@@ -105,7 +105,19 @@ Export.image.toDrive({
 });
 
 //Phoenix, Arizona
-var collection = Landsat8
+var collectionPhoenix = Landsat8
     .filterDate(sum2023) 
     .filterBounds(phoenix) 
     .filterMetadata('CLOUD_COVER', 'less_than', 45);
+    
+
+var ndviPhoenix = collectionPhoenix.map(function(image)
+          {
+              return image.addBands(
+                image.expression(
+                '(NIR - RED) / (NIR + RED)', 
+              { 
+                'NIR': ee.Algorithms.Landsat.calibratedRadiance(image.select('B5')),
+                'RED': ee.Algorithms.Landsat.calibratedRadiance(image.select('B4'))
+              }).rename('ndvi'));
+          });

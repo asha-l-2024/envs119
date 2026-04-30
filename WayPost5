@@ -133,5 +133,6 @@ var scatter = ui.Chart.feature.byFeature(
 });
 print(scatter);
 
+//NDVI Histogram
 
 

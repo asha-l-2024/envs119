@@ -82,5 +82,25 @@ var hist = ui.Chart.image.histogram({
 });
 print(hist);
 
+var combined = ndviClip
+  .rename('NDVI')
+  .addBands(
+    summerLST
+      .rename('LST')
+      .unmask(-999)
+  );
+var points = ee.FeatureCollection.randomPoints({
+  region: Imperial,
+  points: 2000,
+  seed: 42
+});
+var samples = combined.sample({
+  region: Imperial,
+  scale: 30,
+  numPixels: 3000,
+  seed: 42
+})
+.filter(ee.Filter.notNull(['NDVI', 'LST']));
+
 
 

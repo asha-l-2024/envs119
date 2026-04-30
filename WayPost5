@@ -102,5 +102,36 @@ var samples = combined.sample({
 })
 .filter(ee.Filter.notNull(['NDVI', 'LST']));
 
+print('Sample', samples.size());
+print(samples.first());
+
+var scatter = ui.Chart.feature.byFeature(
+  samples,
+  'NDVI',
+  'LST'
+)
+.setChartType('ScatterChart')
+.setOptions({
+  title: 'NDVI vs Land Surface Temperature (Summer of 2024)',
+  hAxis: {
+    title: 'NDVI',
+    viewWindow: {min: -0.2, max: 0.7}
+  },
+  vAxis: {
+    title: 'Land Surface Temperature (°C)'
+  },
+  pointSize: 2,
+  dataOpacity: 0.35,
+   legend: { position: 'right' }, 
+  trendlines: {
+    0: {
+      type: 'linear',
+      color: 'red',
+      lineWidth: 2,
+      visibleInLegend: true
+    }}
+});
+print(scatter);
+
 
 

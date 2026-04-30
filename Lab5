@@ -165,7 +165,7 @@ cLSTPhoenix = cLSTPhoenix.clip(phoenix);
 //Same visualization parameters as Cairo
 Map.addLayer(cLSTPhoenix,Cairo_LST, 'PhoenixLST');
 
-// Map.setCenter(31.2357, 30.0444, 11);
+Map.setCenter(-112.0725, 33.4483, 11);
 
 Map.setZoom(12);
 

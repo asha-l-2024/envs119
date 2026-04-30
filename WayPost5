@@ -135,4 +135,15 @@ print(scatter);
 
 //NDVI Histogram
 
-
+var hist = ui.Chart.image.histogram({
+  image: ndviClip,
+  region: Imperial,
+  scale: 1000,
+  maxBuckets: 30
+})
+.setOptions({
+  title: 'Distribution of NDVI',
+  hAxis: {title: 'Temperature (°C)'},
+  vAxis: {title: 'Pixel Count'}
+});
+print(hist);

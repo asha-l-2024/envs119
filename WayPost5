@@ -135,7 +135,7 @@ print(scatter);
 
 //NDVI Histogram
 
-var hist = ui.Chart.image.histogram({
+var histNDVI = ui.Chart.image.histogram({
   image: ndviClip,
   region: Imperial,
   scale: 1000,
@@ -143,7 +143,7 @@ var hist = ui.Chart.image.histogram({
 })
 .setOptions({
   title: 'Distribution of NDVI',
-  hAxis: {title: 'Temperature (°C)'},
+  hAxis: {title: 'NDVI'},
   vAxis: {title: 'Pixel Count'}
 });
-print(hist);
+print(histNDVI);

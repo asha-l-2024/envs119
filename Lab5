@@ -1,7 +1,10 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var ROI = ee.FeatureCollection("users/alamanqueENVS119/Cairo"),
     Landsat8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_RT"),
-    phoenix = /* color: #98ff00 */ee.Geometry.Polygon(
+    phoenix = 
+    /* color: #98ff00 */
+    /* shown: false */
+    ee.Geometry.Polygon(
         [[[-112.45161627207621, 33.412242522413656],
           [-111.47383306895121, 33.240123332104254],
           [-111.51777838145121, 33.686924795906776],

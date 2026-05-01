@@ -206,7 +206,7 @@ Map.addLayer(laCounty, {color: 'red'}, 'Los Angeles County');
 var zcta = ee.FeatureCollection('TIGER/2010/ZCTA5');
 
 // Filter ZCTAs to LA County
-var zcta_LA = zcta.filterBounds(laCounty);
+var zctaLA = zcta.filterBounds(laCounty);
 
 Map.centerObject(laCounty, 9);  // Zoom into LA County
 

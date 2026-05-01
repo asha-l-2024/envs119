@@ -302,10 +302,26 @@ var beverlyHills = zcta.filter(ee.Filter.inList('ZCTA5CE10', [
   '90210', '90211', '90212'
 ]));
 
+var beverlyHillsStats = cLST.reduceRegions({
+  collection: beverlyHills,  
+  reducer: ee.Reducer.mean(),  // Calculate mean LST per region (zip code)
+  scale: 30,  // Landsat 9 has 30m resolution
+  tileScale: 16,  
+});
+
 // Separate Downtown LA
 var downtownLA = zcta.filter(ee.Filter.inList('ZCTA5CE10', [
   '90012', '90013', '90014', '90015', '90017'
 ]));
+
+var downtownLAStats = cLST.reduceRegions({
+  collection: downtownLAStats,  
+  reducer: ee.Reducer.mean(),  // Calculate mean LST per region (zip code)
+  scale: 30,  // Landsat 9 has 30m resolution
+  tileScale: 16,  
+});
+
+
 
 print(beverlyHills)
 print(downtownLA)

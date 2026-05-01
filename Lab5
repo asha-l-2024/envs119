@@ -315,7 +315,7 @@ var downtownLA = zcta.filter(ee.Filter.inList('ZCTA5CE10', [
 ]));
 
 var downtownLAStats = cLST.reduceRegions({
-  collection: downtownLAStats,  
+  collection: downtownLA,  
   reducer: ee.Reducer.mean(),  // Calculate mean LST per region (zip code)
   scale: 30,  // Landsat 9 has 30m resolution
   tileScale: 16,  
@@ -323,5 +323,5 @@ var downtownLAStats = cLST.reduceRegions({
 
 
 
-print(beverlyHills)
-print(downtownLA)
+print(beverlyHillsStats)
+print(downtownLAStats)

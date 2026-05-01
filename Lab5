@@ -266,3 +266,34 @@ var LST = emissivity.map(function(image)
 var cLST = LST.median();
 cLST = cLST.clip(laCounty); 
 
+
+var LA_LST = {
+  min: 90,
+  max: 125,
+  palette: [
+    'blue',      // Coolest temperatures
+    'cyan',      // Slightly warmer
+    'green',     // Moderate temperatures
+    'yellow',    // Warmer
+    'orange',    // Hotter
+    'red',       // Hottest
+    'darkred',   // Very hot
+    'darkorange', // Extreme hot
+    'purple'     // For extreme temperatures (optional for extended range)
+  ]
+};
+
+var zonalStats = cLST.reduceRegions({
+  collection: zctaLA,  // ZCTA boundaries for LA County
+  reducer: ee.Reducer.mean(),  // Calculate mean LST per region (zip code)
+  scale: 30,  // Landsat 9 has 30m resolution
+  tileScale: 16,  
+});
+
+Export.table.toDrive({
+  collection: zonalStats,
+  description: 'Mean_LST_Per_Zip_Code_LA_2024_Celsius',
+  fileFormat: 'CSV',
+  folder: 'GEE_Test',
+});
+

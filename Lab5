@@ -194,3 +194,27 @@ Export.image.toDrive({
   scale: 30,
   region: phoenix // change depending on defined boundary
 });
+
+//Part 2
+// Load the Counties dataset for 2018
+var counties = ee.FeatureCollection("TIGER/2018/Counties");
+// Filter for Los Angeles County using the FIPS code (06037 is the FIPS code for LA County)
+var laCounty = counties.filter(ee.Filter.eq('GEOID', '06037'));
+// Visualize the LA County boundary
+Map.addLayer(laCounty, {color: 'red'}, 'Los Angeles County');
+// Load ZCTAs
+var zcta = ee.FeatureCollection('TIGER/2010/ZCTA5');
+
+// Filter ZCTAs to LA County
+var zcta_LA = zcta.filterBounds(laCounty);
+
+Map.centerObject(laCounty, 9);  // Zoom into LA County
+
+var Landsat9 = ee.ImageCollection("LANDSAT/LC09/C02/T1");
+var sum2024 = ee.DateRange('2024-07-01', '2024-08-31');
+var collection = Landsat9
+    .filterDate(sum2024) 
+    .filterBounds(laCounty) 
+    .filterMetadata('CLOUD_COVER', 'less_than', 45);
+
+

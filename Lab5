@@ -297,3 +297,13 @@ Export.table.toDrive({
   folder: 'GEE_Test',
 });
 
+// Separate Beverly Hills
+var beverlyHills = zcta.filter(ee.Filter.inList('ZCTA5CE10', [
+  '90210', '90211', '90212'
+]));
+
+// Separate Downtown LA
+var downtownLA = zcta.filter(ee.Filter.inList('ZCTA5CE10', [
+  '90012', '90013', '90014', '90015', '90017'
+]));
+

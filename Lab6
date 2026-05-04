@@ -14,9 +14,6 @@ var cImagery = imagery.mosaic();
 var ndwi = cImagery.normalizedDifference(['B5', 'B6']).rename('ndwi');
 Map.addLayer(ndwi, {}, 'NDWI', true);
 
-var cNDWI = ndwi.clip(RENO);
-Map.addLayer(cNDWI, {}, 'cNDWI', true);
-
 var waterVis = {
   min: 0,
   max: 1,
@@ -29,3 +26,8 @@ var waterVis = {
     '08519c'  // very wet (dark blue)
   ]
 };
+
+
+var cNDWI = ndwi.clip(RENO);
+Map.addLayer(cNDWI, waterVis, 'cNDWI', true);
+

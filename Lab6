@@ -48,3 +48,17 @@ var ndbi = dImagery.normalizedDifference(['B6', 'B5']).rename('ndbi');
 Map.addLayer(ndbi,ndbiVis, 'NDBI', false);
 var cNDBI = ndbi.clip(RENO);
 Map.addLayer(cNDBI, ndbiVis, 'cNDBI', true);
+
+var CollectionSentinel = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+  .filterDate ('2025-04-01' ,'2025-05-30')
+  .filterBounds(RENO)
+  .filterMetadata ('CLOUDY_PIXEL_PERCENTAGE', 'Less_Than', 20);
+var Reno_Sent = ee.Image(CollectionSentinel.mean());
+
+
+var EVI = Reno_Sent.expression ('float (2.5 * ((NIR - RED) / (NIR + 6 * RED - 7.5 * BLUE + 1)))', {
+    'NIR': Reno_Sent.select ('B8'),  
+    'RED': Reno_Sent.select ('B4'),
+    'BLUE': Reno_Sent.select ('B2')})
+
+

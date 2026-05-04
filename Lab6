@@ -45,6 +45,6 @@ var ndbiVis = {
 
 var dImagery =imagery.mosaic();
 var ndbi = dImagery.normalizedDifference(['B6', 'B5']).rename('ndbi');
-Map.addLayer(ndbi,{}, 'NDBI', false);
+Map.addLayer(ndbi,ndbiVis, 'NDBI', false);
 var cNDBI = ndbi.clip(RENO);
-Map.addLayer(cNDBI, {}, 'cNDBI', true);
+Map.addLayer(cNDBI, ndbiVis, 'cNDBI', true);

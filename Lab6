@@ -62,3 +62,19 @@ var EVI = Reno_Sent.expression ('float (2.5 * ((NIR - RED) / (NIR + 6 * RED - 7.
     'BLUE': Reno_Sent.select ('B2')})
 
 
+var cEVI  = EVI.clip(RENO);
+Map.addLayer(cEVI, {}, 'cEVI', true);
+
+
+var RENO_EVI = {
+  min: 0,
+  max: 1,
+  palette: [
+    'ffffff', 'ce7e45', 'df923d', 'f1b555', 'fcd163', '99b718', '74a901',
+    '66a000', '529400', '3e8601', '207401', '056201', '004c00', '023b01',
+    '012e01', '011d01', '011301'
+  ],
+};
+Map.addLayer(cEVI, RENO_EVI, 'ColorizedEVI');
+
+

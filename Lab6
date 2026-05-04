@@ -31,3 +31,20 @@ var waterVis = {
 var cNDWI = ndwi.clip(RENO);
 Map.addLayer(cNDWI, waterVis, 'cNDWI', true);
 
+var ndbiVis = {
+  min: -0.5, 
+  max: 0.6,  
+  palette: [
+    'ffffff', // low values
+    'f0f0f0', 
+    'fd8d3c', 
+    'f03b20',
+    'bd0026'  // High values 
+  ]
+};
+
+var dImagery =imagery.mosaic();
+var ndbi = dImagery.normalizedDifference(['B6', 'B5']).rename('ndbi');
+Map.addLayer(ndbi,{}, 'NDBI', false);
+var cNDBI = ndbi.clip(RENO);
+Map.addLayer(cNDBI, {}, 'cNDBI', true);

@@ -61,7 +61,7 @@ Map.addLayer(cNDBI, ndbiVis, 'cNDBI', true);
 var CollectionSentinel = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
   .filterDate ('2025-04-01' ,'2025-05-30')
   .filterBounds(RENO)
-  .filterMetadata ('CLOUDY_PIXEL_PERCENTAGE', 'Less_Than', 20);
+  .filterMetadata ('CLOUDY_PIXEL_PERCENTAGE', 'less_Than', 20);
 var Reno_Sent = ee.Image(CollectionSentinel.mean());
 
 
@@ -101,7 +101,8 @@ var cImageryPhoenix = imageryPhoenix.mosaic();
 //NDWI
 var ndwiPhoenix = cImageryPhoenix.normalizedDifference(['B5', 'B6']).rename('ndwi');
 Map.addLayer(ndwiPhoenix, {}, 'NDWI Phoenix', true);
-
+var cNDWIPhoenix = ndwiPhoenix.clip(PHOENIX);
+Map.addLayer(cNDWIPhoenix, waterVis, 'cNDWI Phoenix', true);
 //NDBI
 var dImageryPhoenix = imageryPhoenix.mosaic();
 var ndbiPhoenix = dImageryPhoenix.normalizedDifference(['B6', 'B5']).rename('ndbi');
@@ -113,7 +114,7 @@ Map.addLayer(cNDBIPhoenix, ndbiVis, 'cNDBI Phoenix', true);
 var CollectionSentinelPhoenix = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
   .filterDate ('2025-04-01' ,'2025-05-30')
   .filterBounds(PHOENIX)
-  .filterMetadata ('CLOUDY_PIXEL_PERCENTAGE', 'Less_Than', 20);
+  .filterMetadata ('CLOUDY_PIXEL_PERCENTAGE', 'less_Than', 20);
 var Phoenix_Sent = ee.Image(CollectionSentinelPhoenix.mean());
 
 
@@ -124,7 +125,7 @@ var EVIPhoenix = Phoenix_Sent.expression ('float (2.5 * ((NIR - RED) / (NIR + 6 
 
 
 var cEVIPhoenix  = EVIPhoenix.clip(PHOENIX);
-Map.addLayer(cEVIPhoenix, {}, 'cEVI', true);
+Map.addLayer(cEVIPhoenix, {}, 'cEVI Phoenix', true);
 
 
 var PHOENIX_EVI = {
@@ -136,4 +137,4 @@ var PHOENIX_EVI = {
     '012e01', '011d01', '011301'
   ],
 };
-Map.addLayer(cEVIPhoenix, PHOENIX_EVI, 'ColorizedEVI');
+Map.addLayer(cEVIPhoenix, PHOENIX_EVI, 'ColorizedEVI Phoenix');

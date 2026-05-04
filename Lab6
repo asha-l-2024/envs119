@@ -1,6 +1,15 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var RENO = ee.FeatureCollection("users/jdiales_NASA/TMSAFinal"),
-    Landsat8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_TOA");
+    Landsat8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_TOA"),
+    Phoenix = 
+    /* color: #d63000 */
+    /* shown: false */
+    ee.Geometry.Polygon(
+        [[[-111.57904846191406, 33.14697442313331],
+          [-111.44721252441406, 33.53474987447941],
+          [-112.35358459472656, 33.83870516642612],
+          [-112.5266192626953, 33.45],
+          [-112.05695373535156, 33.291731575326814]]]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 Map.setCenter(-119.8143, 39.5299, 10);
 
@@ -77,4 +86,54 @@ var RENO_EVI = {
 };
 Map.addLayer(cEVI, RENO_EVI, 'ColorizedEVI');
 
+//Question/Task 3: Phoenix Arizona
 
+Map.setCenter(-112.07, 33.45, 10)
+
+
+var imageryPhoenix = Landsat8
+            .filterBounds(PHOENIX)
+            .filterDate('2025-06-01', '2025-06-30')
+            .filterMetadata('CLOUD_COVER','less_than',10);
+
+var cImageryPhoenix = imageryPhoenix.mosaic();
+
+//NDWI
+var ndwiPhoenix = cImageryPhoenix.normalizedDifference(['B5', 'B6']).rename('ndwi');
+Map.addLayer(ndwiPhoenix, {}, 'NDWI Phoenix', true);
+
+//NDBI
+var dImagery = imageryPhoenix.mosaic();
+var ndbiPhoenix = dImageryPhoenix.normalizedDifference(['B6', 'B5']).rename('ndbi');
+Map.addLayer(ndbiPhoenix,ndbiVis, 'NDBI Phoenix', false);
+var cNDBIPhoenix = ndbiPhoenix.clip(PHOENIX);
+Map.addLayer(cNDBIPhoenix, ndbiVis, 'cNDBI Phoenix', true);
+
+//EVI
+var CollectionSentinelPhoenix = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+  .filterDate ('2025-04-01' ,'2025-05-30')
+  .filterBounds(PHOENIX)
+  .filterMetadata ('CLOUDY_PIXEL_PERCENTAGE', 'Less_Than', 20);
+var Phoenix_Sent = ee.Image(CollectionSentinelPhoenix.mean());
+
+
+var EVIPhoenix = Phoenix_Sent.expression ('float (2.5 * ((NIR - RED) / (NIR + 6 * RED - 7.5 * BLUE + 1)))', {
+    'NIR': Phoenix_Sent.select ('B8'),  
+    'RED': Phoenix_Sent.select ('B4'),
+    'BLUE': Phoenix_Sent.select ('B2')})
+
+
+var cEVI  = EVI.clip(RENO);
+Map.addLayer(cEVI, {}, 'cEVI', true);
+
+
+var RENO_EVI = {
+  min: 0,
+  max: 1,
+  palette: [
+    'ffffff', 'ce7e45', 'df923d', 'f1b555', 'fcd163', '99b718', '74a901',
+    '66a000', '529400', '3e8601', '207401', '056201', '004c00', '023b01',
+    '012e01', '011d01', '011301'
+  ],
+};
+Map.addLayer(cEVI, RENO_EVI, 'ColorizedEVI');

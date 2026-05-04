@@ -17,3 +17,15 @@ Map.addLayer(ndwi, {}, 'NDWI', true);
 var cNDWI = ndwi.clip(RENO);
 Map.addLayer(cNDWI, {}, 'cNDWI', true);
 
+var waterVis = {
+  min: 0,
+  max: 1,
+  palette: [
+    'f7fbff', // very dry (almost white)
+    'deebf7',
+    'c6dbef',
+    '9ecae1',
+    '3182bd',
+    '08519c'  // very wet (dark blue)
+  ]
+};.  

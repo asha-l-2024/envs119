@@ -1,7 +1,7 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var RENO = ee.FeatureCollection("users/jdiales_NASA/TMSAFinal"),
     Landsat8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_TOA"),
-    Phoenix = 
+    PHOENIX = 
     /* color: #d63000 */
     /* shown: false */
     ee.Geometry.Polygon(
@@ -103,7 +103,7 @@ var ndwiPhoenix = cImageryPhoenix.normalizedDifference(['B5', 'B6']).rename('ndw
 Map.addLayer(ndwiPhoenix, {}, 'NDWI Phoenix', true);
 
 //NDBI
-var dImagery = imageryPhoenix.mosaic();
+var dImageryPhoenix = imageryPhoenix.mosaic();
 var ndbiPhoenix = dImageryPhoenix.normalizedDifference(['B6', 'B5']).rename('ndbi');
 Map.addLayer(ndbiPhoenix,ndbiVis, 'NDBI Phoenix', false);
 var cNDBIPhoenix = ndbiPhoenix.clip(PHOENIX);
@@ -123,11 +123,11 @@ var EVIPhoenix = Phoenix_Sent.expression ('float (2.5 * ((NIR - RED) / (NIR + 6 
     'BLUE': Phoenix_Sent.select ('B2')})
 
 
-var cEVI  = EVI.clip(RENO);
-Map.addLayer(cEVI, {}, 'cEVI', true);
+var cEVIPhoenix  = EVIPhoenix.clip(PHOENIX);
+Map.addLayer(cEVIPhoenix, {}, 'cEVI', true);
 
 
-var RENO_EVI = {
+var PHOENIX_EVI = {
   min: 0,
   max: 1,
   palette: [
@@ -136,4 +136,4 @@ var RENO_EVI = {
     '012e01', '011d01', '011301'
   ],
 };
-Map.addLayer(cEVI, RENO_EVI, 'ColorizedEVI');
+Map.addLayer(cEVIPhoenix, PHOENIX_EVI, 'ColorizedEVI');

@@ -1,3 +1,16 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var table = ee.FeatureCollection("users/jdiales_NASA/TMSAFinal");
+var RENO = ee.FeatureCollection("users/jdiales_NASA/TMSAFinal"),
+    Landsat8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_TOA");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
+Map.setCenter(-119.8143, 39.5299, 10);
+
+// Load Landsat 
+var imagery = Landsat8
+            .filterBounds(RENO)
+            .filterDate('2025-06-01', '2025-06-30')
+            .filterMetadata('CLOUD_COVER','less_than',10);
+
+var cImagery = imagery.mosaic();
+var ndwi = cImagery.normalizedDifference(['B5', 'B6']).rename('ndwi');
+Map.addLayer(ndwi, {}, 'NDWI', true);
+

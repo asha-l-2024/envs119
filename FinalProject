@@ -1,1 +1,18 @@
 var roi = ee.Geometry.Point([-111.38089, 33.21176]);
+
+// Load a Landsat 8 image from 2020
+var before = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
+    .filterBounds(roi)
+    .filterDate('2015-01-01', '2015-12-31')
+    .median();  // Take the median image for the year
+    
+var after = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
+    .filterBounds(roi)
+    .filterDate('2025-01-01', '2025-12-31')
+    .median();  // Take the median image for the year
+      
+    
+// Visualize the image (true color)
+Map.centerObject(roi, 10);  // Center the map on ROI
+Map.addLayer(image, {bands: ['B4', 'B3', 'B2'], min: 0, max: 0.3}, 'Landsat 8 (True Color)');
+

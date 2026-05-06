@@ -22,7 +22,7 @@ var tcBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
 
 var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .filterBounds(roi)
-    .filterDate('2014-01-01', '2014-12-31') 
+    .filterDate('2024-01-01', '2024-12-31') 
     .select('tmmx')
     .median()
     .multiply(0.1); // TerraClimate scale factor for Celsius

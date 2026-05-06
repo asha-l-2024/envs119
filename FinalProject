@@ -12,6 +12,21 @@ var after = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
     .median();  // Take the median image for the year
       
     
+var tcBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roi)
+    .filterDate('2014-01-01', '2014-12-31') 
+    .select('tmmx')
+    .median()
+    .multiply(0.1); // TerraClimate scale factor for Celsius
+
+
+var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roi)
+    .filterDate('2014-01-01', '2014-12-31') 
+    .select('tmmx')
+    .median()
+    .multiply(0.1); // TerraClimate scale factor for Celsius
+
 
 
 

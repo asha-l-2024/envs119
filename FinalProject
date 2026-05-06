@@ -6,72 +6,48 @@ var DataCenterAreas = /* color: #d6449f */ee.Geometry.Polygon(
           [-111.65280742587727, 33.35833838842069]]]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var roi = ee.Geometry.Point([-111.38089, 33.21176]);
+Map.centerObject(roi, 15);
 
-// Load a Landsat 8 image from 2020
-var before = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
+//Before Data
+var collection2015 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
     .filterBounds(roi)
-    .filterDate('2015-01-01', '2015-12-31')
-    .median();  // Take the median image for the year
-    
-var after = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
+    .filterDate('2015-06-01', '2015-08-31')
+    .median();
+
+// Calculate Celsius (Raw * Scale + Offset) - 273.15
+var lst2015 = collection2015.select('ST_B10')
+    .multiply(0.00341802)
+    .add(149.0)
+    .subtract(273.15);
+
+// After Data
+var collection2024 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
     .filterBounds(roi)
-    .filterDate('2024-01-01', '2024-12-31')
-    .median();  // Take the median image for the year
-      
-    
+    .filterDate('2024-06-01', '2024-08-31')
+    .median();
+
+var lst2024 = collection2024.select('ST_B10')
+    .multiply(0.00341802)
+    .add(149.0)
+    .subtract(273.15);
+
+//Land surface temperature difference
+var lstChange = lst2024.subtract(lst2015);
+
+// Terraclimate def difference
 var tcBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi)
-    .filterDate('2014-01-01', '2014-12-31') 
-    .select('def', 'pdsi')
-    .median()
-    .multiply(0.1); // TerraClimate scale factor for Celsius
-
-
+    .filterBounds(roi).filterDate('2014-01-01', '2014-12-31').select('def').median();
 var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi)
-    .filterDate('2024-01-01', '2024-12-31') 
-    .select('def', 'pdsi')
-    .median()
-    .multiply(0.1); // TerraClimate scale factor for Celsius
-
-
-Map.centerObject(roi, 15);  
-
-//Water Deficit
-
+    .filterBounds(roi).filterDate('2023-01-01', '2023-12-31').select('def').median();
 var defChange = tcAfter.subtract(tcBefore);
 
-var stats = defChange.reduceRegion({
-  reducer: ee.Reducer.minMax(),
-  geometry: roi.buffer(10000),
-  scale: 4638
-});
+// --- 5. VISUALIZATION ---
 
-print('Actual Deficit Change Range:', stats);
+// LST Change
+Map.addLayer(lstChange, {min: 0, max: 8, palette: ['white', '#ffcc00', '#ff0000']}, 'LST Heat Increase (30m)');
 
-var changeVis = {
-  min: 307.98669728036526, // Adjust these based on the print output above
-  max: 733.8224446602924, 
-  palette: ['#0000FF', '#FFFFFF', '#FF0000'] 
-};
-var tcBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi).filterDate('2014-01-01', '2014-12-31').select('def', 'pdsi').median();
+// TerraClimate Change
+Map.addLayer(defChange, {min: 300, max: 700, palette: ['#f7fbff', '#6baed6', '#08306b']}, 'Regional Deficit Increase (4km)');
 
-var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi).filterDate('2023-01-01', '2023-12-31').select('def', 'pdsi').median();
-
-var defChange = tcAfter.select('def').subtract(tcBefore.select('def'));
-
-Map.addLayer(defChange, changeVis, 'Nuanced Water Deficit Change');
-// 2. Climate Water Deficit (Higher = More water stress)
-var defVis = {min: 0, max: 100, palette: ['white', 'blue', 'red']};
-Map.addLayer(tcBefore.select('def'), defVis, 'Water Deficit (2014)', false);
-Map.addLayer(tcAfter.select('def'), defVis, 'Water Deficit (2023)', false);
-
-//pdsi
-var pdsiBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi).filterDate('2014-01-01', '2014-12-31').select('pdsi').median();
-var pdsiAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi).filterDate('2023-01-01', '2023-12-31').select('pdsi').median();
-    
-Map.addLayer(pdsiAfter.subtract(pdsiBefore), {min: 46.646798333590596, max: 198.8567477657002, palette: ['blue', 'white', 'red']}, 'PDSI Nuance Change');
+// Satellite Visuals (True Color)
+Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Satellite View 2024', false);

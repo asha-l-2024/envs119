@@ -52,3 +52,55 @@ Map.addLayer(defChange, {min: 388.44705035507957, max: 595.3924644805259, palett
 
 // Satellite Visuals (True Color)
 Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Satellite View 2024', false);
+// --- 6. TIME-SERIES GRAPHING (2010 - 2024) ---
+
+// Define the time range for the graph
+var startDate = '2010-01-01';
+var endDate = '2024-12-31';
+
+// Load the full time-series collection
+var tcSeries = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roi)
+    .filterDate(startDate, endDate);
+
+// 1. Chart Actual Evapotranspiration (AET)
+// AET scale factor is 1 (units: mm)
+var aetChart = ui.Chart.image.series({
+  imageCollection: tcSeries.select('aet'),
+  region: roi,
+  reducer: ee.Reducer.mean(),
+  scale: 4638,
+  xProperty: 'system:time_start'
+})
+.setOptions({
+  title: 'Actual Evapotranspiration (AET) Over Time',
+  vAxis: {title: 'AET (mm)'},
+  hAxis: {title: 'Date'},
+  lineWidth: 1,
+  pointSize: 3,
+  series: {0: {color: 'blue'}}
+});
+
+print(aetChart);
+
+// 2. Chart PDSI (Drought Index)
+// PDSI scale factor in TerraClimate is 0.01
+var pdsiChart = ui.Chart.image.series({
+  imageCollection: tcSeries.select('pdsi').map(function(img){
+    return img.multiply(0.01).set('system:time_start', img.get('system:time_start'));
+  }),
+  region: roi,
+  reducer: ee.Reducer.mean(),
+  scale: 4638,
+  xProperty: 'system:time_start'
+})
+.setOptions({
+  title: 'Palmer Drought Severity Index (PDSI) Over Time',
+  vAxis: {title: 'PDSI Index', viewWindow: {min: -7, max: 7}},
+  hAxis: {title: 'Date'},
+  lineWidth: 1,
+  pointSize: 3,
+  series: {0: {color: 'red'}}
+});
+
+print(pdsiChart);

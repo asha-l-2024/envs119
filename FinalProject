@@ -62,15 +62,6 @@ var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
 
 var defChange = tcAfter.select('def').subtract(tcBefore.select('def'));
 
-// --- 3. DYNAMIC NUANCE STRETCHING ---
-// For Water Deficit: Red = Increase in water stress (Bad)
-// We use a tight min/max to see the subtle differences
-Map.addLayer(defChange, {
-  min: 20, 
-  max: 150, 
-  palette: ['white', '#ffebcc', '#ff6600', '#ff0000']
-}, 'Nuanced Deficit INCREASE (Red is Drier)');
-
 Map.addLayer(defChange, changeVis, 'Nuanced Water Deficit Change');
 // 2. Climate Water Deficit (Higher = More water stress)
 var defVis = {min: 0, max: 100, palette: ['white', 'blue', 'red']};

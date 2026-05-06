@@ -28,12 +28,36 @@ var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .multiply(0.1); // TerraClimate scale factor for Celsius
 
 
+Map.centerObject(roi, 1);  
 
+//Water Deficit
 
-// Visualize the image (true color)
-Map.centerObject(roi, 10);  
+var defChange = tcAfter.subtract(tcBefore);
 
+var stats = defChange.reduceRegion({
+  reducer: ee.Reducer.minMax(),
+  geometry: roi.buffer(10000),
+  scale: 4638
+});
+
+print('Actual Deficit Change Range:', stats);
+
+var changeVis = {
+  min: -10, // Adjust these based on the print output above
+  max: 10, 
+  palette: ['#0000FF', '#FFFFFF', '#FF0000'] 
+};
+
+Map.addLayer(defChange, changeVis, 'Nuanced Water Deficit Change');
 // 2. Climate Water Deficit (Higher = More water stress)
 var defVis = {min: 0, max: 100, palette: ['white', 'blue', 'red']};
 Map.addLayer(tcBefore.select('def'), defVis, 'Water Deficit (2014)', false);
 Map.addLayer(tcAfter.select('def'), defVis, 'Water Deficit (2023)', false);
+
+//pdsi
+var pdsiBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roi).filterDate('2014-01-01', '2014-12-31').select('pdsi').median();
+var pdsiAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roi).filterDate('2023-01-01', '2023-12-31').select('pdsi').median();
+    
+Map.addLayer(pdsiAfter.subtract(pdsiBefore), {min: -2, max: 2, palette: ['red', 'white', 'blue']}, 'PDSI Nuance Change');

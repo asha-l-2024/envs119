@@ -67,7 +67,6 @@ Map.addLayer(defChange, changeVis, 'Nuanced Water Deficit Change');
 var defVis = {min: 0, max: 100, palette: ['white', 'blue', 'red']};
 Map.addLayer(tcBefore.select('def'), defVis, 'Water Deficit (2014)', false);
 Map.addLayer(tcAfter.select('def'), defVis, 'Water Deficit (2023)', false);
-Map.addLayer(tcAfter.select('def'), defVis, 'Water Deficit (2023)', false);
 
 //pdsi
 var pdsiBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")

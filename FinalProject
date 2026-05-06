@@ -42,8 +42,7 @@ var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .filterBounds(roi).filterDate('2023-01-01', '2023-12-31').select('def').median();
 var defChange = tcAfter.subtract(tcBefore);
 
-// --- 5. VISUALIZATION ---
-
+//Visualization
 // LST Change
 Map.addLayer(lstChange, {min: -3.8926962703855468, max: 9.75115291048014, palette: ['white', '#ffcc00', '#ff0000']}, 'LST Heat Increase (30m)');
 
@@ -52,19 +51,17 @@ Map.addLayer(defChange, {min: 388.44705035507957, max: 595.3924644805259, palett
 
 // Satellite Visuals (True Color)
 Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Satellite View 2024', false);
-// --- 6. TIME-SERIES GRAPHING (2010 - 2024) ---
 
-// Define the time range for the graph
+
+//Graphs
 var startDate = '2010-01-01';
 var endDate = '2024-12-31';
 
-// Load the full time-series collection
 var tcSeries = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .filterBounds(roi)
     .filterDate(startDate, endDate);
 
-// 1. Chart Actual Evapotranspiration (AET)
-// AET scale factor is 1 (units: mm)
+//AET Chart
 var aetChart = ui.Chart.image.series({
   imageCollection: tcSeries.select('aet'),
   region: roi,
@@ -83,8 +80,7 @@ var aetChart = ui.Chart.image.series({
 
 print(aetChart);
 
-// 2. Chart PDSI (Drought Index)
-// PDSI scale factor in TerraClimate is 0.01
+//PDSI Chart
 var pdsiChart = ui.Chart.image.series({
   imageCollection: tcSeries.select('pdsi').map(function(img){
     return img.multiply(0.01).set('system:time_start', img.get('system:time_start'));
@@ -104,3 +100,36 @@ var pdsiChart = ui.Chart.image.series({
 });
 
 print(pdsiChart);
+
+//LST Time Series Graph
+var lstTimeSeries = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
+    .filterBounds(roi)
+    .filter(ee.Filter.calendarRange(6, 8, 'month')) // Only June, July, August
+    .map(function(image) {
+      var celsius = image.select('ST_B10')
+        .multiply(0.00341802)
+        .add(149.0)
+        .subtract(273.15)
+        .rename('LST_Celsius');
+      return image.addBands(celsius).set('system:time_start', image.get('system:time_start'));
+    });
+
+// Chart the LST
+var lstChart = ui.Chart.image.series({
+  imageCollection: lstTimeSeries.select('LST_Celsius'),
+  region: roi,
+  reducer: ee.Reducer.mean(),
+  scale: 30,
+  xProperty: 'system:time_start'
+})
+.setOptions({
+  title: 'Summer Land Surface Temperature (LST) Over Time',
+  vAxis: {title: 'Temperature (°C)'},
+  hAxis: {title: 'Year'},
+  lineWidth: 1,
+  pointSize: 5,
+  trendlines: {0: {color: 'red', lineWidth: 1, opacity: 0.5}}, // Adds a trend line
+  series: {0: {color: 'orange'}}
+});
+
+print(lstChart);

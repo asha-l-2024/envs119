@@ -1,3 +1,10 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var DataCenterAreas = /* color: #d6449f */ee.Geometry.Polygon(
+        [[[-111.65220661105793, 33.34858801543979],
+          [-111.60036487521809, 33.348874806704146],
+          [-111.60173816623372, 33.35797993816463],
+          [-111.65280742587727, 33.35833838842069]]]);
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
 var roi = ee.Geometry.Point([-111.38089, 33.21176]);
 
 // Load a Landsat 8 image from 2020
@@ -28,7 +35,7 @@ var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .multiply(0.1); // TerraClimate scale factor for Celsius
 
 
-Map.centerObject(roi, 1);  
+Map.centerObject(roi, 15);  
 
 //Water Deficit
 
@@ -43,15 +50,32 @@ var stats = defChange.reduceRegion({
 print('Actual Deficit Change Range:', stats);
 
 var changeVis = {
-  min: -10, // Adjust these based on the print output above
-  max: 10, 
+  min: 307.98669728036526, // Adjust these based on the print output above
+  max: 733.8224446602924, 
   palette: ['#0000FF', '#FFFFFF', '#FF0000'] 
 };
+var tcBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roi).filterDate('2014-01-01', '2014-12-31').select('def', 'pdsi').median();
+
+var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roi).filterDate('2023-01-01', '2023-12-31').select('def', 'pdsi').median();
+
+var defChange = tcAfter.select('def').subtract(tcBefore.select('def'));
+
+// --- 3. DYNAMIC NUANCE STRETCHING ---
+// For Water Deficit: Red = Increase in water stress (Bad)
+// We use a tight min/max to see the subtle differences
+Map.addLayer(defChange, {
+  min: 20, 
+  max: 150, 
+  palette: ['white', '#ffebcc', '#ff6600', '#ff0000']
+}, 'Nuanced Deficit INCREASE (Red is Drier)');
 
 Map.addLayer(defChange, changeVis, 'Nuanced Water Deficit Change');
 // 2. Climate Water Deficit (Higher = More water stress)
 var defVis = {min: 0, max: 100, palette: ['white', 'blue', 'red']};
 Map.addLayer(tcBefore.select('def'), defVis, 'Water Deficit (2014)', false);
+Map.addLayer(tcAfter.select('def'), defVis, 'Water Deficit (2023)', false);
 Map.addLayer(tcAfter.select('def'), defVis, 'Water Deficit (2023)', false);
 
 //pdsi
@@ -60,4 +84,4 @@ var pdsiBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
 var pdsiAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .filterBounds(roi).filterDate('2023-01-01', '2023-12-31').select('pdsi').median();
     
-Map.addLayer(pdsiAfter.subtract(pdsiBefore), {min: -2, max: 2, palette: ['red', 'white', 'blue']}, 'PDSI Nuance Change');
+Map.addLayer(pdsiAfter.subtract(pdsiBefore), {min: 46.646798333590596, max: 198.8567477657002, palette: ['blue', 'white', 'red']}, 'PDSI Nuance Change');

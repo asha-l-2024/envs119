@@ -1,1 +1,1 @@
-var roi = ee.Geometry.Point([-111.38.08.9, 33.21.17.6]);
+var roi = ee.Geometry.Point([-111.38089, 33.21176]);

@@ -15,7 +15,7 @@ var after = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
 var tcBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .filterBounds(roi)
     .filterDate('2014-01-01', '2014-12-31') 
-    .select('tmmx')
+    .select('def', 'pdsi')
     .median()
     .multiply(0.1); // TerraClimate scale factor for Celsius
 
@@ -23,7 +23,7 @@ var tcBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
 var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .filterBounds(roi)
     .filterDate('2024-01-01', '2024-12-31') 
-    .select('tmmx')
+    .select('def', 'pdsi')
     .median()
     .multiply(0.1); // TerraClimate scale factor for Celsius
 
@@ -32,5 +32,5 @@ var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
 
 // Visualize the image (true color)
 Map.centerObject(roi, 10);  // Center the map on ROI
-Map.addLayer(image, {bands: ['B4', 'B3', 'B2'], min: 0, max: 0.3}, 'Landsat 8 (True Color)');
+Map.addLayer(image, {bands: ['B10', 'B11'], min: 0, max: 0.3}, 'Landsat 8 (True Color)');
 

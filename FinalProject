@@ -31,6 +31,9 @@ var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
 
 
 // Visualize the image (true color)
-Map.centerObject(roi, 10);  // Center the map on ROI
-Map.addLayer(image, {bands: ['B10', 'B11'], min: 0, max: 0.3}, 'Landsat 8 (True Color)');
+Map.centerObject(roi, 10);  
 
+// 2. Climate Water Deficit (Higher = More water stress)
+var defVis = {min: 0, max: 100, palette: ['white', 'blue', 'red']};
+Map.addLayer(tcBefore.select('def'), defVis, 'Water Deficit (2014)', false);
+Map.addLayer(tcAfter.select('def'), defVis, 'Water Deficit (2023)', false);

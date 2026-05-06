@@ -5,7 +5,7 @@ var DataCenterAreas = /* color: #d6449f */ee.Geometry.Polygon(
           [-111.60173816623372, 33.35797993816463],
           [-111.65280742587727, 33.35833838842069]]]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-var roi = ee.Geometry.Point([-111.38089, 33.21176]);
+var roi = ee.Geometry.Point([-111.63547, 33.32123]);
 Map.centerObject(roi, 15);
 
 //Before Data

@@ -8,10 +8,13 @@ var before = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
     
 var after = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
     .filterBounds(roi)
-    .filterDate('2025-01-01', '2025-12-31')
+    .filterDate('2024-01-01', '2024-12-31')
     .median();  // Take the median image for the year
       
     
+
+
+
 // Visualize the image (true color)
 Map.centerObject(roi, 10);  // Center the map on ROI
 Map.addLayer(image, {bands: ['B4', 'B3', 'B2'], min: 0, max: 0.3}, 'Landsat 8 (True Color)');

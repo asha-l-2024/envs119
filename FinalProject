@@ -97,15 +97,15 @@ var defChange = tcAfter.subtract(tcBefore);
 
 //Visualization
 // LST Change
-Map.addLayer(lstChange, {min: -3.8926962703855468, max: 9.75115291048014, palette: ['white', '#ffcc00', '#ff0000']}, 'LST Heat Change (30m)');
+Map.addLayer(lstChange, {min: -3.8926962703855468, max: 9.75115291048014, palette: ['white', '#ffcc00', '#ff0000']}, 'Phoenix LST Heat Change (30m)');
 
 // TerraClimate Change
-Map.addLayer(defChange, {min: 388.44705035507957, max: 595.3924644805259, palette: ['#f7fbff', '#6baed6', '#08306b']}, 'Regional Deficit Change (4km)');
+Map.addLayer(defChange, {min: 388.44705035507957, max: 595.3924644805259, palette: ['#f7fbff', '#6baed6', '#08306b']}, 'Phoenix Regional Deficit Change (4km)');
 
 // Satellite Visuals (True Color)
-Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Satellite View 2015', false);
+Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Phoenix Satellite View 2015', false);
 
-Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Satellite View 2024', false);
+Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Phoenix Satellite View 2024', false);
 
 
 //Graphs

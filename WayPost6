@@ -20,4 +20,29 @@ var rgbVis = {
 
 Map.addLayer(s2, rgbVis, 'True Color');
 
+var ndvi = s2
+  .normalizedDifference(['B8', 'B4'])
+  .rename('NDVI')
+
+var ndviVis = {
+  min: -0.02,
+  max: 0.25,
+  palette: ['white', 'blue','yellow', 'green']
+};
+Map.addLayer(ndvi, ndviVis, 'NDVI (Vegetation)');
+
+var ndbi = s2
+  .normalizedDifference(['B11', 'B8'])
+  .rename('NDBI')
+
+
+var ndbiVis = {
+  min: -0.02,
+  max: 0.25,
+  palette: ['green', 'white', 'brown']
+};
+
+Map.addLayer(ndvi, ndviVis, 'NDBI (Built Density)');
+
+
 

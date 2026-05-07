@@ -11,3 +11,12 @@ var s2 = ee.ImageCollection('COPERNICUS/S2_SR')
   .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 10))
   .median()
   .clip(downtown);
+  
+var rgbVis = {
+  bands: ['B4', 'B3', 'B2'],
+  min: 0,
+  max: 3000
+};
+Map.addLayer(s2, rgbVis, 'True Color');
+
+

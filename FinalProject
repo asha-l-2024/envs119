@@ -1,13 +1,63 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var DataCenterAreas = 
-    /* color: #d6449f */
-    /* shown: false */
-    ee.Geometry.Polygon(
-        [[[-111.65083332004231, 33.333099884381426],
-          [-111.63452553192428, 33.33181177541042],
-          [-111.60208148898762, 33.332239351896405],
-          [-111.60173816623372, 33.35797993816463],
-          [-111.65280742587727, 33.35833838842069]]]);
+var DataCenterAreas = /* color: #d6449f */ee.Geometry({
+      "type": "GeometryCollection",
+      "geometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -111.65083332004231,
+                33.333099884381426
+              ],
+              [
+                -111.63452553192428,
+                33.33181177541042
+              ],
+              [
+                -111.60208148898762,
+                33.332239351896405
+              ],
+              [
+                -111.60173816623372,
+                33.35797993816463
+              ],
+              [
+                -111.65280742587727,
+                33.35833838842069
+              ]
+            ]
+          ],
+          "evenOdd": true
+        },
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -118.25957399352059,
+                34.04686527039861
+              ],
+              [
+                -118.25470310194954,
+                34.045851838779036
+              ],
+              [
+                -118.25408463841475,
+                34.04930232529083
+              ],
+              [
+                -118.25868730908431,
+                34.049497892798605
+              ]
+            ]
+          ],
+          "geodesic": true,
+          "evenOdd": true
+        }
+      ],
+      "coordinates": []
+    });
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var roi = ee.Geometry.Point([-111.63547, 33.32123]);
 Map.centerObject(roi, 12);
@@ -142,5 +192,8 @@ var lstChart = ui.Chart.image.series({
 print(lstChart);
 
 
-//Lost Angeles
+//Los Angeles
+var roiLA = ee.Geometry.Point([-118.2555679, 34.0479889]);
+Map.centerObject(roiLA, 18);
+
 

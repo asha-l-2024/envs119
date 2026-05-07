@@ -5,3 +5,9 @@ var downtown = ee.Geometry.Rectangle([
 Map.centerObject(downtown, 14);
 Map.addLayer(downtown, {color: 'red'}, 'Downtown Fresno');
 
+var s2 = ee.ImageCollection('COPERNICUS/S2_SR')
+  .filterBounds(downtown)
+  .filterDate('2024-06-01', '2024-08-31')
+  .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 10))
+  .median()
+  .clip(downtown);

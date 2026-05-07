@@ -42,7 +42,7 @@ var lstChange = lst2024.subtract(lst2015);
 var tcBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .filterBounds(roi).filterDate('2014-01-01', '2014-12-31').select('def').median();
 var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi).filterDate('2023-01-01', '2023-12-31').select('def').median();
+    .filterBounds(roi).filterDate('2024-01-01', '2024-12-31').select('def').median();
 var defChange = tcAfter.subtract(tcBefore);
 
 //Visualization

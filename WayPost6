@@ -44,5 +44,21 @@ var ndbiVis = {
 
 Map.addLayer(ndvi, ndviVis, 'NDBI (Built Density)');
 
+var contrast = ndvi.subtract(ndbi).rename('Green_vs_Built');
+var contrastVis = {
+  min: -1,
+  max: 1,
+  palette: ['brown', 'white', 'green', 'yellow', 'orange', 'red']
+};
+Map.addLayer(contrast, contrastVis, 'Green vs Built Contrast');
 
 
+//Veg absent?: values closer to negative one (eg green values)
+// lowest values are highways, high dense building areas, roads
+
+//green areas evenly distributed?
+// No 
+//Assume wealither areas will have ndvi 
+//Industrial (railyards, dense urban cores) areas will have high ndbi
+
+//expect higher ndbi than ndvi in other parts of the urban core

@@ -75,7 +75,7 @@ var aetChart = ui.Chart.image.series({
   xProperty: 'system:time_start'
 })
 .setOptions({
-  title: 'Actual Evapotranspiration (AET) Over Time',
+  title: 'Phoenix Actual Evapotranspiration (AET) Over Time',
   vAxis: {title: 'AET (mm)'},
   hAxis: {title: 'Date'},
   lineWidth: 1,
@@ -96,7 +96,7 @@ var pdsiChart = ui.Chart.image.series({
   xProperty: 'system:time_start'
 })
 .setOptions({
-  title: 'Palmer Drought Severity Index (PDSI) Over Time',
+  title: 'Phoenix Palmer Drought Severity Index (PDSI) Over Time',
   vAxis: {title: 'PDSI Index', viewWindow: {min: -7, max: 7}},
   hAxis: {title: 'Date'},
   lineWidth: 1,
@@ -130,7 +130,7 @@ var lstChart = ui.Chart.image.series({
   xProperty: 'system:time_start'
 })
 .setOptions({
-  title: 'Summer Land Surface Temperature (LST) Over Time',
+  title: 'Phoenix Summer Land Surface Temperature (LST) Over Time',
   vAxis: {title: 'Temperature (°C)'},
   hAxis: {title: 'Year'},
   lineWidth: 1,
@@ -143,3 +143,4 @@ print(lstChart);
 
 
 //Lost Angeles
+

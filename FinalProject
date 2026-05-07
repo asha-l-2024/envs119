@@ -1,5 +1,8 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var DataCenterAreas = /* color: #d6449f */ee.Geometry.Polygon(
+var DataCenterAreas = 
+    /* color: #d6449f */
+    /* shown: false */
+    ee.Geometry.Polygon(
         [[[-111.65083332004231, 33.333099884381426],
           [-111.63452553192428, 33.33181177541042],
           [-111.60208148898762, 33.332239351896405],

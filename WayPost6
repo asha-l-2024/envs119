@@ -1,0 +1,7 @@
+var downtown = ee.Geometry.Rectangle([
+  -119.81, 36.72,
+  -119.77, 36.75
+]);
+Map.centerObject(downtown, 14);
+Map.addLayer(downtown, {color: 'red'}, 'Downtown Fresno');
+

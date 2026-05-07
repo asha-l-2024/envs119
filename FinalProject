@@ -107,9 +107,11 @@ var pdsiChart = ui.Chart.image.series({
 print(pdsiChart);
 
 //LST Time Series Graph
+
+//Choose summer months (June-August)
 var lstTimeSeries = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
     .filterBounds(roi)
-    .filter(ee.Filter.calendarRange(6, 8, 'month')) // Only June, July, August
+    .filter(ee.Filter.calendarRange(6, 8, 'month')) 
     .map(function(image) {
       var celsius = image.select('ST_B10')
         .multiply(0.00341802)

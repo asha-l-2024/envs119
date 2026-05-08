@@ -1,5 +1,249 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG");
+var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
+    Urban = /* color: #d63000 */ee.FeatureCollection(
+        [ee.Feature(
+            ee.Geometry.Point([-113.51287290786115, 37.116083177435065]),
+            {
+              "LC": 1,
+              "system:index": "0"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.51258194350902, 37.13690947303853]),
+            {
+              "LC": 1,
+              "system:index": "1"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.5015317174888, 37.13600288094309]),
+            {
+              "LC": 1,
+              "system:index": "2"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.4894203483751, 37.109963370685776]),
+            {
+              "LC": 1,
+              "system:index": "3"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.52171393449025, 37.11358167804273]),
+            {
+              "LC": 1,
+              "system:index": "4"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.54550876093994, 37.1160577502289]),
+            {
+              "LC": 1,
+              "system:index": "5"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.55894516749285, 37.12307097432416]),
+            {
+              "LC": 1,
+              "system:index": "6"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.55565130218642, 37.104487471038]),
+            {
+              "LC": 1,
+              "system:index": "7"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.56890790807097, 37.073716399736405]),
+            {
+              "LC": 1,
+              "system:index": "8"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.52167388683982, 37.069722755164776]),
+            {
+              "LC": 1,
+              "system:index": "9"
+            })]),
+    Water = /* color: #0b4a8b */ee.FeatureCollection(
+        [ee.Feature(
+            ee.Geometry.Point([-113.52056588274554, 37.107200658766494]),
+            {
+              "LC": 2,
+              "system:index": "0"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.60954870914746, 37.113529615070156]),
+            {
+              "LC": 2,
+              "system:index": "1"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.62424255565554, 37.11034065039547]),
+            {
+              "LC": 2,
+              "system:index": "2"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.65377501604998, 37.129090271453215]),
+            {
+              "LC": 2,
+              "system:index": "3"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.37755801355537, 37.11385910448277]),
+            {
+              "LC": 2,
+              "system:index": "4"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.38851730294674, 37.18829767664086]),
+            {
+              "LC": 2,
+              "system:index": "5"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.39559760912377, 37.15668707259515]),
+            {
+              "LC": 2,
+              "system:index": "6"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.40453453250264, 37.15197546944448]),
+            {
+              "LC": 2,
+              "system:index": "7"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.51525565031532, 37.12425523016968]),
+            {
+              "LC": 2,
+              "system:index": "8"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.52382106419857, 37.13291659900871]),
+            {
+              "LC": 2,
+              "system:index": "9"
+            })]),
+    Vegetation = /* color: #27b23b */ee.FeatureCollection(
+        [ee.Feature(
+            ee.Geometry.Point([-113.49411997932461, 37.13346799739442]),
+            {
+              "LC": 3,
+              "system:index": "0"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.51107648619409, 37.12296546631756]),
+            {
+              "LC": 3,
+              "system:index": "1"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.44984661582278, 37.117832159239796]),
+            {
+              "LC": 3,
+              "system:index": "2"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.52595478674151, 37.145835741618306]),
+            {
+              "LC": 3,
+              "system:index": "3"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.52901284874424, 37.12257334844343]),
+            {
+              "LC": 3,
+              "system:index": "4"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.51910505851289, 37.13917616090706]),
+            {
+              "LC": 3,
+              "system:index": "5"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.49841780083406, 37.12090523437881]),
+            {
+              "LC": 3,
+              "system:index": "6"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.49612719433534, 37.11886489057948]),
+            {
+              "LC": 3,
+              "system:index": "7"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.5395946829226, 37.11232756553712]),
+            {
+              "LC": 3,
+              "system:index": "8"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.51910401703826, 37.09419500310298]),
+            {
+              "LC": 3,
+              "system:index": "9"
+            })]),
+    Desert = /* color: #ffeb38 */ee.FeatureCollection(
+        [ee.Feature(
+            ee.Geometry.Point([-113.5484287869658, 37.09536503496165]),
+            {
+              "LC": 4,
+              "system:index": "0"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.57562027019527, 37.12174380888646]),
+            {
+              "LC": 4,
+              "system:index": "1"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.60237348290963, 37.100311842636884]),
+            {
+              "LC": 4,
+              "system:index": "2"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.50773702290223, 37.06289300263507]),
+            {
+              "LC": 4,
+              "system:index": "3"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.56467959860981, 37.05937520070596]),
+            {
+              "LC": 4,
+              "system:index": "4"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.54769067438275, 37.07533811537798]),
+            {
+              "LC": 4,
+              "system:index": "5"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.47290857130376, 37.14200872094613]),
+            {
+              "LC": 4,
+              "system:index": "6"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.4966096577089, 37.14718684455576]),
+            {
+              "LC": 4,
+              "system:index": "7"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.4669601499927, 37.12511103855062]),
+            {
+              "LC": 4,
+              "system:index": "8"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([-113.53559097428713, 37.127820928856984]),
+            {
+              "LC": 4,
+              "system:index": "9"
+            })]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var NAIP = ee.ImageCollection("USDA/NAIP/DOQQ");
 // var naip2021 = NAIP
@@ -22,3 +266,6 @@ var ROINAIP = naip2021.mosaic();
 var predictionBands = ['R', 'G', 'B', 'N'];
 
 
+// Merge points together
+var newfc = Urban.merge(Water).merge(Vegetation).merge(Desert);
+print(newfc, 'newfc');

@@ -269,3 +269,18 @@ var predictionBands = ['R', 'G', 'B', 'N'];
 // Merge points together
 var newfc = Urban.merge(Water).merge(Vegetation).merge(Desert);
 print(newfc, 'newfc');
+
+var classifierTraining = ROINAIP.select(predictionBands)
+                                .sampleRegions({
+                                 collection: newfc,
+                                 properties: ['LC'],
+                                 scale: 2
+                               });
+
+
+var IC_Palette = [
+'808080', // Urban (gray)
+'0000ff', // Water (blue)
+'00a600', // Vegetation (green)
+'f4a460', // Desert (orange/sandy)
+];

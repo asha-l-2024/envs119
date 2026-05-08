@@ -1,0 +1,5 @@
+var NAIP = ee.ImageCollection("USDA/NAIP/DOQQ");
+var naip2021 = NAIP
+  .filterDate("2021-01-01", "2021-12-31");
+
+

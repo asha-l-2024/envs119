@@ -1,6 +1,9 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
-    Urban = /* color: #d63000 */ee.FeatureCollection(
+    Urban = 
+    /* color: #d63000 */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Point([-113.51287290786115, 37.116083177435065]),
             {
@@ -61,7 +64,10 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
               "LC": 1,
               "system:index": "9"
             })]),
-    Water = /* color: #0b4a8b */ee.FeatureCollection(
+    Water = 
+    /* color: #0b4a8b */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Point([-113.52056588274554, 37.107200658766494]),
             {
@@ -122,7 +128,10 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
               "LC": 2,
               "system:index": "9"
             })]),
-    Vegetation = /* color: #27b23b */ee.FeatureCollection(
+    Vegetation = 
+    /* color: #27b23b */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Point([-113.49411997932461, 37.13346799739442]),
             {
@@ -183,7 +192,10 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
               "LC": 3,
               "system:index": "9"
             })]),
-    Desert = /* color: #ffeb38 */ee.FeatureCollection(
+    Desert = 
+    /* color: #ffeb38 */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Point([-113.5484287869658, 37.09536503496165]),
             {
@@ -243,7 +255,16 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
             {
               "LC": 4,
               "system:index": "9"
-            })]);
+            })]),
+    SF = /* color: #c10fd6 */ee.Geometry.Polygon(
+        [[[-122.35498097692586, 37.714461857948216],
+          [-122.35532429967976, 37.76604637352224],
+          [-122.39926961217976, 37.818137358835166],
+          [-122.47617390905476, 37.81596763438974],
+          [-122.52423909460164, 37.78449946415478],
+          [-122.52149251257039, 37.713918671876165],
+          [-122.49951985632039, 37.69979443634286],
+          [-122.40476277624226, 37.69544797620488]]]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var NAIP = ee.ImageCollection("USDA/NAIP/DOQQ");
 // var naip2021 = NAIP
@@ -284,3 +305,13 @@ var IC_Palette = [
 '00a600', // Vegetation (green)
 'f4a460', // Desert (orange/sandy)
 ];
+
+
+//San Francisco
+var naip2021SF = NAIP
+  .filterDate("2021-01-01", "2021-12-31")
+  .filterBounds(SF); 
+  
+Map.addLayer(naip2021SF);
+
+Map.centerObject(SF, 11)

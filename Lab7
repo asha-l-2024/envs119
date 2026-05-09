@@ -268,7 +268,10 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
           [-122.52975013277653, 37.811214689565254],
           [-122.53112342379215, 37.70155365314688],
           [-122.39242103121403, 37.70101037245788]]]),
-    SFUrban = /* color: #8b3119 */ee.FeatureCollection(
+    SFUrban = 
+    /* color: #8b3119 */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Point([-122.4148056339882, 37.76190133740866]),
             {
@@ -331,7 +334,7 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
             })]),
     SFWater = /* color: #4773ff */ee.FeatureCollection(
         [ee.Feature(
-            ee.Geometry.Point([-122.4237235987122, 37.80872095363578]),
+            ee.Geometry.Point([-122.42492522835087, 37.80747490606115]),
             {
               "LandCover": 2,
               "system:index": "0"
@@ -343,7 +346,7 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
               "system:index": "1"
             }),
         ee.Feature(
-            ee.Geometry.Point([-122.47253404637235, 37.769368313558]),
+            ee.Geometry.Point([-122.47315095444577, 37.76940647785891]),
             {
               "LandCover": 2,
               "system:index": "2"
@@ -385,12 +388,15 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
               "system:index": "8"
             }),
         ee.Feature(
-            ee.Geometry.Point([-122.48250269347463, 37.79969222539878]),
+            ee.Geometry.Point([-122.49739431792531, 37.79070555116591]),
             {
               "LandCover": 2,
               "system:index": "9"
             })]),
-    SFVegetation = /* color: #0cc21f */ee.FeatureCollection(
+    SFVegetation = 
+    /* color: #0cc21f */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Point([-122.46520615460756, 37.7993070990844]),
             {
@@ -565,16 +571,15 @@ print(classified);
 
 //San Francisco
 
-// Map.centerObject(SF, 11);
 
 //SF did not work for 2021, so used 2022
-var naip2021SF = NAIP
+var naip2022SF = NAIP
   .filterDate("2022-01-01", "2022-12-31")
   .filterBounds(SF);
 
-print(naip2021SF.size());
+print(naip2022SF.size());
 
-var SFNAIP = naip2021SF.mosaic().clip(SF);
+var SFNAIP = naip2022SF.mosaic().clip(SF);
 Map.addLayer(SFNAIP);
 
 Map.addLayer(SFNAIP, visParamsTrue, "SF True", false);
@@ -582,7 +587,7 @@ Map.addLayer(SFNAIP, visParamsFalse, "SF False", false);
 
 Map.centerObject(SF, 11);
 
-var SFNAIP = naip2021SF.mosaic().clip(SF);
+var SFNAIP = naip2022SF.mosaic().clip(SF);
 
 // Merge points together
 var newfcSF = SFUrban.merge(SFWater).merge(SFVegetation).merge(SFBareGround);

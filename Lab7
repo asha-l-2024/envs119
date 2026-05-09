@@ -332,7 +332,10 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
               "LandCover": 1,
               "system:index": "9"
             })]),
-    SFWater = /* color: #4773ff */ee.FeatureCollection(
+    SFWater = 
+    /* color: #4773ff */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Point([-122.42492522835087, 37.80747490606115]),
             {
@@ -457,7 +460,10 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
               "LandCover": 3,
               "system:index": "9"
             })]),
-    SFBareGround = /* color: #c28f3b */ee.FeatureCollection(
+    SFBareGround = 
+    /* color: #c28f3b */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Point([-122.39692900296943, 37.70502066052719]),
             {

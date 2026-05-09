@@ -255,19 +255,7 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
             {
               "LC": 4,
               "system:index": "9"
-            })]),
-    SF = 
-    /* color: #c10fd6 */
-    /* shown: false */
-    ee.Geometry.Polygon(
-        [[[-122.35498097692586, 37.714461857948216],
-          [-122.35532429967976, 37.76604637352224],
-          [-122.39926961217976, 37.818137358835166],
-          [-122.47617390905476, 37.81596763438974],
-          [-122.52423909460164, 37.78449946415478],
-          [-122.52149251257039, 37.713918671876165],
-          [-122.49951985632039, 37.69979443634286],
-          [-122.40476277624226, 37.69544797620488]]]);
+            })]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var NAIP = ee.ImageCollection("USDA/NAIP/DOQQ");
 // var naip2021 = NAIP
@@ -311,13 +299,22 @@ var IC_Palette = [
 
 
 //San Francisco
-var naip2021SF = NAIP
+
+// Map.centerObject(SF, 11);
+var SJ = ee.Geometry.Rectangle([
+  -122.0, 37.2,
+  -121.7, 37.4
+]);
+
+var naip2021SJ = NAIP
   .filterDate("2021-01-01", "2021-12-31")
-  .filterBounds(SF); 
-  
-Map.addLayer(naip2021SF);
+  .filterBounds(SJ);
 
+print(naip2021SJ.size());
 
-Map.addLayer(naip2021SF,visParamsFalse,"2021_false SF", false );
-Map.addLayer(naip2021SF,visParamsTrue,"2021_true SF", false );
-Map.centerObject(SF, 11)
+var SJNAIP = naip2021SJ.mosaic().clip(SJ);
+
+Map.addLayer(SJNAIP, visParamsTrue, "SJ True", true);
+Map.addLayer(SJNAIP, visParamsFalse, "SJ False", false);
+
+Map.centerObject(SJ, 11);

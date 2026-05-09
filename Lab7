@@ -416,7 +416,7 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
               "system:index": "3"
             }),
         ee.Feature(
-            ee.Geometry.Point([-122.43116722992907, 37.690550479437256]),
+            ee.Geometry.Point([-122.43219719819079, 37.702231784825265]),
             {
               "LandCover": 3,
               "system:index": "4"
@@ -459,7 +459,7 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
               "system:index": "0"
             }),
         ee.Feature(
-            ee.Geometry.Point([-122.39524542289652, 37.69825628174944]),
+            ee.Geometry.Point([-122.39687620597758, 37.701974417478965]),
             {
               "LandCover": 4,
               "system:index": "1"
@@ -553,6 +553,15 @@ var IC_Palette = [
 'f4a460', // Desert (orange/sandy)
 ];
 
+var classifier = ee.Classifier.smileRandomForest(10).train({
+  features: classifierTraining,
+  classProperty: 'LC',
+  inputProperties: predictionBands
+});
+
+var classified = ROINAIP.select(predictionBands).classify(classifier);
+Map.addLayer(classified, {bands: ["classification"], min: 1, max: 4, palette: IC_Palette}, 'classified');
+print(classified);
 
 //San Francisco
 
@@ -573,15 +582,26 @@ Map.addLayer(SFNAIP, visParamsFalse, "SF False", false);
 
 Map.centerObject(SF, 11);
 
-var SFNAIP = naip2021SF.mosaic();
+var SFNAIP = naip2021SF.mosaic().clip(SF);
 
 // Merge points together
 var newfcSF = SFUrban.merge(SFWater).merge(SFVegetation).merge(SFBareGround);
 print(newfcSF, 'newfc SF');
 
-var classifierTraining = SFNAIP.select(predictionBands)
+var classifierTrainingSF = SFNAIP.select(predictionBands)
                                 .sampleRegions({
                                  collection: newfcSF,
                                  properties: ['LandCover'],
                                  scale: 2
                                });
+
+var classifierSF = ee.Classifier.smileRandomForest(10).train({
+  features: classifierTrainingSF,
+  classProperty: 'LandCover',
+  inputProperties: predictionBands
+});
+
+
+var classifiedSF = SFNAIP.select(predictionBands).classify(classifierSF);
+Map.addLayer(classifiedSF, {bands: ["classification"], min: 1, max: 4, palette: IC_Palette}, 'classified SF');
+print(classifiedSF);

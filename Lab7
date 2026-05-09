@@ -256,7 +256,10 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
               "LC": 4,
               "system:index": "9"
             })]),
-    SF = /* color: #c10fd6 */ee.Geometry.Polygon(
+    SF = 
+    /* color: #c10fd6 */
+    /* shown: false */
+    ee.Geometry.Polygon(
         [[[-122.35498097692586, 37.714461857948216],
           [-122.35532429967976, 37.76604637352224],
           [-122.39926961217976, 37.818137358835166],
@@ -314,4 +317,7 @@ var naip2021SF = NAIP
   
 Map.addLayer(naip2021SF);
 
+
+Map.addLayer(naip2021SF,visParamsFalse,"2021_false SF", false );
+Map.addLayer(naip2021SF,visParamsTrue,"2021_true SF", false );
 Map.centerObject(SF, 11)

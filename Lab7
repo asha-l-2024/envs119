@@ -328,3 +328,5 @@ Map.addLayer(SFNAIP, visParamsTrue, "SF True", false);
 Map.addLayer(SFNAIP, visParamsFalse, "SF False", false);
 
 Map.centerObject(SF, 11);
+
+var SFNAIP = naip2021SF.mosaic();

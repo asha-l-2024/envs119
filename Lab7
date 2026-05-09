@@ -314,9 +314,9 @@ var IC_Palette = [
 
 // Map.centerObject(SF, 11);
 
-//SF did not work for 2021, so expanded the year range
+//SF did not work for 2021, so used 2022
 var naip2021SF = NAIP
-  .filterDate("2019-01-01", "2023-12-31")
+  .filterDate("2022-01-01", "2022-12-31")
   .filterBounds(SF);
 
 print(naip2021SF.size());

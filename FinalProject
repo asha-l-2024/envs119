@@ -180,7 +180,7 @@ Map.addLayer(
   {
     min: -6,
     max: 6,
-    palette: ['blue', 'white', 'red']
+    palette: ['red', 'white', 'blue']
   },
   'Phoenix Mean PDSI',
   false
@@ -352,7 +352,7 @@ Map.addLayer(
   {
     min: -6,
     max: 6,
-    palette: ['blue', 'white', 'red']
+    palette: ['red', 'white', 'blue']
   },
   'LA Mean PDSI',
   false

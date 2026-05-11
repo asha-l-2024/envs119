@@ -144,7 +144,7 @@ Map.addLayer(
   {
     min: 0,
     max: 1200,
-    palette: ['white', 'lightblue', 'darkblue']
+    palette: ['white', 'lightred', 'darkred']
   },
   'Phoenix Mean AET',
   false
@@ -306,6 +306,20 @@ var aetChartLA = ui.Chart.image.series({
 
 print(aetChartLA);
 
+
+//AET Layer
+var aetLA = tcSeriesLA.select('aet').mean();
+Map.addLayer(
+  aetLA,
+  {
+    min: 0,
+    max: 1200,
+    palette: ['white', 'lightred', 'darkred']
+  },
+  'LA Mean AET',
+  false
+);
+
 //PDSI Chart
 var pdsiChartLA = ui.Chart.image.series({
   imageCollection: tcSeriesLA.select('pdsi').map(function(img){
@@ -326,6 +340,17 @@ var pdsiChartLA = ui.Chart.image.series({
 });
 
 print(pdsiChartLA);
+
+Map.addLayer(
+  pdsiLA,
+  {
+    min: -6,
+    max: 6,
+    palette: ['blue', 'white', 'red']
+  },
+  'LA Mean PDSI',
+  false
+);
 
 //LST Time Series Graph
 
@@ -361,3 +386,5 @@ var lstChartLA = ui.Chart.image.series({
 });
 
 print(lstChartLA);
+
+

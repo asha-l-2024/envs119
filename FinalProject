@@ -136,6 +136,19 @@ var aetChart = ui.Chart.image.series({
 
 print(aetChart);
 
+
+//AET Layer
+var aetPhoenix = tcSeries.select('aet').mean();
+Map.addLayer(
+  aetPhoenix,
+  {
+    min: 0,
+    max: 1200,
+    palette: ['white', 'lightblue', 'darkblue']
+  },
+  'Phoenix Mean AET',
+  false
+);
 //PDSI Chart
 var pdsiChart = ui.Chart.image.series({
   imageCollection: tcSeries.select('pdsi').map(function(img){
@@ -156,6 +169,23 @@ var pdsiChart = ui.Chart.image.series({
 });
 
 print(pdsiChart);
+
+//pdsi Layer
+var pdsiPhoenix = tcSeries.select('pdsi')
+    .mean()
+    .multiply(0.01)
+    
+Map.addLayer(
+  pdsiPhoenix,
+  {
+    min: -6,
+    max: 6,
+    palette: ['red', 'white', 'blue']
+  },
+  'Phoenix Mean PDSI',
+  false
+);
+
 
 //LST Time Series Graph
 
@@ -191,6 +221,11 @@ var lstChart = ui.Chart.image.series({
 });
 
 print(lstChart);
+
+
+
+
+
 
 
 //Los Angeles

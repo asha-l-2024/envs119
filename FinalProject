@@ -60,7 +60,7 @@ var DataCenterAreas = /* color: #d6449f */ee.Geometry({
     }),
     imageVisParam = {"opacity":0.01,"gamma":0.1};
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-var roi = ee.Geometry.Point([-111.63547, 33.32123]).buffer(500);
+var roi = ee.Geometry.Point([-111.63547, 33.32123]);
 Map.centerObject(roi, 12);
 
 //Before Data
@@ -144,7 +144,7 @@ Map.addLayer(
   {
     min: 0,
     max: 1200,
-    palette: ['white', 'lightred', 'darkred']
+    palette: ['white', 'orange', 'red']
   },
   'Phoenix Mean AET',
   false
@@ -229,7 +229,7 @@ print(lstChart);
 
 
 //Los Angeles
-var roiLA = ee.Geometry.Point([-118.2555679, 34.0479889]).buffer(500);
+var roiLA = ee.Geometry.Point([-118.2555679, 34.0479889]);
 Map.centerObject(roiLA, 18);
 
 //Before Data
@@ -314,7 +314,7 @@ Map.addLayer(
   {
     min: 0,
     max: 1200,
-    palette: ['white', 'lightred', 'darkred']
+    palette: ['white', 'orange', 'red']
   },
   'LA Mean AET',
   false

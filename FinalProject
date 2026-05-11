@@ -180,7 +180,7 @@ Map.addLayer(
   {
     min: -6,
     max: 6,
-    palette: ['red', 'white', 'blue']
+    palette: ['blue', 'white', 'red']
   },
   'Phoenix Mean PDSI',
   false

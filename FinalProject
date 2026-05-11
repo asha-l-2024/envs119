@@ -60,7 +60,7 @@ var DataCenterAreas = /* color: #d6449f */ee.Geometry({
     }),
     imageVisParam = {"opacity":0.01,"gamma":0.1};
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-var roi = ee.Geometry.Point([-111.63547, 33.32123]);
+var roi = ee.Geometry.Point([-111.63547, 33.32123]).buffer(500);
 Map.centerObject(roi, 12);
 
 //Before Data
@@ -229,7 +229,7 @@ print(lstChart);
 
 
 //Los Angeles
-var roiLA = ee.Geometry.Point([-118.2555679, 34.0479889]);
+var roiLA = ee.Geometry.Point([-118.2555679, 34.0479889]).buffer(500);
 Map.centerObject(roiLA, 18);
 
 //Before Data

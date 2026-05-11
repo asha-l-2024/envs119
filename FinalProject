@@ -98,10 +98,10 @@ var defChange = tcAfter.subtract(tcBefore);
 
 //Visualization
 // LST Change
-Map.addLayer(lstChange, {min: -3.8926962703855468, max: 9.75115291048014, palette: ['white', '#ffcc00', '#ff0000']}, 'Phoenix LST Heat Change (30m)', false);
+Map.addLayer(lstChange, {min: -5, max: 10, palette: ['white', '#ffcc00', '#ff0000']}, 'Phoenix LST Heat Change (30m)', false);
 
 // TerraClimate Change
-Map.addLayer(defChange, {min: 388.44705035507957, max: 595.3924644805259, palette: ['#f7fbff', '#6baed6', '#08306b']}, 'Phoenix Regional Deficit Change (4km)', false);
+Map.addLayer(defChange, {min: -5, max: 10, palette: ['#f7fbff', '#6baed6', '#08306b']}, 'Phoenix Regional Deficit Change (4km)', false);
 
 // Satellite Visuals (True Color)
 Map.addLayer(collection2015, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Phoenix Satellite View 2015', false);

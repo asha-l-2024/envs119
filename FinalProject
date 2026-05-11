@@ -57,7 +57,8 @@ var DataCenterAreas = /* color: #d6449f */ee.Geometry({
         }
       ],
       "coordinates": []
-    });
+    }),
+    imageVisParam = {"opacity":0.01,"gamma":0.1};
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var roi = ee.Geometry.Point([-111.63547, 33.32123]);
 Map.centerObject(roi, 12);
@@ -97,13 +98,13 @@ var defChange = tcAfter.subtract(tcBefore);
 
 //Visualization
 // LST Change
-Map.addLayer(lstChange, {min: -3.8926962703855468, max: 9.75115291048014, palette: ['white', '#ffcc00', '#ff0000']}, 'Phoenix LST Heat Change (30m)');
+Map.addLayer(lstChange, {min: -3.8926962703855468, max: 9.75115291048014, palette: ['white', '#ffcc00', '#ff0000']}, 'Phoenix LST Heat Change (30m)', false);
 
 // TerraClimate Change
-Map.addLayer(defChange, {min: 388.44705035507957, max: 595.3924644805259, palette: ['#f7fbff', '#6baed6', '#08306b']}, 'Phoenix Regional Deficit Change (4km)');
+Map.addLayer(defChange, {min: 388.44705035507957, max: 595.3924644805259, palette: ['#f7fbff', '#6baed6', '#08306b']}, 'Phoenix Regional Deficit Change (4km)', false);
 
 // Satellite Visuals (True Color)
-Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Phoenix Satellite View 2015', false);
+Map.addLayer(collection2015, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Phoenix Satellite View 2015', false);
 
 Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Phoenix Satellite View 2024', false);
 
@@ -200,6 +201,7 @@ Map.centerObject(roiLA, 18);
 var collection2015LA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
     .filterBounds(roiLA)
     .filterDate('2015-06-01', '2015-08-31')
+    .filter(ee.Filter.lt('CLOUD_COVER', 20))
     .median();
 
 // Calculate Celsius (Raw * Scale + Offset) - 273.15
@@ -212,6 +214,7 @@ var lst2015LA = collection2015LA.select('ST_B10')
 var collection2024LA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
     .filterBounds(roiLA)
     .filterDate('2024-06-01', '2024-08-31')
+    .filter(ee.Filter.lt('CLOUD_COVER', 20))
     .median();
 
 var lst2024LA = collection2024LA.select('ST_B10')
@@ -231,13 +234,12 @@ var defChangeLA = tcAfterLA.subtract(tcBeforeLA);
 
 //Visualization
 // LST Change
-Map.addLayer(lstChangeLA, {min:10.020154616063927, max: 20.491676849595194, palette: ['white', '#ffcc00', '#ff0000']}, 'LA LST Chnage');
+Map.addLayer(lstChangeLA, {min:-5, max: 10, palette: ['white', '#ffcc00', '#ff0000']}, 'LA LST Chnage', false);
 
 // TerraClimate Change
-Map.addLayer(defChangeLA, {min: 388.44705035507957, max: 595.3924644805259, palette: ['#f7fbff', '#6baed6', '#08306b']}, 'LA Regional Deficit Change (4km)');
+Map.addLayer(defChangeLA, {min: -5, max: 10, palette: ['#f7fbff', '#6baed6', '#08306b']}, 'LA Regional Deficit Change (4km)', false);
 
 // Satellite Visuals (True Color)
-Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'LA Satellite View 2015', false);
+Map.addLayer(collection2015LA, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'LA Satellite View 2015', false);
 
 Map.addLayer(collection2024LA, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'LA Satellite View 2024', false);
-

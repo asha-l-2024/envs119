@@ -243,3 +243,86 @@ Map.addLayer(defChangeLA, {min: -5, max: 10, palette: ['blue','white','red']}, '
 Map.addLayer(collection2015LA, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'LA Satellite View 2015', false);
 
 Map.addLayer(collection2024LA, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'LA Satellite View 2024', false);
+
+
+
+//Graphs
+
+var tcSeriesLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roiLA)
+    .filterDate(startDate, endDate);
+
+//AET Chart
+var aetChartLA = ui.Chart.image.series({
+  imageCollection: tcSeries.select('aet'),
+  region: roiLA,
+  reducer: ee.Reducer.mean(),
+  scale: 4638,
+  xProperty: 'system:time_start'
+})
+.setOptions({
+  title: 'LA Actual Evapotranspiration (AET) Over Time',
+  vAxis: {title: 'AET (mm)'},
+  hAxis: {title: 'Date'},
+  lineWidth: 1,
+  pointSize: 3,
+  series: {0: {color: 'blue'}}
+});
+
+print(aetChartLA);
+
+//PDSI Chart
+var pdsiChartLA = ui.Chart.image.series({
+  imageCollection: tcSeries.select('pdsi').map(function(img){
+    return img.multiply(0.01).set('system:time_start', img.get('system:time_start'));
+  }),
+  region: roiLA,
+  reducer: ee.Reducer.mean(),
+  scale: 4638,
+  xProperty: 'system:time_start'
+})
+.setOptions({
+  title: 'LA Palmer Drought Severity Index (PDSI) Over Time',
+  vAxis: {title: 'PDSI Index', viewWindow: {min: -7, max: 7}},
+  hAxis: {title: 'Date'},
+  lineWidth: 1,
+  pointSize: 3,
+  series: {0: {color: 'red'}}
+});
+
+print(pdsiChartLA);
+
+//LST Time Series Graph
+
+//Choose summer months (June-August)
+var lstTimeSeriesLA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
+    .filterBounds(roiLA)
+    .filter(ee.Filter.calendarRange(6, 8, 'month')) 
+    .map(function(image) {
+      var celsius = image.select('ST_B10')
+        .multiply(0.00341802)
+        .add(149.0)
+        .subtract(273.15)
+        .rename('LST_Celsius');
+      return image.addBands(celsius).set('system:time_start', image.get('system:time_start'));
+    });
+
+// Chart the LST
+var lstChartLA = ui.Chart.image.series({
+  imageCollection: lstTimeSeries.select('LST_Celsius'),
+  region: roiLA,
+  reducer: ee.Reducer.mean(),
+  scale: 30,
+  xProperty: 'system:time_start'
+})
+.setOptions({
+  title: 'LA Summer Land Surface Temperature (LST) Over Time',
+  vAxis: {title: 'Temperature (°C)'},
+  hAxis: {title: 'Year'},
+  lineWidth: 1,
+  pointSize: 5,
+  trendlines: {0: {color: 'red', lineWidth: 1, opacity: 0.5}}, // Adds a trend line
+  series: {0: {color: 'orange'}}
+});
+
+print(lstChartLA);

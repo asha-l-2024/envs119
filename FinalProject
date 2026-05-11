@@ -341,6 +341,12 @@ var pdsiChartLA = ui.Chart.image.series({
 
 print(pdsiChartLA);
 
+//PDSI Layer
+var pdsiLA = tcSeriesLA.select('pdsi')
+    .mean()
+    .multiply(0.01);
+
+
 Map.addLayer(
   pdsiLA,
   {

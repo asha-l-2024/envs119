@@ -237,7 +237,7 @@ var defChangeLA = tcAfterLA.subtract(tcBeforeLA);
 Map.addLayer(lstChangeLA, {min:-5, max: 10, palette: ['white', '#ffcc00', '#ff0000']}, 'LA LST Chnage', false);
 
 // TerraClimate Change
-Map.addLayer(defChangeLA, {min: -5, max: 10, palette: ['blue','white','red']}, 'LA Regional Deficit Change (4km)', false);
+Map.addLayer(defChangeLA, {min: -100, max: 100, palette: ['blue','white','red']}, 'LA Regional Deficit Change (4km)', false);
 
 // Satellite Visuals (True Color)
 Map.addLayer(collection2015LA, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'LA Satellite View 2015', false);
@@ -254,7 +254,7 @@ var tcSeriesLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
 
 //AET Chart
 var aetChartLA = ui.Chart.image.series({
-  imageCollection: tcSeries.select('aet'),
+  imageCollection: tcSeriesLA.select('aet'),
   region: roiLA,
   reducer: ee.Reducer.mean(),
   scale: 4638,
@@ -273,7 +273,7 @@ print(aetChartLA);
 
 //PDSI Chart
 var pdsiChartLA = ui.Chart.image.series({
-  imageCollection: tcSeries.select('pdsi').map(function(img){
+  imageCollection: tcSeriesLA.select('pdsi').map(function(img){
     return img.multiply(0.01).set('system:time_start', img.get('system:time_start'));
   }),
   region: roiLA,
@@ -309,7 +309,7 @@ var lstTimeSeriesLA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
 
 // Chart the LST
 var lstChartLA = ui.Chart.image.series({
-  imageCollection: lstTimeSeries.select('LST_Celsius'),
+  imageCollection: lstTimeSeriesLA.select('LST_Celsius'),
   region: roiLA,
   reducer: ee.Reducer.mean(),
   scale: 30,

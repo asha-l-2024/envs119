@@ -189,6 +189,27 @@ Map.addLayer(pdsiChange,
   false
 );
 
+var pdsiChart = ui.Chart.image.series({
+  imageCollection: tcSeries.select('pdsi').map(function(img){
+    return img.multiply(0.01)
+      .set('system:time_start', img.get('system:time_start'));
+  }),
+  region: roi,
+  reducer: ee.Reducer.mean(),
+  scale: 4638,
+  xProperty: 'system:time_start'
+})
+.setOptions({
+  title: 'Phoenix Palmer Drought Severity Index (PDSI) Over Time',
+  vAxis: {
+    title: 'PDSI Index',
+    viewWindow: {min: -7, max: 7}
+  },
+  hAxis: {title: 'Date'},
+  lineWidth: 1,
+  pointSize: 3,
+  series: {0: {color: 'red'}}
+});
 
 print(pdsiChart);
 
@@ -376,7 +397,7 @@ var pdsiChartLA = ui.Chart.image.series({
 
 print(pdsiChartLA);
 
-//PDSI Layer
+//PDSI Before and After (LA)
 var pdsiBeforeLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .filterBounds(roiLA)
     .filterDate('2015-01-01', '2015-12-31')
@@ -391,6 +412,7 @@ var pdsiAfterLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .median()
     .multiply(0.01);
 
+//PDSI Change
 var pdsiChangeLA = pdsiAfterLA.subtract(pdsiBeforeLA);
 
 Map.addLayer(

@@ -138,35 +138,57 @@ print(aetChart);
 
 
 //AET Layer
-var aetPhoenix = tcSeries.select('aet').mean();
-Map.addLayer(
-  aetPhoenix,
+var aetBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roi)
+    .filterDate('2015-01-01', '2015-12-31')
+    .select('aet')
+    .median();
+
+var aetAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roi)
+    .filterDate('2024-01-01', '2024-12-31')
+    .select('aet')
+    .median();
+
+var aetChange = aetAfter.subtract(aetBefore);
+
+Map.addLayer(aetChange,
   {
-    min: 0,
-    max: 1200,
-    palette: ['white', 'orange', 'red']
+    min: -200,
+    max: 200,
+    palette: ['brown', 'white', 'blue']
   },
-  'Phoenix Mean AET',
+  'Phoenix AET Change',
   false
 );
+
 //PDSI Chart
-var pdsiChart = ui.Chart.image.series({
-  imageCollection: tcSeries.select('pdsi').map(function(img){
-    return img.multiply(0.01).set('system:time_start', img.get('system:time_start'));
-  }),
-  region: roi,
-  reducer: ee.Reducer.mean(),
-  scale: 4638,
-  xProperty: 'system:time_start'
-})
-.setOptions({
-  title: 'Phoenix Palmer Drought Severity Index (PDSI) Over Time',
-  vAxis: {title: 'PDSI Index', viewWindow: {min: -7, max: 7}},
-  hAxis: {title: 'Date'},
-  lineWidth: 1,
-  pointSize: 3,
-  series: {0: {color: 'red'}}
-});
+var pdsiBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roi)
+    .filterDate('2015-01-01', '2015-12-31')
+    .select('pdsi')
+    .median()
+    .multiply(0.01);
+
+var pdsiAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roi)
+    .filterDate('2024-01-01', '2024-12-31')
+    .select('pdsi')
+    .median()
+    .multiply(0.01);
+
+var pdsiChange = pdsiAfter.subtract(pdsiBefore);
+
+Map.addLayer(pdsiChange,
+  {
+    min: -2,
+    max: 2,
+    palette: ['red', 'white', 'blue']
+  },
+  'Phoenix PDSI Change',
+  false
+);
+
 
 print(pdsiChart);
 
@@ -308,18 +330,31 @@ print(aetChartLA);
 
 
 //AET Layer
-var aetLA = tcSeriesLA.select('aet').mean();
+var aetBeforeLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roiLA)
+    .filterDate('2015-01-01', '2015-12-31')
+    .select('aet')
+    .median();
+
+var aetAfterLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roiLA)
+    .filterDate('2024-01-01', '2024-12-31')
+    .select('aet')
+    .median();
+
+//AET Change
+var aetChangeLA = aetAfterLA.subtract(aetBeforeLA);
+
 Map.addLayer(
-  aetLA,
+  aetChangeLA,
   {
-    min: 0,
-    max: 1200,
-    palette: ['white', 'orange', 'red']
+    min: -200,
+    max: 200,
+    palette: ['brown', 'white', 'blue']
   },
-  'LA Mean AET',
+  'LA AET Change',
   false
 );
-
 //PDSI Chart
 var pdsiChartLA = ui.Chart.image.series({
   imageCollection: tcSeriesLA.select('pdsi').map(function(img){
@@ -342,19 +377,30 @@ var pdsiChartLA = ui.Chart.image.series({
 print(pdsiChartLA);
 
 //PDSI Layer
-var pdsiLA = tcSeriesLA.select('pdsi')
-    .mean()
+var pdsiBeforeLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roiLA)
+    .filterDate('2015-01-01', '2015-12-31')
+    .select('pdsi')
+    .median()
     .multiply(0.01);
 
+var pdsiAfterLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roiLA)
+    .filterDate('2024-01-01', '2024-12-31')
+    .select('pdsi')
+    .median()
+    .multiply(0.01);
+
+var pdsiChangeLA = pdsiAfterLA.subtract(pdsiBeforeLA);
 
 Map.addLayer(
-  pdsiLA,
+  pdsiChangeLA,
   {
-    min: -6,
-    max: 6,
+    min: -2,
+    max: 2,
     palette: ['red', 'white', 'blue']
   },
-  'LA Mean PDSI',
+  'LA PDSI Change',
   false
 );
 

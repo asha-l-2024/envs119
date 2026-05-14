@@ -7,7 +7,15 @@ var imageVisParam = {"opacity":0.01,"gamma":0.1},
         [[[-111.63302073328116, 33.34246094387932],
           [-111.60092005579092, 33.342747755325],
           [-111.60143503992178, 33.358234170516894],
-          [-111.63353571741202, 33.35837755037764]]]);
+          [-111.63353571741202, 33.35837755037764]]]),
+    InlandEmpireRegion = 
+    /* color: #9bcfd6 */
+    /* shown: false */
+    ee.Geometry.Polygon(
+        [[[-117.57530587700539, 34.05704326266645],
+          [-117.5565947869175, 34.05718548063912],
+          [-117.55668061760598, 34.068846542328245],
+          [-117.57461923149758, 34.06877544315598]]]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Map.centerObject(PhoenixDataCenters, 13);
 
@@ -121,8 +129,8 @@ var imageVisParam = {"opacity":0.01,"gamma":0.1},
 
 
 // //Graphs
-// var startDate = '2010-01-01';
-// var endDate = '2024-12-31';
+var startDate = '2010-01-01';
+var endDate = '2024-12-31';
 
 // var tcSeries = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
 //     .filterBounds(PhoenixDataCenters)
@@ -301,12 +309,6 @@ var inlandEmpireDCs = ee.FeatureCollection([
   ee.Feature(ontarioLA, {'name': 'Ontario DC'})
 ]);
 
-var InlandEmpireRegion = ee.Geometry.Rectangle([
-  -117.62,
-  34.03,
-  -117.52,
-  34.09
-]);
 
 var bufferedInlandDCs = inlandEmpireDCs.map(function(feature) {
   return feature.buffer(200);

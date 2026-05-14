@@ -633,3 +633,31 @@ Map.addLayer(s2, {
 }, 'False Color (NIR–Red–Green)');
 
 
+var urban = urban.map(function(f) {
+  return f.set('class', 0);
+});
+var vegetation = vegetation.map(function(f) {
+  return f.set('class', 1);
+});
+var water = water.map(function(f) {
+  return f.set('class', 2);
+});
+var desert = desert.map(function(f) {
+  return f.set('class', 3);
+});
+var trainingPolys = urban
+  .merge(vegetation)
+  .merge(water)
+  .merge(desert);
+
+
+var bands = ['B2','B3','B4','B8'];
+var training = s2.select(bands).sampleRegions({
+  collection: trainingPolys,
+  properties: ['class'],
+  scale: 10
+});
+var classifier = ee.Classifier.smileRandomForest(50)
+  .train(training, 'class', bands);
+var classified = s2.select(bands).classify(classifier);
+

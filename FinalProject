@@ -1,6 +1,9 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var imageVisParam = {"opacity":0.01,"gamma":0.1},
-    PhoenixDataCenters = /* color: #ffbdf5 */ee.Geometry.Polygon(
+    PhoenixDataCenters = 
+    /* color: #ffbdf5 */
+    /* shown: false */
+    ee.Geometry.Polygon(
         [[[-111.63302073328116, 33.34246094387932],
           [-111.60092005579092, 33.342747755325],
           [-111.60143503992178, 33.358234170516894],
@@ -96,9 +99,6 @@ var tempChanges = lstChange.reduceRegions({
   scale: 30
 });
 
-print(tempChanges.aggregate_array('mean'));
-
-print('Temperature Change at Each Data Center', tempChanges);
 
 var chartLSTDCChange = ui.Chart.feature.byFeature({
   features: tempChanges,
@@ -107,7 +107,7 @@ var chartLSTDCChange = ui.Chart.feature.byFeature({
 })
 .setChartType('ColumnChart')
 .setOptions({
-  title: 'Temperature Change by Data Center',
+  title: 'Phoenix Temperature Change by Data Center',
   hAxis: {title: 'Data Center'},
   vAxis: {title: 'Temperature Change (°C)'},
   legend: {position: 'none'}

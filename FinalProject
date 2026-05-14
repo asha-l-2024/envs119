@@ -308,6 +308,10 @@ var InlandEmpireRegion = ee.Geometry.Rectangle([
   34.09
 ]);
 
+var bufferedInlandDCs = inlandEmpireDCs.map(function(feature) {
+  return feature.buffer(200);
+});
+
 Map.centerObject(InlandEmpireRegion, 12);
 
 //Before Data
@@ -337,6 +341,29 @@ var lst2024LA = collection2024LA.select('ST_B10')
 
 //Land surface temperature difference
 var lstChangeLA = lst2024LA.subtract(lst2015LA);
+
+var inlandTempChanges = lstChangeLA.reduceRegions({
+  collection: bufferedInlandDCs,
+  reducer: ee.Reducer.mean(),
+  scale: 30
+});
+
+print('Inland Empire Temperature Changes', inlandTempChanges);
+
+var inlandChart = ui.Chart.feature.byFeature({
+  features: inlandTempChanges,
+  xProperty: 'name',
+  yProperties: ['mean']
+})
+.setChartType('ColumnChart')
+.setOptions({
+  title: 'Mean Summer LST Change (2015–2024)',
+  hAxis: {title: 'Data Center'},
+  vAxis: {title: 'Temperature Change (°C)'},
+  legend: {position: 'none'}
+});
+
+print(inlandChart);
 
 // Terraclimate def difference
 var tcBeforeLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
@@ -497,3 +524,12 @@ var lstChartLA = ui.Chart.image.series({
 print(lstChartLA);
 
 
+Map.addLayer(
+  inlandEmpireDCs.style({
+    color: 'blue',
+    pointSize: 8,
+    pointShape: 'circle'
+  }),
+  {},
+  'Inland Empire Data Centers'
+);

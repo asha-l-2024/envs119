@@ -1,0 +1,8 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG");
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+var NAIP = ee.ImageCollection("USDA/NAIP/DOQQ");
+var naip2021 = NAIP
+  .filterDate("2021-01-01", "2021-12-31");
+
+

@@ -290,23 +290,29 @@ var imageVisParam = {"opacity":0.01,"gamma":0.1},
 
 ///////////////////////////////////////
 
-//Los Angeles
-var evocaptiveLA = ee.Geometry.Point([ -118.25861475924276, 34.04634837013668])
-var equinixLA = ee.Geometry.Point([-118.25753063191124, 34.04743221539227])
-var equinixLA = ee.Geometry.Point([-118.25753063191124, 34.04743221539227])
-var coresiteLA = ee.Geometry.Point([ -118.25569038703605, 34.047857198157175])
-var hivelocityLA = ee.Geometry.Point([ -118.2553242415162, 34.04797510316834])
-var laDCLA = ee.Geometry.Point([-118.2549021288213, 34.0484318018003])
+//Los Angeles (InLand Empire)
+var oneDCAmericaInland = ee.Geometry.Point([ -117.55976134609996, 34.06019473184871])
+var oneDCAmerica = ee.Geometry.Point([-117.56663604115016, 34.06685665547579])
+var ontarioLA = ee.Geometry.Point([-117.55956291641724, 34.059918641881175])
 
+var inlandEmpireDCs = ee.FeatureCollection([
+  ee.Feature(oneDCAmericaInland, {'name': 'OneDC Inland'}),
+  ee.Feature(oneDCAmerica, {'name': 'OneDC America'}),
+  ee.Feature(ontarioLA, {'name': 'Ontario DC'})
+]);
 
+var InlandEmpireRegion = ee.Geometry.Rectangle([
+  -117.62,
+  34.03,
+  -117.52,
+  34.09
+]);
 
-
-var roiLA = ee.Geometry.Point([-118.2555679, 34.0479889]);
-Map.centerObject(roiLA, 18);
+Map.centerObject(InlandEmpireRegion, 12);
 
 //Before Data
 var collection2015LA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-    .filterBounds(roiLA)
+    .filterBounds(InlandEmpireRegion)
     .filterDate('2015-06-01', '2015-08-31')
     .filter(ee.Filter.lt('CLOUD_COVER', 20))
     .median();
@@ -319,7 +325,7 @@ var lst2015LA = collection2015LA.select('ST_B10')
 
 // After Data
 var collection2024LA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-    .filterBounds(roiLA)
+    .filterBounds(InlandEmpireRegion)
     .filterDate('2024-06-01', '2024-08-31')
     .filter(ee.Filter.lt('CLOUD_COVER', 20))
     .median();
@@ -334,9 +340,9 @@ var lstChangeLA = lst2024LA.subtract(lst2015LA);
 
 // Terraclimate def difference
 var tcBeforeLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roiLA).filterDate('2015-01-01', '2015-12-31').select('def').median();
+    .filterBounds(InlandEmpireRegion).filterDate('2015-01-01', '2015-12-31').select('def').median();
 var tcAfterLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roiLA).filterDate('2024-01-01', '2024-12-31').select('def').median();
+    .filterBounds(InlandEmpireRegion).filterDate('2024-01-01', '2024-12-31').select('def').median();
 var defChangeLA = tcAfterLA.subtract(tcBeforeLA);
 
 //Visualization
@@ -356,13 +362,13 @@ Map.addLayer(collection2024LA, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, m
 //Graphs
 
 var tcSeriesLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roiLA)
+    .filterBounds(InlandEmpireRegion)
     .filterDate(startDate, endDate);
 
 //AET Chart
 var aetChartLA = ui.Chart.image.series({
   imageCollection: tcSeriesLA.select('aet'),
-  region: roiLA,
+  region: InlandEmpireRegion,
   reducer: ee.Reducer.mean(),
   scale: 4638,
   xProperty: 'system:time_start'
@@ -381,13 +387,13 @@ print(aetChartLA);
 
 //AET Layer
 var aetBeforeLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roiLA)
+    .filterBounds(InlandEmpireRegion)
     .filterDate('2015-01-01', '2015-12-31')
     .select('aet')
     .median();
 
 var aetAfterLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roiLA)
+    .filterBounds(InlandEmpireRegion)
     .filterDate('2024-01-01', '2024-12-31')
     .select('aet')
     .median();
@@ -410,7 +416,7 @@ var pdsiChartLA = ui.Chart.image.series({
   imageCollection: tcSeriesLA.select('pdsi').map(function(img){
     return img.multiply(0.01).set('system:time_start', img.get('system:time_start'));
   }),
-  region: roiLA,
+  region: InlandEmpireRegion,
   reducer: ee.Reducer.mean(),
   scale: 4638,
   xProperty: 'system:time_start'
@@ -428,14 +434,14 @@ print(pdsiChartLA);
 
 //PDSI Before and After (LA)
 var pdsiBeforeLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roiLA)
+    .filterBounds(InlandEmpireRegion)
     .filterDate('2015-01-01', '2015-12-31')
     .select('pdsi')
     .median()
     .multiply(0.01);
 
 var pdsiAfterLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roiLA)
+    .filterBounds(InlandEmpireRegion)
     .filterDate('2024-01-01', '2024-12-31')
     .select('pdsi')
     .median()
@@ -459,7 +465,7 @@ Map.addLayer(
 
 //Choose summer months (June-August)
 var lstTimeSeriesLA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-    .filterBounds(roiLA)
+    .filterBounds(InlandEmpireRegion)
     .filter(ee.Filter.calendarRange(6, 8, 'month')) 
     .map(function(image) {
       var celsius = image.select('ST_B10')
@@ -473,7 +479,7 @@ var lstTimeSeriesLA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
 // Chart the LST
 var lstChartLA = ui.Chart.image.series({
   imageCollection: lstTimeSeriesLA.select('LST_Celsius'),
-  region: roiLA,
+  region: InlandEmpireRegion,
   reducer: ee.Reducer.mean(),
   scale: 30,
   xProperty: 'system:time_start'

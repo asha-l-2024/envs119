@@ -1,0 +1,28 @@
+var maricopa = ee.FeatureCollection('TIGER/2018/Counties')
+  .filter(ee.Filter.eq('NAME', 'Maricopa'))
+  .filter(ee.Filter.eq('STATEFP', '04')); // Arizona
+
+
+Map.centerObject(maricopa, 9);
+Map.addLayer(maricopa, {}, 'Maricopa County');
+
+var s2 = ee.ImageCollection('COPERNICUS/S2_SR')
+  .filterBounds(maricopa)
+  .filterDate('2025-06-01', '2025-08-31')
+  .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 10))
+  .median()
+  .clip(maricopa);
+
+Map.addLayer(s2, {
+  bands: ['B4', 'B3', 'B2'],
+  min: 1800,
+  max: 4700,
+}, 'True Color');
+
+Map.addLayer(s2, {
+  bands: ['B8', 'B4', 'B3'],
+  min: 1800,
+  max: 4700
+}, 'False Color (NIR–Red–Green)');
+
+

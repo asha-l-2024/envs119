@@ -459,3 +459,35 @@ var sc = ee.FeatureCollection('TIGER/2018/Counties')
 
 Map.centerObject(sc, 11)
 
+var NAIP = ee.ImageCollection("USDA/NAIP/DOQQ");
+
+var naip2021SC = NAIP
+  .filterDate("2021-01-01", "2021-12-31")
+  .filterBounds(sc); 
+Map.addLayer(naip2021SC);
+
+Map.addLayer(naip2021SC,visParamsFalse,"2021_false", false );
+Map.addLayer(naip2021SC,visParamsTrue,"2021_true", false );
+
+var ROINAIPSC = naip2021SC.mosaic();
+
+// Merge points together
+var newfcSC = Urban.merge(Water).merge(Vegetation).merge(Desert);
+print(newfcSC, 'newfc SC');
+
+var classifierTrainingSC = ROINAIPSC.select(predictionBands)
+                                .sampleRegions({
+                                 collection: newfc,
+                                 properties: ['LC'],
+                                 scale: 2
+                               });
+
+var classifier = ee.Classifier.smileRandomForest(10).train({
+  features: classifierTraining,
+  classProperty: 'LandCover',
+  inputProperties: predictionBands
+});
+
+var classified = ROINAIP.select(predictionBands).classify(classifier);
+Map.addLayer(classified, {bands: ["classification"], min: 1, max: 4, palette: IC_Palette}, 'classified');
+print(classified);

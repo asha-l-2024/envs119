@@ -516,7 +516,8 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
             {
               "LandCover": 1,
               "system:index": "9"
-            })]);
+            })]),
+    WaterSC = /* color: #009999 */ee.FeatureCollection([]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var NAIP = ee.ImageCollection("USDA/NAIP/DOQQ");
 
@@ -566,41 +567,53 @@ print(classified);
 
 
 //Santa Clara County 
+// --------------------
+// Santa Clara County
+// --------------------
 var sc = ee.FeatureCollection('TIGER/2018/Counties')
   .filter(ee.Filter.eq('NAME', 'Santa Clara'))
-  .filter(ee.Filter.eq('STATEFP', '06')); 
+  .filter(ee.Filter.eq('STATEFP', '06'));
 
-Map.centerObject(sc, 11)
+Map.centerObject(sc, 10);
 
+// --------------------
+// NAIP Collection
+// --------------------
 var NAIP = ee.ImageCollection("USDA/NAIP/DOQQ");
 
 var naip2021SC = NAIP
   .filterDate("2021-01-01", "2021-12-31")
-  .filterBounds(sc); 
-Map.addLayer(naip2021SC);
+  .filterBounds(sc);
 
-Map.addLayer(naip2021SC,visParamsFalse,"2021_false", false );
-Map.addLayer(naip2021SC,visParamsTrue,"2021_true", false );
+// Turn collection into one image
+var SCNAIP = naip2021SC.mosaic().clip(sc);
 
-var ROINAIPSC = naip2021SC.mosaic();
+// --------------------
+// Visualization Params
+// --------------------
+var visParamsFalse = {
+  bands:['N', 'R', 'G'],
+  min:0,
+  max:255
+};
 
-// Merge points together
-var newfcSC = Urban.merge(Water).merge(Vegetation).merge(Desert);
-print(newfcSC, 'newfc SC');
+var visParamsTrue = {
+  bands:['R', 'G', 'B'],
+  min:0,
+  max:255
+};
 
-var classifierTrainingSC = ROINAIPSC.select(predictionBands)
-                                .sampleRegions({
-                                 collection: newfc,
-                                 properties: ['LandCover'],
-                                 scale: 2
-                               });
+// --------------------
+// Add Layers
+// --------------------
+Map.addLayer(SCNAIP, visParamsFalse, "2021_false_SC", false);
 
-var classifier = ee.Classifier.smileRandomForest(10).train({
-  features: classifierTraining,
-  classProperty: 'LandCover',
-  inputProperties: predictionBands
-});
+Map.addLayer(SCNAIP, visParamsTrue, "2021_true_SC", true);
 
-var classified = ROINAIP.select(predictionBands).classify(classifier);
-Map.addLayer(classified, {bands: ["classification"], min: 1, max: 4, palette: IC_Palette}, 'classified');
-print(classified);
+Map.addLayer(sc, {color:'red'}, 'Santa Clara Boundary');
+
+// --------------------
+// Debugging
+// --------------------
+print(SCNAIP);
+print(SCNAIP.bandNames());

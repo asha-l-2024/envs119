@@ -657,6 +657,8 @@ var training = s2.select(bands).sampleRegions({
   properties: ['class'],
   scale: 10
 });
+
+//Random Forest
 var classifier = ee.Classifier.smileRandomForest(50)
   .train(training, 'class', bands);
 var classified = s2.select(bands).classify(classifier);

@@ -403,7 +403,17 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
             {
               "LC": 4,
               "system:index": "9"
-            })]);
+            })]),
+    SCU = /* color: #0000ff */ee.Geometry.Polygon(
+        [[[-121.93269989316563, 37.34889175344754],
+          [-121.93765661542515, 37.35223502879354],
+          [-121.94173357312779, 37.350972789269804],
+          [-121.94357893293004, 37.35034166154926],
+          [-121.94139025037389, 37.34645243310873],
+          [-121.93840763394932, 37.34737358436772],
+          [-121.93776390378575, 37.34658890067501],
+          [-121.93587562863927, 37.345531270548825],
+          [-121.93383714978795, 37.345190096362494]]]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var NAIP = ee.ImageCollection("USDA/NAIP/DOQQ");
 
@@ -450,3 +460,7 @@ var classifier = ee.Classifier.smileRandomForest(10).train({
 var classified = ROINAIP.select(predictionBands).classify(classifier);
 Map.addLayer(classified, {bands: ["classification"], min: 1, max: 4, palette: IC_Palette}, 'classified');
 print(classified);
+
+
+//Santa Clara University 
+Map.centerObject(SCU, 16);

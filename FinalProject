@@ -1,18 +1,14 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var imageVisParam = {"opacity":0.01,"gamma":0.1},
-    PhoenixDataCenters = 
-    /* color: #ffbdf5 */
-    /* shown: false */
-    ee.Geometry.Polygon(
-        [[[-111.64761195032217, 33.3331390576913],
-          [-111.60092005579092, 33.33442983990014],
+    PhoenixDataCenters = /* color: #ffbdf5 */ee.Geometry.Polygon(
+        [[[-111.63302073328116, 33.34246094387932],
+          [-111.60092005579092, 33.342747755325],
           [-111.60143503992178, 33.358234170516894],
-          [-111.64538035242178, 33.35880768854261]]]);
+          [-111.63353571741202, 33.35837755037764]]]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 Map.centerObject(PhoenixDataCenters, 13);
 
 //Phoenix Data Center Points
-var edgedPhoenix = ee.Geometry.Point([-111.64551038649233, 33.33483465463074])
 
 var edgecorePhoenix = ee.Geometry.Point([ -111.61909928352878, 33.34489478148414])
 
@@ -25,7 +21,6 @@ var nttPH4Phoenix = ee.Geometry.Point([-111.61122437686565, 33.355674106842365])
 var applePhoenix = ee.Geometry.Point([-111.60407535956122, 33.34781143178066])
 
 var phoenixDCs = ee.FeatureCollection([
-  ee.Feature(edgedPhoenix, {'name': 'Edged Data Center'}),
   ee.Feature(edgecorePhoenix, {'name': 'Edge Core Data Center'}),
   ee.Feature(nttPH1Phoenix, {'name': 'NTT PH1'}),
   ee.Feature(nttPH2Phoenix, {'name': 'NTT PH2'}),
@@ -47,45 +42,54 @@ var collection2015 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
 var lst2015 = collection2015.select('ST_B10')
     .multiply(0.00341802)
     .add(149.0)
-    .subtract(273.15);
+    .subtract(273.15)
+    .clip(PhoenixDataCenters);
 
 // After Data
 var collection2024 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
     .filterBounds(PhoenixDataCenters)
-    .filterDate('2025-06-01', '2025-08-31')
+    .filterDate('2024-06-01', '2024-08-31')
     .filter(ee.Filter.lt('CLOUD_COVER', 20))
     .median();
 
 var lst2024 = collection2024.select('ST_B10')
     .multiply(0.00341802)
     .add(149.0)
-    .subtract(273.15);
+    .subtract(273.15)
+    .clip(PhoenixDataCenters);
 
 //Land surface temperature difference
 var lstChange = lst2024.subtract(lst2015);
 
 // Terraclimate def difference
 var tcBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(PhoenixDataCenters).filterDate('2015-06-01', '2015-12-31').select('def').median();
+    .filterBounds(PhoenixDataCenters).filterDate('2015-01-01', '2015-12-31').select('def').median();
 var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(PhoenixDataCenters).filterDate('2025-06-01', '2024-12-31').select('def').median();
+    .filterBounds(PhoenixDataCenters).filterDate('2024-01-01', '2024-12-31').select('def').median();
 var defChange = tcAfter.subtract(tcBefore);
 
 //Visualization
 // LST Change
+
 Map.addLayer(lstChange, {min: -5, max: 10, palette: ['white', '#ffcc00', '#ff0000']}, 'Phoenix LST Heat Change (30m)', false);
 
 //Print LST Changes for each point
 var bufferedDCs = phoenixDCs.map(function(feature) {
-  return feature.buffer(500);
+  return feature.buffer(200);
 });
 
 
 var tempChanges = lstChange.reduceRegions({
   collection: bufferedDCs,
-  reducer: ee.Reducer.mean(),
+  reducer: ee.Reducer.mean()
+      .combine({
+        reducer2: ee.Reducer.stdDev(),
+        sharedInputs: true
+      }),
   scale: 30
 });
+
+print(tempChanges.aggregate_array('mean'));
 
 print('Temperature Change at Each Data Center', tempChanges);
 
@@ -114,8 +118,8 @@ Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max
 
 
 //Graphs
-var startDate = '2010-00-01';
-var endDate = '2025-12-31';
+var startDate = '2010-01-01';
+var endDate = '2024-12-31';
 
 var tcSeries = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .filterBounds(PhoenixDataCenters)
@@ -144,13 +148,13 @@ print(aetChart);
 //AET Layer
 var aetBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .filterBounds(PhoenixDataCenters)
-    .filterDate('2015-06-01', '2015-08-31')
+    .filterDate('2015-01-01', '2015-12-31')
     .select('aet')
     .median();
 
 var aetAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .filterBounds(PhoenixDataCenters)
-    .filterDate('2025-06-01', '2025-08-31')
+    .filterDate('2024-01-01', '2024-12-31')
     .select('aet')
     .median();
 
@@ -176,7 +180,7 @@ var pdsiBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
 
 var pdsiAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
     .filterBounds(PhoenixDataCenters)
-    .filterDate('2025-01-01', '2025-12-31')
+    .filterDate('2024-01-01', '2024-12-31')
     .select('pdsi')
     .median()
     .multiply(0.01);

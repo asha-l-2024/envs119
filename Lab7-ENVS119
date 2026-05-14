@@ -1,6 +1,9 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
-    Urban = /* color: #ff3305 */ee.FeatureCollection(
+    Urban = 
+    /* color: #ff3305 */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Polygon(
                 [[[-113.55504416892983, 37.11145201794728],
@@ -101,7 +104,10 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
               "LC": 1,
               "system:index": "9"
             })]),
-    Water = /* color: #023dc2 */ee.FeatureCollection(
+    Water = 
+    /* color: #023dc2 */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Polygon(
                 [[[-113.52313840123782, 37.13403040763211],
@@ -202,7 +208,10 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
               "LC": 2,
               "system:index": "9"
             })]),
-    Vegetation = /* color: #0eff7a */ee.FeatureCollection(
+    Vegetation = 
+    /* color: #0eff7a */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Polygon(
                 [[[-113.52597362452376, 37.1485856136462],
@@ -303,7 +312,10 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
               "LC": 3,
               "system:index": "9"
             })]),
-    Desert = /* color: #ffb40c */ee.FeatureCollection(
+    Desert = 
+    /* color: #ffb40c */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Polygon(
                 [[[-113.6390360341118, 37.10047191772309],
@@ -403,6 +415,107 @@ var ROI = ee.FeatureCollection("users/alamanqueENVS119/STG"),
             {
               "LC": 4,
               "system:index": "9"
+            })]),
+    UrbanSC = /* color: #993f06 */ee.FeatureCollection(
+        [ee.Feature(
+            ee.Geometry.Polygon(
+                [[[-121.83718436564449, 37.26868057936816],
+                  [-121.83715888465885, 37.26868164662529],
+                  [-121.83715888465885, 37.268695520966794],
+                  [-121.8371870478535, 37.268695520966794]]]),
+            {
+              "LandCover": 1,
+              "system:index": "0"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[-121.82619020570017, 37.27059570808377],
+                  [-121.82617545355059, 37.27061064930237],
+                  [-121.82618752349116, 37.27061811991057],
+                  [-121.82619825232722, 37.27060531315321]]]),
+            {
+              "LandCover": 1,
+              "system:index": "1"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[-121.81255844697465, 37.27184970971045],
+                  [-121.8125591175269, 37.27183743676882],
+                  [-121.81254771813859, 37.271837970375],
+                  [-121.81254771813859, 37.27184970971045]]]),
+            {
+              "LandCover": 1,
+              "system:index": "2"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[-121.82278954223175, 37.274137193094525],
+                  [-121.82278954223175, 37.27413292437517],
+                  [-121.82277680173893, 37.27413292437517],
+                  [-121.82277680173893, 37.27413879386421]]]),
+            {
+              "LandCover": 1,
+              "system:index": "3"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[-121.84685546779781, 37.26887383795102],
+                  [-121.84685345614105, 37.268869035306],
+                  [-121.84683937454372, 37.26887277069658],
+                  [-121.84684272730499, 37.26887864059571]]]),
+            {
+              "LandCover": 1,
+              "system:index": "4"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[-121.84642504327005, 37.260004826162096],
+                  [-121.8464270549268, 37.259996287120714],
+                  [-121.84641498498624, 37.25999468605035],
+                  [-121.84641498498624, 37.260005359852144]]]),
+            {
+              "LandCover": 1,
+              "system:index": "5"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[-121.85195652756119, 37.26024125164435],
+                  [-121.85195719811344, 37.260233246318236],
+                  [-121.85194311651611, 37.260233246318236],
+                  [-121.85194311651611, 37.260241785332724]]]),
+            {
+              "LandCover": 1,
+              "system:index": "6"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[-121.85464563694417, 37.25951569144166],
+                  [-121.85462820258557, 37.25953170224559],
+                  [-121.85464027252614, 37.2595381065662],
+                  [-121.85465502467572, 37.25952209576364]]]),
+            {
+              "LandCover": 1,
+              "system:index": "7"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[-121.87377597975386, 37.246402143652446],
+                  [-121.87377597975386, 37.24633381895935],
+                  [-121.87369551348341, 37.246329548663965],
+                  [-121.87372233557356, 37.24641068423472]]]),
+            {
+              "LandCover": 1,
+              "system:index": "8"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[-121.88869961130669, 37.24660835518249],
+                  [-121.88869692909768, 37.24658166592965],
+                  [-121.88867413032105, 37.246584868640475],
+                  [-121.88867547142556, 37.24660515247265]]]),
+            {
+              "LandCover": 1,
+              "system:index": "9"
             })]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var NAIP = ee.ImageCollection("USDA/NAIP/DOQQ");
@@ -455,7 +568,7 @@ print(classified);
 //Santa Clara County 
 var sc = ee.FeatureCollection('TIGER/2018/Counties')
   .filter(ee.Filter.eq('NAME', 'Santa Clara'))
-  .filter(ee.Filter.eq('STATEFP', '06')); // Arizona
+  .filter(ee.Filter.eq('STATEFP', '06')); 
 
 Map.centerObject(sc, 11)
 

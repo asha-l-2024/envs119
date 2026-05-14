@@ -452,6 +452,10 @@ Map.addLayer(classified, {bands: ["classification"], min: 1, max: 4, palette: IC
 print(classified);
 
 
-//Santa Clara University 
-Map.centerObject(SCU, 16);
+//Santa Clara County 
+var sc = ee.FeatureCollection('TIGER/2018/Counties')
+  .filter(ee.Filter.eq('NAME', 'Santa Clara'))
+  .filter(ee.Filter.eq('STATEFP', '06')); // Arizona
+
+Map.centerObject(sc, 11)
 

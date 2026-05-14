@@ -291,6 +291,16 @@ var imageVisParam = {"opacity":0.01,"gamma":0.1},
 ///////////////////////////////////////
 
 //Los Angeles
+var evocaptiveLA = ee.Geometry.Point([ -118.25861475924276, 34.04634837013668])
+var equinixLA = ee.Geometry.Point([-118.25753063191124, 34.04743221539227])
+var equinixLA = ee.Geometry.Point([-118.25753063191124, 34.04743221539227])
+var coresiteLA = ee.Geometry.Point([ -118.25569038703605, 34.047857198157175])
+var hivelocityLA = ee.Geometry.Point([ -118.2553242415162, 34.04797510316834])
+var laDCLA = ee.Geometry.Point([-118.2549021288213, 34.0484318018003])
+
+
+
+
 var roiLA = ee.Geometry.Point([-118.2555679, 34.0479889]);
 Map.centerObject(roiLA, 18);
 

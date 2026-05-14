@@ -1,12 +1,14 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var imageVisParam = {"opacity":0.01,"gamma":0.1},
-    PhoenixDataCenters = /* color: #ffbdf5 */ee.Geometry.Polygon(
+    PhoenixDataCenters = 
+    /* color: #ffbdf5 */
+    /* shown: false */
+    ee.Geometry.Polygon(
         [[[-111.64761195032217, 33.3331390576913],
           [-111.60092005579092, 33.33442983990014],
           [-111.60143503992178, 33.358234170516894],
           [-111.64538035242178, 33.35880768854261]]]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-var roi = ee.Geometry.Point([-111.63547, 33.32123]);
 Map.centerObject(PhoenixDataCenters, 13);
 
 //Phoenix Data Center Points
@@ -24,28 +26,21 @@ var applePhoenix = ee.Geometry.Point([-111.60407535956122, 33.34781143178066])
 
 var phoenixDCs = ee.FeatureCollection([
   ee.Feature(edgedPhoenix, {'name': 'Edged Data Center'}),
+  ee.Feature(edgecorePhoenix, {'name': 'Edge Core Data Center'}),
   ee.Feature(nttPH1Phoenix, {'name': 'NTT PH1'}),
   ee.Feature(nttPH2Phoenix, {'name': 'NTT PH2'}),
   ee.Feature(nttPH4Phoenix, {'name': 'NTT PH4'}),
   ee.Feature(applePhoenix, {'name': 'Apple Data Center'})
 ]);
 
-Map.addLayer(
-  phoenixDCs.style({
-    color: 'darkred',
-    pointSize: 8,
-    pointShape: 'circle'
-  }),
-  {},
-  'Phoenix DC Styled'
-);
 
 
 
 //Before Data
 var collection2015 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-    .filterBounds(roi)
+    .filterBounds(PhoenixDataCenters)
     .filterDate('2015-06-01', '2015-08-31')
+    .filter(ee.Filter.lt('CLOUD_COVER', 20))
     .median();
 
 // Calculate Celsius (Raw * Scale + Offset) - 273.15
@@ -56,8 +51,9 @@ var lst2015 = collection2015.select('ST_B10')
 
 // After Data
 var collection2024 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-    .filterBounds(roi)
-    .filterDate('2024-06-01', '2024-08-31')
+    .filterBounds(PhoenixDataCenters)
+    .filterDate('2025-06-01', '2025-08-31')
+    .filter(ee.Filter.lt('CLOUD_COVER', 20))
     .median();
 
 var lst2024 = collection2024.select('ST_B10')
@@ -70,14 +66,43 @@ var lstChange = lst2024.subtract(lst2015);
 
 // Terraclimate def difference
 var tcBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi).filterDate('2015-01-01', '2015-12-31').select('def').median();
+    .filterBounds(PhoenixDataCenters).filterDate('2015-06-01', '2015-12-31').select('def').median();
 var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi).filterDate('2024-01-01', '2024-12-31').select('def').median();
+    .filterBounds(PhoenixDataCenters).filterDate('2025-06-01', '2024-12-31').select('def').median();
 var defChange = tcAfter.subtract(tcBefore);
 
 //Visualization
 // LST Change
 Map.addLayer(lstChange, {min: -5, max: 10, palette: ['white', '#ffcc00', '#ff0000']}, 'Phoenix LST Heat Change (30m)', false);
+
+//Print LST Changes for each point
+var bufferedDCs = phoenixDCs.map(function(feature) {
+  return feature.buffer(500);
+});
+
+
+var tempChanges = lstChange.reduceRegions({
+  collection: bufferedDCs,
+  reducer: ee.Reducer.mean(),
+  scale: 30
+});
+
+print('Temperature Change at Each Data Center', tempChanges);
+
+var chartLSTDCChange = ui.Chart.feature.byFeature({
+  features: tempChanges,
+  xProperty: 'name',
+  yProperties: ['mean']
+})
+.setChartType('ColumnChart')
+.setOptions({
+  title: 'Temperature Change by Data Center',
+  hAxis: {title: 'Data Center'},
+  vAxis: {title: 'Temperature Change (°C)'},
+  legend: {position: 'none'}
+});
+
+print(chartLSTDCChange);
 
 // TerraClimate Change
 Map.addLayer(defChange, {min: -100, max: 100, palette: ['blue','white','red']}, 'Phoenix Regional Deficit Change (4km)', false);
@@ -89,17 +114,17 @@ Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max
 
 
 //Graphs
-var startDate = '2010-01-01';
-var endDate = '2024-12-31';
+var startDate = '2010-00-01';
+var endDate = '2025-12-31';
 
 var tcSeries = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi)
+    .filterBounds(PhoenixDataCenters)
     .filterDate(startDate, endDate);
 
 //AET Chart
 var aetChart = ui.Chart.image.series({
   imageCollection: tcSeries.select('aet'),
-  region: roi,
+  region: PhoenixDataCenters,
   reducer: ee.Reducer.mean(),
   scale: 4638,
   xProperty: 'system:time_start'
@@ -118,14 +143,14 @@ print(aetChart);
 
 //AET Layer
 var aetBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi)
-    .filterDate('2015-01-01', '2015-12-31')
+    .filterBounds(PhoenixDataCenters)
+    .filterDate('2015-06-01', '2015-08-31')
     .select('aet')
     .median();
 
 var aetAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi)
-    .filterDate('2024-01-01', '2024-12-31')
+    .filterBounds(PhoenixDataCenters)
+    .filterDate('2025-06-01', '2025-08-31')
     .select('aet')
     .median();
 
@@ -143,15 +168,15 @@ Map.addLayer(aetChange,
 
 //PDSI Chart
 var pdsiBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi)
+    .filterBounds(PhoenixDataCenters)
     .filterDate('2015-01-01', '2015-12-31')
     .select('pdsi')
     .median()
     .multiply(0.01);
 
 var pdsiAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(roi)
-    .filterDate('2024-01-01', '2024-12-31')
+    .filterBounds(PhoenixDataCenters)
+    .filterDate('2025-01-01', '2025-12-31')
     .select('pdsi')
     .median()
     .multiply(0.01);
@@ -173,7 +198,7 @@ var pdsiChart = ui.Chart.image.series({
     return img.multiply(0.01)
       .set('system:time_start', img.get('system:time_start'));
   }),
-  region: roi,
+  region: PhoenixDataCenters,
   reducer: ee.Reducer.mean(),
   scale: 4638,
   xProperty: 'system:time_start'
@@ -213,7 +238,7 @@ Map.addLayer(
 
 //Choose summer months (June-August)
 var lstTimeSeries = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-    .filterBounds(roi)
+    .filterBounds(PhoenixDataCenters)
     .filter(ee.Filter.calendarRange(6, 8, 'month')) 
     .map(function(image) {
       var celsius = image.select('ST_B10')
@@ -227,7 +252,7 @@ var lstTimeSeries = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
 // Chart the LST
 var lstChart = ui.Chart.image.series({
   imageCollection: lstTimeSeries.select('LST_Celsius'),
-  region: roi,
+  region: PhoenixDataCenters,
   reducer: ee.Reducer.mean(),
   scale: 30,
   xProperty: 'system:time_start'
@@ -245,6 +270,15 @@ var lstChart = ui.Chart.image.series({
 print(lstChart);
 
 
+Map.addLayer(
+  phoenixDCs.style({
+    color: 'darkred',
+    pointSize: 7,
+    pointShape: 'circle'
+  }),
+  {},
+  'Phoenix DC Styled'
+);
 
 
 

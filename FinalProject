@@ -76,6 +76,11 @@ var nttPH4Phoenix = ee.Geometry.Point([-111.61122437686565, 33.355674106842365])
 
 var applePhoenix = ee.Geometry.Point([-111.60407535956122, 33.34781143178066])
 
+var metaIBOSPhoenix = ee.Geometry.Point([-111.63365031889533, 33.34290573347128])
+
+
+
+
 //Before Data
 var collection2015 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
     .filterBounds(roi)

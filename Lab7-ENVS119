@@ -478,7 +478,7 @@ print(newfcSC, 'newfc SC');
 var classifierTrainingSC = ROINAIPSC.select(predictionBands)
                                 .sampleRegions({
                                  collection: newfc,
-                                 properties: ['LC'],
+                                 properties: ['LandCover'],
                                  scale: 2
                                });
 

@@ -63,6 +63,19 @@ var DataCenterAreas = /* color: #d6449f */ee.Geometry({
 var roi = ee.Geometry.Point([-111.63547, 33.32123]);
 Map.centerObject(roi, 12);
 
+//Phoenix Data Center Points
+var edgedPhoenix = ee.Geometry.Point([-111.64551038649233, 33.33483465463074])
+
+var edgecorePhoenix = ee.Geometry.Point([ -111.61909928352878, 33.34489478148414])
+
+var nttPH1Phoenix = ee.Geometry.Point([-111.61409529654364, 33.35555794063457])
+
+var nttPH2Phoenix = ee.Geometry.Point([ -111.6136401333864, 33.354464824149986])
+
+var nttPH4Phoenix = ee.Geometry.Point([-111.61122437686565, 33.355674106842365])
+
+var applePhoenix = ee.Geometry.Point([-111.60407535956122, 33.34781143178066])
+
 //Before Data
 var collection2015 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
     .filterBounds(roi)

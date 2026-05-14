@@ -595,7 +595,7 @@ Map.centerObject(SF, 11);
 
 var SFNAIP = naip2022SF.mosaic().clip(SF);
 
-// Merge points together
+
 var newfcSF = SFUrban.merge(SFWater).merge(SFVegetation).merge(SFBareGround);
 print(newfcSF, 'newfc SF');
 

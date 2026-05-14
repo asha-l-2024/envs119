@@ -1,362 +1,143 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var imageVisParam = {"opacity":0.01,"gamma":0.1},
-    PhoenixDataCenters = /* color: #ffbdf5 */ee.Geometry.Polygon(
+    PhoenixDataCenters = 
+    /* color: #ffbdf5 */
+    /* shown: false */
+    ee.Geometry.Polygon(
         [[[-111.63302073328116, 33.34246094387932],
           [-111.60092005579092, 33.342747755325],
           [-111.60143503992178, 33.358234170516894],
           [-111.63353571741202, 33.35837755037764]]]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-Map.centerObject(PhoenixDataCenters, 13);
+// Map.centerObject(PhoenixDataCenters, 13);
 
-//Phoenix Data Center Points
+// //Phoenix Data Center Points
 
-var edgecorePhoenix = ee.Geometry.Point([ -111.61909928352878, 33.34489478148414])
+// var edgecorePhoenix = ee.Geometry.Point([ -111.61909928352878, 33.34489478148414])
 
-var nttPH1Phoenix = ee.Geometry.Point([-111.61409529654364, 33.35555794063457])
+// var nttPH1Phoenix = ee.Geometry.Point([-111.61409529654364, 33.35555794063457])
 
-var nttPH2Phoenix = ee.Geometry.Point([ -111.6136401333864, 33.354464824149986])
+// var nttPH2Phoenix = ee.Geometry.Point([ -111.6136401333864, 33.354464824149986])
 
-var nttPH4Phoenix = ee.Geometry.Point([-111.61122437686565, 33.355674106842365])
+// var nttPH4Phoenix = ee.Geometry.Point([-111.61122437686565, 33.355674106842365])
 
-var applePhoenix = ee.Geometry.Point([-111.60407535956122, 33.34781143178066])
+// var applePhoenix = ee.Geometry.Point([-111.60407535956122, 33.34781143178066])
 
-var phoenixDCs = ee.FeatureCollection([
-  ee.Feature(edgecorePhoenix, {'name': 'Edge Core Data Center'}),
-  ee.Feature(nttPH1Phoenix, {'name': 'NTT PH1'}),
-  ee.Feature(nttPH2Phoenix, {'name': 'NTT PH2'}),
-  ee.Feature(nttPH4Phoenix, {'name': 'NTT PH4'}),
-  ee.Feature(applePhoenix, {'name': 'Apple Data Center'})
-]);
-
-
-
-
-//Before Data
-var collection2015 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-    .filterBounds(PhoenixDataCenters)
-    .filterDate('2015-06-01', '2015-08-31')
-    .filter(ee.Filter.lt('CLOUD_COVER', 20))
-    .median();
-
-// Calculate Celsius (Raw * Scale + Offset) - 273.15
-var lst2015 = collection2015.select('ST_B10')
-    .multiply(0.00341802)
-    .add(149.0)
-    .subtract(273.15)
-    .clip(PhoenixDataCenters);
-
-// After Data
-var collection2024 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-    .filterBounds(PhoenixDataCenters)
-    .filterDate('2024-06-01', '2024-08-31')
-    .filter(ee.Filter.lt('CLOUD_COVER', 20))
-    .median();
-
-var lst2024 = collection2024.select('ST_B10')
-    .multiply(0.00341802)
-    .add(149.0)
-    .subtract(273.15)
-    .clip(PhoenixDataCenters);
-
-//Land surface temperature difference
-var lstChange = lst2024.subtract(lst2015);
-
-// Terraclimate def difference
-var tcBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(PhoenixDataCenters).filterDate('2015-01-01', '2015-12-31').select('def').median();
-var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(PhoenixDataCenters).filterDate('2024-01-01', '2024-12-31').select('def').median();
-var defChange = tcAfter.subtract(tcBefore);
-
-//Visualization
-// LST Change
-
-Map.addLayer(lstChange, {min: -5, max: 10, palette: ['white', '#ffcc00', '#ff0000']}, 'Phoenix LST Heat Change (30m)', false);
-
-//Print LST Changes for each point
-var bufferedDCs = phoenixDCs.map(function(feature) {
-  return feature.buffer(200);
-});
-
-
-var tempChanges = lstChange.reduceRegions({
-  collection: bufferedDCs,
-  reducer: ee.Reducer.mean()
-      .combine({
-        reducer2: ee.Reducer.stdDev(),
-        sharedInputs: true
-      }),
-  scale: 30
-});
-
-print(tempChanges.aggregate_array('mean'));
-
-print('Temperature Change at Each Data Center', tempChanges);
-
-var chartLSTDCChange = ui.Chart.feature.byFeature({
-  features: tempChanges,
-  xProperty: 'name',
-  yProperties: ['mean']
-})
-.setChartType('ColumnChart')
-.setOptions({
-  title: 'Temperature Change by Data Center',
-  hAxis: {title: 'Data Center'},
-  vAxis: {title: 'Temperature Change (°C)'},
-  legend: {position: 'none'}
-});
-
-print(chartLSTDCChange);
-
-// TerraClimate Change
-Map.addLayer(defChange, {min: -100, max: 100, palette: ['blue','white','red']}, 'Phoenix Regional Deficit Change (4km)', false);
-
-// Satellite Visuals (True Color)
-Map.addLayer(collection2015, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Phoenix Satellite View 2015', false);
-
-Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Phoenix Satellite View 2024', false);
-
-
-//Graphs
-var startDate = '2010-01-01';
-var endDate = '2024-12-31';
-
-var tcSeries = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(PhoenixDataCenters)
-    .filterDate(startDate, endDate);
-
-//AET Chart
-var aetChart = ui.Chart.image.series({
-  imageCollection: tcSeries.select('aet'),
-  region: PhoenixDataCenters,
-  reducer: ee.Reducer.mean(),
-  scale: 4638,
-  xProperty: 'system:time_start'
-})
-.setOptions({
-  title: 'Phoenix Actual Evapotranspiration (AET) Over Time',
-  vAxis: {title: 'AET (mm)'},
-  hAxis: {title: 'Date'},
-  lineWidth: 1,
-  pointSize: 3,
-  series: {0: {color: 'blue'}}
-});
-
-print(aetChart);
-
-
-//AET Layer
-var aetBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(PhoenixDataCenters)
-    .filterDate('2015-01-01', '2015-12-31')
-    .select('aet')
-    .median();
-
-var aetAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(PhoenixDataCenters)
-    .filterDate('2024-01-01', '2024-12-31')
-    .select('aet')
-    .median();
-
-var aetChange = aetAfter.subtract(aetBefore);
-
-Map.addLayer(aetChange,
-  {
-    min: -200,
-    max: 200,
-    palette: ['brown', 'white', 'blue']
-  },
-  'Phoenix AET Change',
-  false
-);
-
-//PDSI Chart
-var pdsiBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(PhoenixDataCenters)
-    .filterDate('2015-01-01', '2015-12-31')
-    .select('pdsi')
-    .median()
-    .multiply(0.01);
-
-var pdsiAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-    .filterBounds(PhoenixDataCenters)
-    .filterDate('2024-01-01', '2024-12-31')
-    .select('pdsi')
-    .median()
-    .multiply(0.01);
-
-var pdsiChange = pdsiAfter.subtract(pdsiBefore);
-
-Map.addLayer(pdsiChange,
-  {
-    min: -2,
-    max: 2,
-    palette: ['red', 'white', 'blue']
-  },
-  'Phoenix PDSI Change',
-  false
-);
-
-var pdsiChart = ui.Chart.image.series({
-  imageCollection: tcSeries.select('pdsi').map(function(img){
-    return img.multiply(0.01)
-      .set('system:time_start', img.get('system:time_start'));
-  }),
-  region: PhoenixDataCenters,
-  reducer: ee.Reducer.mean(),
-  scale: 4638,
-  xProperty: 'system:time_start'
-})
-.setOptions({
-  title: 'Phoenix Palmer Drought Severity Index (PDSI) Over Time',
-  vAxis: {
-    title: 'PDSI Index',
-    viewWindow: {min: -7, max: 7}
-  },
-  hAxis: {title: 'Date'},
-  lineWidth: 1,
-  pointSize: 3,
-  series: {0: {color: 'red'}}
-});
-
-print(pdsiChart);
-
-//pdsi Layer
-var pdsiPhoenix = tcSeries.select('pdsi')
-    .mean()
-    .multiply(0.01)
-    
-Map.addLayer(
-  pdsiPhoenix,
-  {
-    min: -6,
-    max: 6,
-    palette: ['red', 'white', 'blue']
-  },
-  'Phoenix Mean PDSI',
-  false
-);
-
-
-//LST Time Series Graph
-
-//Choose summer months (June-August)
-var lstTimeSeries = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-    .filterBounds(PhoenixDataCenters)
-    .filter(ee.Filter.calendarRange(6, 8, 'month')) 
-    .map(function(image) {
-      var celsius = image.select('ST_B10')
-        .multiply(0.00341802)
-        .add(149.0)
-        .subtract(273.15)
-        .rename('LST_Celsius');
-      return image.addBands(celsius).set('system:time_start', image.get('system:time_start'));
-    });
-
-// Chart the LST
-var lstChart = ui.Chart.image.series({
-  imageCollection: lstTimeSeries.select('LST_Celsius'),
-  region: PhoenixDataCenters,
-  reducer: ee.Reducer.mean(),
-  scale: 30,
-  xProperty: 'system:time_start'
-})
-.setOptions({
-  title: 'Phoenix Summer Land Surface Temperature (LST) Over Time',
-  vAxis: {title: 'Temperature (°C)'},
-  hAxis: {title: 'Year'},
-  lineWidth: 1,
-  pointSize: 5,
-  trendlines: {0: {color: 'red', lineWidth: 1, opacity: 0.5}}, // Adds a trend line
-  series: {0: {color: 'orange'}}
-});
-
-print(lstChart);
-
-
-Map.addLayer(
-  phoenixDCs.style({
-    color: 'darkred',
-    pointSize: 7,
-    pointShape: 'circle'
-  }),
-  {},
-  'Phoenix DC Styled'
-);
+// var phoenixDCs = ee.FeatureCollection([
+//   ee.Feature(edgecorePhoenix, {'name': 'Edge Core Data Center'}),
+//   ee.Feature(nttPH1Phoenix, {'name': 'NTT PH1'}),
+//   ee.Feature(nttPH2Phoenix, {'name': 'NTT PH2'}),
+//   ee.Feature(nttPH4Phoenix, {'name': 'NTT PH4'}),
+//   ee.Feature(applePhoenix, {'name': 'Apple Data Center'})
+// ]);
 
 
 
-
-
-// //Los Angeles
-// var roiLA = ee.Geometry.Point([-118.2555679, 34.0479889]);
-// Map.centerObject(roiLA, 18);
 
 // //Before Data
-// var collection2015LA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-//     .filterBounds(roiLA)
+// var collection2015 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
+//     .filterBounds(PhoenixDataCenters)
 //     .filterDate('2015-06-01', '2015-08-31')
 //     .filter(ee.Filter.lt('CLOUD_COVER', 20))
 //     .median();
 
 // // Calculate Celsius (Raw * Scale + Offset) - 273.15
-// var lst2015LA = collection2015LA.select('ST_B10')
+// var lst2015 = collection2015.select('ST_B10')
 //     .multiply(0.00341802)
 //     .add(149.0)
-//     .subtract(273.15);
+//     .subtract(273.15)
+//     .clip(PhoenixDataCenters);
 
 // // After Data
-// var collection2024LA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-//     .filterBounds(roiLA)
+// var collection2024 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
+//     .filterBounds(PhoenixDataCenters)
 //     .filterDate('2024-06-01', '2024-08-31')
 //     .filter(ee.Filter.lt('CLOUD_COVER', 20))
 //     .median();
 
-// var lst2024LA = collection2024LA.select('ST_B10')
+// var lst2024 = collection2024.select('ST_B10')
 //     .multiply(0.00341802)
 //     .add(149.0)
-//     .subtract(273.15);
+//     .subtract(273.15)
+//     .clip(PhoenixDataCenters);
 
 // //Land surface temperature difference
-// var lstChangeLA = lst2024LA.subtract(lst2015LA);
+// var lstChange = lst2024.subtract(lst2015);
 
 // // Terraclimate def difference
-// var tcBeforeLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-//     .filterBounds(roiLA).filterDate('2015-01-01', '2015-12-31').select('def').median();
-// var tcAfterLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-//     .filterBounds(roiLA).filterDate('2024-01-01', '2024-12-31').select('def').median();
-// var defChangeLA = tcAfterLA.subtract(tcBeforeLA);
+// var tcBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+//     .filterBounds(PhoenixDataCenters).filterDate('2015-01-01', '2015-12-31').select('def').median();
+// var tcAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+//     .filterBounds(PhoenixDataCenters).filterDate('2024-01-01', '2024-12-31').select('def').median();
+// var defChange = tcAfter.subtract(tcBefore);
 
 // //Visualization
 // // LST Change
-// Map.addLayer(lstChangeLA, {min:-5, max: 10, palette: ['white', '#ffcc00', '#ff0000']}, 'LA LST Chnage', false);
+
+// Map.addLayer(lstChange, {min: -5, max: 10, palette: ['white', '#ffcc00', '#ff0000']}, 'Phoenix LST Heat Change (30m)', false);
+
+// //Print LST Changes for each point
+// var bufferedDCs = phoenixDCs.map(function(feature) {
+//   return feature.buffer(200);
+// });
+
+
+// var tempChanges = lstChange.reduceRegions({
+//   collection: bufferedDCs,
+//   reducer: ee.Reducer.mean()
+//       .combine({
+//         reducer2: ee.Reducer.stdDev(),
+//         sharedInputs: true
+//       }),
+//   scale: 30
+// });
+
+// print(tempChanges.aggregate_array('mean'));
+
+// print('Temperature Change at Each Data Center', tempChanges);
+
+// var chartLSTDCChange = ui.Chart.feature.byFeature({
+//   features: tempChanges,
+//   xProperty: 'name',
+//   yProperties: ['mean']
+// })
+// .setChartType('ColumnChart')
+// .setOptions({
+//   title: 'Temperature Change by Data Center',
+//   hAxis: {title: 'Data Center'},
+//   vAxis: {title: 'Temperature Change (°C)'},
+//   legend: {position: 'none'}
+// });
+
+// print(chartLSTDCChange);
 
 // // TerraClimate Change
-// Map.addLayer(defChangeLA, {min: -100, max: 100, palette: ['blue','white','red']}, 'LA Regional Deficit Change (4km)', false);
+// Map.addLayer(defChange, {min: -100, max: 100, palette: ['blue','white','red']}, 'Phoenix Regional Deficit Change (4km)', false);
 
 // // Satellite Visuals (True Color)
-// Map.addLayer(collection2015LA, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'LA Satellite View 2015', false);
+// Map.addLayer(collection2015, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Phoenix Satellite View 2015', false);
 
-// Map.addLayer(collection2024LA, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'LA Satellite View 2024', false);
-
+// Map.addLayer(collection2024, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'Phoenix Satellite View 2024', false);
 
 
 // //Graphs
+// var startDate = '2010-01-01';
+// var endDate = '2024-12-31';
 
-// var tcSeriesLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-//     .filterBounds(roiLA)
+// var tcSeries = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+//     .filterBounds(PhoenixDataCenters)
 //     .filterDate(startDate, endDate);
 
 // //AET Chart
-// var aetChartLA = ui.Chart.image.series({
-//   imageCollection: tcSeriesLA.select('aet'),
-//   region: roiLA,
+// var aetChart = ui.Chart.image.series({
+//   imageCollection: tcSeries.select('aet'),
+//   region: PhoenixDataCenters,
 //   reducer: ee.Reducer.mean(),
 //   scale: 4638,
 //   xProperty: 'system:time_start'
 // })
 // .setOptions({
-//   title: 'LA Actual Evapotranspiration (AET) Over Time',
+//   title: 'Phoenix Actual Evapotranspiration (AET) Over Time',
 //   vAxis: {title: 'AET (mm)'},
 //   hAxis: {title: 'Date'},
 //   lineWidth: 1,
@@ -364,90 +145,107 @@ Map.addLayer(
 //   series: {0: {color: 'blue'}}
 // });
 
-// print(aetChartLA);
+// print(aetChart);
 
 
 // //AET Layer
-// var aetBeforeLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-//     .filterBounds(roiLA)
+// var aetBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+//     .filterBounds(PhoenixDataCenters)
 //     .filterDate('2015-01-01', '2015-12-31')
 //     .select('aet')
 //     .median();
 
-// var aetAfterLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-//     .filterBounds(roiLA)
+// var aetAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+//     .filterBounds(PhoenixDataCenters)
 //     .filterDate('2024-01-01', '2024-12-31')
 //     .select('aet')
 //     .median();
 
-// //AET Change
-// var aetChangeLA = aetAfterLA.subtract(aetBeforeLA);
+// var aetChange = aetAfter.subtract(aetBefore);
 
-// Map.addLayer(
-//   aetChangeLA,
+// Map.addLayer(aetChange,
 //   {
 //     min: -200,
 //     max: 200,
 //     palette: ['brown', 'white', 'blue']
 //   },
-//   'LA AET Change',
+//   'Phoenix AET Change',
 //   false
 // );
+
 // //PDSI Chart
-// var pdsiChartLA = ui.Chart.image.series({
-//   imageCollection: tcSeriesLA.select('pdsi').map(function(img){
-//     return img.multiply(0.01).set('system:time_start', img.get('system:time_start'));
+// var pdsiBefore = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+//     .filterBounds(PhoenixDataCenters)
+//     .filterDate('2015-01-01', '2015-12-31')
+//     .select('pdsi')
+//     .median()
+//     .multiply(0.01);
+
+// var pdsiAfter = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+//     .filterBounds(PhoenixDataCenters)
+//     .filterDate('2024-01-01', '2024-12-31')
+//     .select('pdsi')
+//     .median()
+//     .multiply(0.01);
+
+// var pdsiChange = pdsiAfter.subtract(pdsiBefore);
+
+// Map.addLayer(pdsiChange,
+//   {
+//     min: -2,
+//     max: 2,
+//     palette: ['red', 'white', 'blue']
+//   },
+//   'Phoenix PDSI Change',
+//   false
+// );
+
+// var pdsiChart = ui.Chart.image.series({
+//   imageCollection: tcSeries.select('pdsi').map(function(img){
+//     return img.multiply(0.01)
+//       .set('system:time_start', img.get('system:time_start'));
 //   }),
-//   region: roiLA,
+//   region: PhoenixDataCenters,
 //   reducer: ee.Reducer.mean(),
 //   scale: 4638,
 //   xProperty: 'system:time_start'
 // })
 // .setOptions({
-//   title: 'LA Palmer Drought Severity Index (PDSI) Over Time',
-//   vAxis: {title: 'PDSI Index', viewWindow: {min: -7, max: 7}},
+//   title: 'Phoenix Palmer Drought Severity Index (PDSI) Over Time',
+//   vAxis: {
+//     title: 'PDSI Index',
+//     viewWindow: {min: -7, max: 7}
+//   },
 //   hAxis: {title: 'Date'},
 //   lineWidth: 1,
 //   pointSize: 3,
 //   series: {0: {color: 'red'}}
 // });
 
-// print(pdsiChartLA);
+// print(pdsiChart);
 
-// //PDSI Before and After (LA)
-// var pdsiBeforeLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-//     .filterBounds(roiLA)
-//     .filterDate('2015-01-01', '2015-12-31')
-//     .select('pdsi')
-//     .median()
-//     .multiply(0.01);
-
-// var pdsiAfterLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
-//     .filterBounds(roiLA)
-//     .filterDate('2024-01-01', '2024-12-31')
-//     .select('pdsi')
-//     .median()
-//     .multiply(0.01);
-
-// //PDSI Change
-// var pdsiChangeLA = pdsiAfterLA.subtract(pdsiBeforeLA);
-
+// //pdsi Layer
+// var pdsiPhoenix = tcSeries.select('pdsi')
+//     .mean()
+//     .multiply(0.01)
+    
 // Map.addLayer(
-//   pdsiChangeLA,
+//   pdsiPhoenix,
 //   {
-//     min: -2,
-//     max: 2,
+//     min: -6,
+//     max: 6,
 //     palette: ['red', 'white', 'blue']
 //   },
-//   'LA PDSI Change',
+//   'Phoenix Mean PDSI',
 //   false
 // );
+
 
 // //LST Time Series Graph
 
 // //Choose summer months (June-August)
-// var lstTimeSeriesLA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-//     .filterBounds(roiLA)
+// var lstTimeSeries = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
+//     .filterBounds(PhoenixDataCenters)
 //     .filter(ee.Filter.calendarRange(6, 8, 'month')) 
 //     .map(function(image) {
 //       var celsius = image.select('ST_B10')
@@ -459,15 +257,15 @@ Map.addLayer(
 //     });
 
 // // Chart the LST
-// var lstChartLA = ui.Chart.image.series({
-//   imageCollection: lstTimeSeriesLA.select('LST_Celsius'),
-//   region: roiLA,
+// var lstChart = ui.Chart.image.series({
+//   imageCollection: lstTimeSeries.select('LST_Celsius'),
+//   region: PhoenixDataCenters,
 //   reducer: ee.Reducer.mean(),
 //   scale: 30,
 //   xProperty: 'system:time_start'
 // })
 // .setOptions({
-//   title: 'LA Summer Land Surface Temperature (LST) Over Time',
+//   title: 'Phoenix Summer Land Surface Temperature (LST) Over Time',
 //   vAxis: {title: 'Temperature (°C)'},
 //   hAxis: {title: 'Year'},
 //   lineWidth: 1,
@@ -476,6 +274,210 @@ Map.addLayer(
 //   series: {0: {color: 'orange'}}
 // });
 
-// print(lstChartLA);
+// print(lstChart);
+
+
+// Map.addLayer(
+//   phoenixDCs.style({
+//     color: 'darkred',
+//     pointSize: 7,
+//     pointShape: 'circle'
+//   }),
+//   {},
+//   'Phoenix DC Styled'
+// );
+
+
+///////////////////////////////////////
+
+//Los Angeles
+var roiLA = ee.Geometry.Point([-118.2555679, 34.0479889]);
+Map.centerObject(roiLA, 18);
+
+//Before Data
+var collection2015LA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
+    .filterBounds(roiLA)
+    .filterDate('2015-06-01', '2015-08-31')
+    .filter(ee.Filter.lt('CLOUD_COVER', 20))
+    .median();
+
+// Calculate Celsius (Raw * Scale + Offset) - 273.15
+var lst2015LA = collection2015LA.select('ST_B10')
+    .multiply(0.00341802)
+    .add(149.0)
+    .subtract(273.15);
+
+// After Data
+var collection2024LA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
+    .filterBounds(roiLA)
+    .filterDate('2024-06-01', '2024-08-31')
+    .filter(ee.Filter.lt('CLOUD_COVER', 20))
+    .median();
+
+var lst2024LA = collection2024LA.select('ST_B10')
+    .multiply(0.00341802)
+    .add(149.0)
+    .subtract(273.15);
+
+//Land surface temperature difference
+var lstChangeLA = lst2024LA.subtract(lst2015LA);
+
+// Terraclimate def difference
+var tcBeforeLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roiLA).filterDate('2015-01-01', '2015-12-31').select('def').median();
+var tcAfterLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roiLA).filterDate('2024-01-01', '2024-12-31').select('def').median();
+var defChangeLA = tcAfterLA.subtract(tcBeforeLA);
+
+//Visualization
+// LST Change
+Map.addLayer(lstChangeLA, {min:-5, max: 10, palette: ['white', '#ffcc00', '#ff0000']}, 'LA LST Chnage', false);
+
+// TerraClimate Change
+Map.addLayer(defChangeLA, {min: -100, max: 100, palette: ['blue','white','red']}, 'LA Regional Deficit Change (4km)', false);
+
+// Satellite Visuals (True Color)
+Map.addLayer(collection2015LA, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'LA Satellite View 2015', false);
+
+Map.addLayer(collection2024LA, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 8000, max: 17000}, 'LA Satellite View 2024', false);
+
+
+
+//Graphs
+
+var tcSeriesLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roiLA)
+    .filterDate(startDate, endDate);
+
+//AET Chart
+var aetChartLA = ui.Chart.image.series({
+  imageCollection: tcSeriesLA.select('aet'),
+  region: roiLA,
+  reducer: ee.Reducer.mean(),
+  scale: 4638,
+  xProperty: 'system:time_start'
+})
+.setOptions({
+  title: 'LA Actual Evapotranspiration (AET) Over Time',
+  vAxis: {title: 'AET (mm)'},
+  hAxis: {title: 'Date'},
+  lineWidth: 1,
+  pointSize: 3,
+  series: {0: {color: 'blue'}}
+});
+
+print(aetChartLA);
+
+
+//AET Layer
+var aetBeforeLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roiLA)
+    .filterDate('2015-01-01', '2015-12-31')
+    .select('aet')
+    .median();
+
+var aetAfterLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roiLA)
+    .filterDate('2024-01-01', '2024-12-31')
+    .select('aet')
+    .median();
+
+//AET Change
+var aetChangeLA = aetAfterLA.subtract(aetBeforeLA);
+
+Map.addLayer(
+  aetChangeLA,
+  {
+    min: -200,
+    max: 200,
+    palette: ['brown', 'white', 'blue']
+  },
+  'LA AET Change',
+  false
+);
+//PDSI Chart
+var pdsiChartLA = ui.Chart.image.series({
+  imageCollection: tcSeriesLA.select('pdsi').map(function(img){
+    return img.multiply(0.01).set('system:time_start', img.get('system:time_start'));
+  }),
+  region: roiLA,
+  reducer: ee.Reducer.mean(),
+  scale: 4638,
+  xProperty: 'system:time_start'
+})
+.setOptions({
+  title: 'LA Palmer Drought Severity Index (PDSI) Over Time',
+  vAxis: {title: 'PDSI Index', viewWindow: {min: -7, max: 7}},
+  hAxis: {title: 'Date'},
+  lineWidth: 1,
+  pointSize: 3,
+  series: {0: {color: 'red'}}
+});
+
+print(pdsiChartLA);
+
+//PDSI Before and After (LA)
+var pdsiBeforeLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roiLA)
+    .filterDate('2015-01-01', '2015-12-31')
+    .select('pdsi')
+    .median()
+    .multiply(0.01);
+
+var pdsiAfterLA = ee.ImageCollection("IDAHO_EPSCOR/TERRACLIMATE")
+    .filterBounds(roiLA)
+    .filterDate('2024-01-01', '2024-12-31')
+    .select('pdsi')
+    .median()
+    .multiply(0.01);
+
+//PDSI Change
+var pdsiChangeLA = pdsiAfterLA.subtract(pdsiBeforeLA);
+
+Map.addLayer(
+  pdsiChangeLA,
+  {
+    min: -2,
+    max: 2,
+    palette: ['red', 'white', 'blue']
+  },
+  'LA PDSI Change',
+  false
+);
+
+//LST Time Series Graph
+
+//Choose summer months (June-August)
+var lstTimeSeriesLA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
+    .filterBounds(roiLA)
+    .filter(ee.Filter.calendarRange(6, 8, 'month')) 
+    .map(function(image) {
+      var celsius = image.select('ST_B10')
+        .multiply(0.00341802)
+        .add(149.0)
+        .subtract(273.15)
+        .rename('LST_Celsius');
+      return image.addBands(celsius).set('system:time_start', image.get('system:time_start'));
+    });
+
+// Chart the LST
+var lstChartLA = ui.Chart.image.series({
+  imageCollection: lstTimeSeriesLA.select('LST_Celsius'),
+  region: roiLA,
+  reducer: ee.Reducer.mean(),
+  scale: 30,
+  xProperty: 'system:time_start'
+})
+.setOptions({
+  title: 'LA Summer Land Surface Temperature (LST) Over Time',
+  vAxis: {title: 'Temperature (°C)'},
+  hAxis: {title: 'Year'},
+  lineWidth: 1,
+  pointSize: 5,
+  trendlines: {0: {color: 'red', lineWidth: 1, opacity: 0.5}}, // Adds a trend line
+  series: {0: {color: 'orange'}}
+});
+
+print(lstChartLA);
 
 

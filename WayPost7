@@ -661,3 +661,24 @@ var classifier = ee.Classifier.smileRandomForest(50)
   .train(training, 'class', bands);
 var classified = s2.select(bands).classify(classifier);
 
+var classVis = {
+  min: 0,
+  max: 3,
+  palette: ['gray', 'green', 'blue', 'brown']
+};
+Map.addLayer(classified, classVis, 'Land Cover Classification');
+
+//Decision Tree
+var cartClassifier = ee.Classifier.smileCart()
+  .train(training, 'class', bands);
+var cartClassified = s2
+  .select(bands)
+  .classify(cartClassifier);
+Map.addLayer(cartClassified, classVis, 'CART Classification');
+
+//Minimal Distance Classifer
+var minDist = ee.Classifier.minimumDistance()
+  .train(training, 'class', bands);
+var minDistClassified = s2.select(bands).classify(minDist);
+Map.addLayer(minDistClassified, classVis, 'Minimum Distance');
+

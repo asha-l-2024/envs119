@@ -355,7 +355,7 @@ var inlandChart = ui.Chart.feature.byFeature({
 })
 .setChartType('ColumnChart')
 .setOptions({
-  title: 'Mean LST Change (2015–2024)',
+  title: 'LA Mean LST Change (2015–2024)',
   hAxis: {title: 'Data Center'},
   vAxis: {title: 'Temperature Change (°C)'},
   legend: {position: 'none'}

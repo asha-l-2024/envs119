@@ -310,7 +310,7 @@ var bufferedInlandDCs = inlandEmpireDCs.map(function(feature) {
   return feature.buffer(200);
 });
 
-Map.centerObject(InlandEmpireRegion, 12);
+// Map.centerObject(InlandEmpireRegion, 12);
 
 //Before Data
 var collection2015LA = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")

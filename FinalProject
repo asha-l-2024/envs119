@@ -274,7 +274,7 @@ var lstChart = ui.Chart.image.series({
   hAxis: {title: 'Year'},
   lineWidth: 1,
   pointSize: 5,
-  trendlines: {0: {color: 'red', lineWidth: 1, opacity: 0.5}}, // Adds a trend line
+  trendlines: {0: {color: 'red', lineWidth: 1, opacity: 0.5}}, 
   series: {0: {color: 'orange'}}
 });
 
@@ -515,7 +515,7 @@ var lstChartLA = ui.Chart.image.series({
   hAxis: {title: 'Year'},
   lineWidth: 1,
   pointSize: 5,
-  trendlines: {0: {color: 'red', lineWidth: 1, opacity: 0.5}}, // Adds a trend line
+  trendlines: {0: {color: 'red', lineWidth: 1, opacity: 0.5}}, 
   series: {0: {color: 'orange'}}
 });
 

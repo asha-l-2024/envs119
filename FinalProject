@@ -372,7 +372,7 @@ var defChangeLA = tcAfterLA.subtract(tcBeforeLA);
 
 //Visualization
 // LST Change
-Map.addLayer(lstChangeLA, {min:-5, max: 10, palette: ['white', '#ffcc00', '#ff0000']}, 'LA LST Chnage', false);
+Map.addLayer(lstChangeLA, {min:-5, max: 10, palette: ['white', '#ffcc00', '#ff0000']}, 'LA LST Change', false);
 
 // TerraClimate Change
 Map.addLayer(defChangeLA, {min: -100, max: 100, palette: ['blue','white','red']}, 'LA Regional Deficit Change (4km)', false);

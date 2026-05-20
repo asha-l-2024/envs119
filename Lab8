@@ -77,3 +77,4 @@ print(collectionVV);
 Map.centerObject(ROI3, 15);
 var VV = collectionVV.median();
 Map.addLayer(VV, {min: -20, max: -7}, 'VVRancho');
+

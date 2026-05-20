@@ -65,3 +65,4 @@ Map.addLayer(VH2, {min: -14, max: -7}, 'VHbefore');
 Map.addLayer(VH3, {min: -14, max: -7}, 'VHAfter');
 
 
+Map.setCenter(-121.207159 , 38.5447, 13)

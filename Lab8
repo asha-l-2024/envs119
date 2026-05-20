@@ -2,7 +2,8 @@
 var imageCollection = ee.ImageCollection("COPERNICUS/S1_GRD"),
     ROI = /* color: #d63000 */ee.Geometry.Point([-111.40067535688895, 33.52608705958591]),
     ROI2 = /* color: #6e148b */ee.Geometry.Point([36.16370244445802, 36.20333037983039]),
-    ROI3 = /* color: #05d662 */ee.Geometry.Point([-121.2174123511459, 38.56168190761494]);
+    ROI3 = /* color: #05d662 */ee.Geometry.Point([-121.2174123511459, 38.56168190761494]),
+    ROI4 = /* color: #0c46ff */ee.Geometry.Point([-82.54746705089964, 35.598118352310536]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 Map.setCenter(-111.3899, 33.5264, 12);
 
@@ -87,4 +88,9 @@ Map.addLayer(VV2_25, {min: -14, max: -7}, 'VVAfter25');
 
 Map.addLayer(VV1_15.addBands(VV1_15).addBands(VV2_25), {min: -12, max: -7}, 'Comparison composite');
 
-
+//Region of my choice: Asheville, North Carolina before and after the flood
+//Before: October 2023
+//Flood occur around Sept 27, 2024
+//After: October 2024
+Map.setCenter( -82.54851321478608, 35.59848475232633)
+Map.centerObject(ROI4, 15)

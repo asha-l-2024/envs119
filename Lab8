@@ -48,3 +48,4 @@ var collectionVH = ee.ImageCollection('COPERNICUS/S1_GRD')
     .filter(ee.Filter.eq('orbitProperties_pass', 'DESCENDING'))
     .filterBounds(ROI2)
     .select(['VH']);
+

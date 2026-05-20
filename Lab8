@@ -25,3 +25,7 @@ Map.centerObject(ROI, 13);
 
 var VV = collectionVV.median();
 Map.addLayer(VV, {min: -16.35, max: -2.39}, 'VV');
+
+//Calculate the VH layer and add it
+var VH = collectionVH.median();
+Map.addLayer(VH, {min: -20, max: -7}, 'VH');

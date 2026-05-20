@@ -48,3 +48,15 @@ Map.addLayer(
   },
   'VV − VH (Urban Structure Index)'
 );
+
+var fnf = ee.ImageCollection('JAXA/ALOS/PALSAR/YEARLY/FNF4')
+  .filterDate('2017-01-01', '2017-12-31')
+  .first()
+  .clip(tokyo);
+var fnfVis = {
+  min: 1,
+  max: 4,
+  palette: ['006400', 'f5deb3', '0000ff', 'cccccc']
+};
+Map.addLayer(fnf, fnfVis, 'ALOS PALSAR Forest / Non-Forest'); 
+

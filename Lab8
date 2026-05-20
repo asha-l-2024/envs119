@@ -78,3 +78,13 @@ Map.centerObject(ROI3, 15);
 var VV = collectionVV.median();
 Map.addLayer(VV, {min: -20, max: -7}, 'VVRancho');
 
+
+var VV1_15 = ee.Image(collectionVV.filterDate('2015-05-01', '2015-05-31').median());
+var VV2_25 = ee.Image(collectionVV.filterDate('2025-03-01', '2025-05-31').median());
+Map.addLayer(VV1_15, {min: -14, max: -7}, 'VVbefore15');
+Map.addLayer(VV2_25, {min: -14, max: -7}, 'VVAfter25');
+
+
+Map.addLayer(VV1_15.addBands(VV1_15).addBands(VV2_23), {min: -12, max: -7}, 'Comparison composite');
+
+

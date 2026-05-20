@@ -1,0 +1,22 @@
+var bernalillo = ee.FeatureCollection('TIGER/2018/Counties')
+  .filter(ee.Filter.eq('NAME', 'Bernalillo'))
+  .filter(ee.Filter.eq('STATEFP', '35')); // New Mexico
+Map.centerObject(bernalillo, 10);
+Map.addLayer(bernalillo, {}, 'Bernalillo County');
+
+var s1 = ee.ImageCollection('COPERNICUS/S1_GRD')
+  .filterBounds(bernalillo)
+  .filterDate('2023-01-01', '2023-12-31')
+  .filter(ee.Filter.eq('instrumentMode', 'IW'))
+  .filter(ee.Filter.listContains(
+    'transmitterReceiverPolarisation', 'VV'))
+  .select('VV')
+  .median()
+  .clip(bernalillo)
+
+Map.addLayer(s1, {
+  min: -20,
+  max: 0,
+  palette: ['black', 'gray', 'white']
+}, 'Sentinel-1 VV Backscatter');
+

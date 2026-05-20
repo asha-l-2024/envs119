@@ -94,21 +94,25 @@ Map.addLayer(VV1_15.addBands(VV1_15).addBands(VV2_25), {min: -12, max: -7}, 'Com
 //After: October 2024
 Map.setCenter(-82.54851321478608, 35.59848475232633)
 Map.centerObject(ROI4, 15)
+
 var collectionVVAsheville = ee.ImageCollection('COPERNICUS/S1_GRD')
     .filter(ee.Filter.eq('instrumentMode', 'IW'))
     .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VV'))
     .filter(ee.Filter.eq('orbitProperties_pass', 'DESCENDING'))
     .filterBounds(ROI4)
     .select(['VV']);
+    
 print(collectionVVAsheville);
-var VV = collectionVV.median();
-Map.addLayer(VV, {min: -20, max: -7}, 'VVRancho');
+
+var VVAsheville = collectionVVAsheville.median();
+
+Map.addLayer(VVAsheville, {min: -20, max: -7}, 'VVAsheville');
 
 
-var VV1_15 = ee.Image(collectionVV.filterDate('2015-05-01', '2015-05-31').median());
-var VV2_25 = ee.Image(collectionVV.filterDate('2025-03-01', '2025-05-31').median());
-Map.addLayer(VV1_15, {min: -14, max: -7}, 'VVbefore15');
-Map.addLayer(VV2_25, {min: -14, max: -7}, 'VVAfter25');
+var VV1_2023 = ee.Image(collectionVVAsheville.filterDate('2023-10-01', '2023-10-31').median());
+var VV2_2025 = ee.Image(collectionVV.filterDate('2024-10-01', '2025-10-31').median());
+Map.addLayer(VV1_2023, {min: -14, max: -7}, 'VVbefore23 Asheville');
+Map.addLayer(VV2_2025, {min: -14, max: -7}, 'VVAfter25 Asheville');
 
 
-Map.addLayer(VV1_15.addBands(VV1_15).addBands(VV2_25), {min: -12, max: -7}, 'Comparison composite');
+Map.addLayer(VV1_2023.addBands(VV1_2023).addBands(VV2_2025), {min: -12, max: -7}, 'Comparison composite');

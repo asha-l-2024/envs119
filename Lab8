@@ -109,9 +109,9 @@ Map.addLayer(VVAsheville, {min: -20, max: -7}, 'VVAsheville');
 
 
 var VV1_2023 = ee.Image(collectionVVAsheville.filterDate('2023-10-01', '2023-10-31').median());
-var VV2_2025 = ee.Image(collectionVVAsheville.filterDate('2025-10-01', '2025-10-31').median());
+var VV2_2024 = ee.Image(collectionVVAsheville.filterDate('2024-10-01', '2024-10-31').median());
 Map.addLayer(VV1_2023, {min: -14, max: -7}, 'VVbefore23 Asheville');
-Map.addLayer(VV2_2025, {min: -14, max: -7}, 'VVAfter25 Asheville');
+Map.addLayer(VV2_2024, {min: -14, max: -7}, 'VVAfter24 Asheville');
 
 
-Map.addLayer(VV1_2023.addBands(VV1_2023).addBands(VV2_2025), {min: -12, max: -7}, 'Comparison composite Asheville');
+Map.addLayer(VV1_2023.addBands(VV1_2023).addBands(VV2_2024), {min: -12, max: -7}, 'Comparison composite Asheville');

@@ -54,3 +54,14 @@ var VV2 = ee.Image(collectionVV.filterDate('2022-03-01', '2022-03-31').median())
 var VV3 = ee.Image(collectionVV.filterDate('2023-03-01', '2023-03-31').median());
 
 
+Map.addLayer(VV2, {min: -15, max: 1.4}, 'VVbefore');
+Map.addLayer(VV3, {min: -15, max: 0.2}, 'VVAfter');
+
+var VH1 = ee.Image(collectionVH.filterDate('2023-01-01', '2023-01-30').median());
+var VH2 = ee.Image(collectionVH.filterDate('2022-03-01', '2022-03-31').median());
+var VH3 = ee.Image(collectionVH.filterDate('2023-03-01', '2023-03-31').median());
+
+Map.addLayer(VH2, {min: -14, max: -7}, 'VHbefore');
+Map.addLayer(VH3, {min: -14, max: -7}, 'VHAfter');
+
+

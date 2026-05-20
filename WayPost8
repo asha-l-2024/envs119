@@ -20,3 +20,33 @@ Map.addLayer(s1, {
   palette: ['black', 'gray', 'white']
 }, 'Sentinel-1 VV Backscatter');
 
+var fnf = ee.ImageCollection('JAXA/ALOS/PALSAR/YEARLY/FNF4')
+  .filterDate('2017-01-01', '2017-12-31')
+  .first()
+  .clip(bernalillo);
+
+// Visualization
+var fnfVis = {
+  min: 1,
+  max: 4,
+  palette: [
+    '006400', // Forest (dark green)
+    'f5deb3', // Non-forest (tan)
+    '0000ff', // Water (blue)
+    'cccccc'  // No data (gray)
+  ]
+}; 
+Map.addLayer(fnf, fnfVis, 'ALOS PALSAR Forest / Non-Forest (2017)');
+
+var buildingHeight = ee.ImageCollection('JRC/GHSL/P2023A/GHS_BUILT_H')
+  .filterDate('2018-01-01', '2018-12-31')
+  .first();
+var height = buildingHeight
+  .select('built_height')
+  .clip(bernalillo);
+var heightMasked = height.updateMask(height.gt(0));
+var vis = {
+  min: 0,
+  max: 40,
+  palette: ['ffffcc', 'fd8d3c', '800026']
+};

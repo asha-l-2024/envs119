@@ -85,6 +85,6 @@ Map.addLayer(VV1_15, {min: -14, max: -7}, 'VVbefore15');
 Map.addLayer(VV2_25, {min: -14, max: -7}, 'VVAfter25');
 
 
-Map.addLayer(VV1_15.addBands(VV1_15).addBands(VV2_23), {min: -12, max: -7}, 'Comparison composite');
+Map.addLayer(VV1_15.addBands(VV1_15).addBands(VV2_25), {min: -12, max: -7}, 'Comparison composite');
 
 

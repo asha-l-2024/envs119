@@ -5,6 +5,7 @@ var imageCollection = ee.ImageCollection("COPERNICUS/S1_GRD"),
     ROI3 = /* color: #05d662 */ee.Geometry.Point([-121.2174123511459, 38.56168190761494]),
     ROI4 = /* color: #0c46ff */ee.Geometry.Point([-82.54746705089964, 35.598118352310536]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
+//Tortilla Flat, AZ
 Map.setCenter(-111.3899, 33.5264, 12);
 
 // Filter the collection for the VV product from the descending track
@@ -33,6 +34,8 @@ Map.addLayer(VV, {min: -16.35, max: -2.39}, 'VV');
 var VH = collectionVH.median();
 Map.addLayer(VH, {min: -20, max: -7}, 'VH');
 
+//////////////////////////////////////////////////////////////////////////////////
+//Antakya
 Map.setCenter(36.1619, 36.2043, 13);
 Map.centerObject(ROI2, 15);
 
@@ -65,8 +68,8 @@ var VH3 = ee.Image(collectionVH.filterDate('2023-03-01', '2023-03-31').median())
 
 Map.addLayer(VH2, {min: -14, max: -7}, 'VHbefore');
 Map.addLayer(VH3, {min: -14, max: -7}, 'VHAfter');
-
-
+////////////////////////////////
+//Mather, CA
 Map.setCenter(-121.207159 , 38.5447, 13)
 var collectionVV = ee.ImageCollection('COPERNICUS/S1_GRD')
     .filter(ee.Filter.eq('instrumentMode', 'IW'))
@@ -87,7 +90,7 @@ Map.addLayer(VV2_25, {min: -14, max: -7}, 'VVAfter25');
 
 
 Map.addLayer(VV1_15.addBands(VV1_15).addBands(VV2_25), {min: -12, max: -7}, 'Comparison composite');
-
+/////////////////////////////////////////////////////////////////////////
 //Region of my choice: Asheville, North Carolina before and after the flood
 //Before: October 2023
 //Flood occur around Sept 27, 2024

@@ -92,3 +92,29 @@ var meanHeight = heightMasked.reduceRegion({
   maxPixels: 1e13
 });
 print('Mean building height (m):', meanHeight)
+
+//Central Tokyo Mean Building Height
+var buildingHeightCentral = ee.ImageCollection('JRC/GHSL/P2023A/GHS_BUILT_H')
+  .filterDate('2018-01-01', '2018-12-31')
+  .first();
+var heightCentral = buildingHeightCentral
+  .select('built_height')
+  .clip(centralTokyo);
+var heightMaskedCentral = height.updateMask(height.gt(0));
+Map.addLayer(
+  heightMasked,
+  {
+    min: 0,
+    max: 50,
+    palette: ['ffffcc', 'fd8d3c', '800026']
+  },
+  'Building Height Center Tokyo (m)'
+);
+
+var meanHeightCentral = heightMaskedCentral.reduceRegion({
+  reducer: ee.Reducer.mean(),
+  geometry: centralTokyo,
+  scale: 100,
+  maxPixels: 1e13
+});
+print('Mean building height Central Tokyo (m):', meanHeightCentral)

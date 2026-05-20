@@ -32,3 +32,4 @@ var VH = collectionVH.median();
 Map.addLayer(VH, {min: -20, max: -7}, 'VH');
 
 Map.setCenter(36.1619, 36.2043, 13);
+Map.centerObject(ROI2, 15);

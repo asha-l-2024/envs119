@@ -35,3 +35,16 @@ Map.addLayer(
   {min: -30, max: -5, palette: ['black', 'gray', 'white']},
   'Sentinel-1 VH'
 );
+
+var vv = s1Med.select('VV');
+var vh = s1Med.select('VH');
+var vv_vh_ratio = vv.subtract(vh);
+Map.addLayer(
+  vv_vh_ratio,
+  {
+    min: 0,
+    max: 15,
+    palette: ['blue', 'white', 'red']
+  },
+  'VV − VH (Urban Structure Index)'
+);

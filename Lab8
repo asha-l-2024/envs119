@@ -1,0 +1,27 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var imageCollection = ee.ImageCollection("COPERNICUS/S1_GRD"),
+    ROI = /* color: #d63000 */ee.Geometry.Point([-111.40067535688895, 33.52608705958591]);
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+Map.setCenter(-111.3899, 33.5264, 12);
+
+// Filter the collection for the VV product from the descending track
+var collectionVV = ee.ImageCollection('COPERNICUS/S1_GRD')
+    .filter(ee.Filter.eq('instrumentMode', 'IW'))
+    .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VV'))
+    .filter(ee.Filter.eq('orbitProperties_pass', 'DESCENDING'))
+    .filterBounds(ROI)
+    .select(['VV']);
+print(collectionVV);
+
+var collectionVH = ee.ImageCollection('COPERNICUS/S1_GRD')
+    .filter(ee.Filter.eq('instrumentMode', 'IW'))
+    .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VH'))
+    .filter(ee.Filter.eq('orbitProperties_pass', 'DESCENDING'))
+    .filterBounds(ROI)
+    .select(['VH']);
+print(collectionVH);
+
+Map.centerObject(ROI, 13);
+
+var VV = collectionVV.median();
+Map.addLayer(VV, {min: -16.35, max: -2.39}, 'VV');

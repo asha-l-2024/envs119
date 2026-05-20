@@ -12,3 +12,22 @@ var tokyo = /* color: #0507d6 */ee.Geometry.Polygon(
           [139.319372646875, 36.20358222173886]]]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 Map.centerObject(tokyo, 11)
+
+var s1 = ee.ImageCollection('COPERNICUS/S1_GRD')
+  .filterBounds(tokyo)
+  .filterDate('2023-01-01', '2023-12-31')
+  .filter(ee.Filter.eq('instrumentMode', 'IW'))
+  .filter(ee.Filter.eq('orbitProperties_pass', 'DESCENDING'))
+  .select(['VV', 'VH']);
+var s1Med = s1.median().clip(tokyo);
+Map.addLayer(
+  s1Med.select('VV'),
+  {min: -20, max: 0, palette: ['black', 'gray', 'white']},
+  'Sentinel-1 VV'
+);
+
+Map.addLayer(
+  s1Med.select('VH'),
+  {min: -30, max: -5, palette: ['black', 'gray', 'white']},
+  'Sentinel-1 VH'
+);

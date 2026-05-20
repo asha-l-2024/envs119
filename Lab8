@@ -49,3 +49,8 @@ var collectionVH = ee.ImageCollection('COPERNICUS/S1_GRD')
     .filterBounds(ROI2)
     .select(['VH']);
 
+var VV1 = ee.Image(collectionVV.filterDate('2023-01-01', '2023-01-30').median());
+var VV2 = ee.Image(collectionVV.filterDate('2022-03-01', '2022-03-31').median());
+var VV3 = ee.Image(collectionVV.filterDate('2023-03-01', '2023-03-31').median());
+
+

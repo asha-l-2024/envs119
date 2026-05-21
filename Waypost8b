@@ -100,9 +100,9 @@ var buildingHeightCentral = ee.ImageCollection('JRC/GHSL/P2023A/GHS_BUILT_H')
 var heightCentral = buildingHeightCentral
   .select('built_height')
   .clip(centralTokyo);
-var heightMaskedCentral = height.updateMask(height.gt(0));
+var heightMaskedCentral = heightCentral.updateMask(heightCentral.gt(0));
 Map.addLayer(
-  heightMasked,
+  heightMaskedCentral,
   {
     min: 0,
     max: 50,

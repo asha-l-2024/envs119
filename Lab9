@@ -122,3 +122,5 @@ var barrenStats = ntlImage.updateMask(barren).reduceRegion({
 })
 
 var barrenSol = barrenStats.getNumber(band)
+print('Sum of Nighttime Lights for Barren Landcover', barrenSol);
+

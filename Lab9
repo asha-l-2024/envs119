@@ -124,3 +124,20 @@ var barrenStats = ntlImage.updateMask(barren).reduceRegion({
 var barrenSol = barrenStats.getNumber(band)
 print('Sum of Nighttime Lights for Barren Landcover', barrenSol);
 
+var startYear = 2013;
+var endYear = 2021;
+var startDate = ee.Date.fromYMD(startYear, 1, 1);
+var endDate = ee.Date.fromYMD(endYear + 1, 1, 1);
+
+var band = 'average';
+
+var ntlFiltered = ntlCollection
+  .filter(ee.Filter.date(startDate, endDate))
+  .filter(ee.Filter.bounds(geometry))
+  .select(band);
+print('Filtered NTL collection', ntlFiltered);
+
+var projection = ntlFiltered.first().projection();
+var resolution = projection.nominalScale();
+print('NTL Image Resolution', resolution);
+

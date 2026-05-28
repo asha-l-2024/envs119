@@ -92,4 +92,24 @@ var agriculture = landCoverImage.eq(10)
 var barren = landCoverImage.eq(16)
     .rename('barren')
 
+var urbanStats = ntlImage.updateMask(urban).reduceRegion({
+      reducer: ee.Reducer.sum(),
+      geometry: geometry,
+      scale: resolution,
+      maxPixels: 1e10,
+      tileScale: 16
+    })
+var urbanSol = urbanStats.getNumber(band)
+print('Sum of Nighttime Lights for Urban Landcover', urbanSol);
+
+var agricultureStats = ntlImage.updateMask(agriculture)
+  .reduceRegion({
+      reducer: ee.Reducer.sum(),
+      geometry: geometry,
+      scale: resolution,
+      maxPixels: 1e10,
+      tileScale: 16
+    })
+var agricultureSol = agricultureStats.getNumber(band)
+print('Sum of Nighttime Lights for Agriculture Landcover', agricultureSol);
 

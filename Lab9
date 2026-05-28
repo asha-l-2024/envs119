@@ -120,3 +120,5 @@ var barrenStats = ntlImage.updateMask(barren).reduceRegion({
       maxPixels: 1e10,
       tileScale: 16
 })
+
+var barrenSol = barrenStats.getNumber(band)

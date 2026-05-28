@@ -191,4 +191,181 @@ var statesDataset = ee.FeatureCollection("TIGER/2018/States");
 var region = 'Washington';
 var WA = statesDataset.filter(ee.Filter.eq('NAME', region));
 var geometry = WA.geometry();
-Map.addLayer(WA, {color: 'gray'}, 'Washington');
+Map.addLayer(WA, {color: 'lightblue'}, 'Washington');
+
+// EOG VIIRS Annual Composites
+var ntlCollection = ee.ImageCollection("NOAA/VIIRS/DNB/ANNUAL_V21");
+
+// MODIS Land Cover Type Yearly
+var modisLandcover = ee.ImageCollection('MODIS/061/MCD12Q1');
+
+// Select a year
+var year = 2020
+var startDate = ee.Date.fromYMD(year, 1, 1);
+var endDate = startDate.advance(1, 'year');
+
+// Extract the NightTime Lights Image
+
+var band = 'average';
+
+var ntlFiltered = ntlCollection
+  .filter(ee.Filter.date(startDate, endDate))
+  .filter(ee.Filter.bounds(geometry))
+  .select(band);
+var ntlImage = ntlFiltered.first();
+
+var palette =['#253494','#2c7fb8','#41b6c4','#a1dab4','#ffffcc' ];
+var ntlVis = {min:0, max: 50,  palette: palette};
+Map.addLayer(ntlImage.clip(WA), ntlVis, 'Nighttime Lights WA');
+
+
+
+var classification = 'LC_Type1';
+
+var landcoverFiltered = modisLandcover
+  .filter(ee.Filter.date(startDate, endDate))
+  .select(classification);
+var landCoverImage = landcoverFiltered.first();
+print('LandCover Image', landCoverImage);
+var igbpLandCoverVis = {
+  min: 1.0,
+  max: 17.0,
+  palette: [
+    '05450a', '086a10', '54a708', '78d203', '009900', 'c6b044', 'dcd159',
+    'dade48', 'fbff13', 'b6ff05', '27ff87', 'c24f44', 'a5a5a5', 'ff6d4c',
+    '69fff8', 'f9ffa4', '1c0dff'
+  ],
+};
+Map.addLayer(landCoverImage.clip(geometry), igbpLandCoverVis, 'LandCover');
+
+// Calculate sum of nighttime lights within the region
+var projection = ntlImage.projection();
+var resolution = projection.nominalScale();
+print('NTL Image Resolution', resolution);
+
+var ntlStats = ntlImage.reduceRegion({
+  reducer: ee.Reducer.sum(),
+  geometry: geometry,
+  scale: resolution,
+  maxPixels: 1e10,
+  tileScale: 16
+  });
+// The result of reduceRegion() is a dictionary
+// with a key for each band
+print('NTL Stats WA', ntlStats);
+
+var sol = ntlStats.getNumber(band);
+print('Sum of Nighttime Lights WA', sol);
+
+var classification = 'LC_Type1';
+
+var landcoverFiltered = modisLandcover
+  .filter(ee.Filter.date(startDate, endDate))
+  .select(classification);
+
+var landCoverImage = landcoverFiltered.first();
+print('LandCover Image WA', landCoverImage);
+
+// Extract urban and agriculture classes
+var urban = landCoverImage.eq(13)
+    .rename('urban');
+var agriculture = landCoverImage.eq(10)
+    .or(landCoverImage.eq(12))
+    .or(landCoverImage.eq(14))
+    .rename('agriculture')
+var barren = landCoverImage.eq(16)
+    .rename('barren')
+
+var urbanStats = ntlImage.updateMask(urban).reduceRegion({
+      reducer: ee.Reducer.sum(),
+      geometry: geometry,
+      scale: resolution,
+      maxPixels: 1e10,
+      tileScale: 16
+    })
+var urbanSol = urbanStats.getNumber(band)
+print('Sum of Nighttime Lights for Urban Landcover WA', urbanSol);
+
+var agricultureStats = ntlImage.updateMask(agriculture)
+  .reduceRegion({
+      reducer: ee.Reducer.sum(),
+      geometry: geometry,
+      scale: resolution,
+      maxPixels: 1e10,
+      tileScale: 16
+    })
+var agricultureSol = agricultureStats.getNumber(band)
+print('Sum of Nighttime Lights for Agriculture Landcover WA', agricultureSol);
+
+var barrenStats = ntlImage.updateMask(barren).reduceRegion({
+      reducer: ee.Reducer.sum(),
+      geometry: geometry,
+      scale: resolution,
+      maxPixels: 1e10,
+      tileScale: 16
+})
+
+var barrenSol = barrenStats.getNumber(band)
+print('Sum of Nighttime Lights for Barren Landcover WA', barrenSol);
+
+var startYear = 2013;
+var endYear = 2021;
+var startDate = ee.Date.fromYMD(startYear, 1, 1);
+var endDate = ee.Date.fromYMD(endYear + 1, 1, 1);
+
+var band = 'average';
+
+var ntlFiltered = ntlCollection
+  .filter(ee.Filter.date(startDate, endDate))
+  .filter(ee.Filter.bounds(geometry))
+  .select(band);
+print('Filtered NTL collection WA', ntlFiltered);
+
+var projection = ntlFiltered.first().projection();
+var resolution = projection.nominalScale();
+print('NTL Image Resolution WA', resolution);
+
+var calculateSol = function(image) {
+   var stats = image.reduceRegion({
+    reducer: ee.Reducer.sum(),
+    geometry: geometry,
+    scale: resolution,
+    maxPixels: 1e10,
+    tileScale: 16
+    });
+  var sol = stats.getNumber(band);
+  var feature = ee.Feature(null, {
+    'sol': sol,
+    'system:time_start': image.get('system:time_start')
+  });
+  return feature;
+};
+
+var ntlTimeSeries = ntlFiltered.map(calculateSol);
+print('SOL (Sum-of-Lights) Time Series WA', ntlTimeSeries);
+
+
+var chart = ui.Chart.feature.byFeature({
+    features: ntlTimeSeries,
+    xProperty: 'system:time_start',
+    yProperties: ['sol']
+  })
+  .setChartType('ColumnChart')
+  .setOptions({
+    title: 'Sum of Nighttime Lights Time Series for ' + region,
+    vAxis: {
+        title: 'SOL', 
+        // Set viewWindow so Y-axis starts from 0
+        viewWindow: {
+          min: 0
+        },
+        gridlines: {color: '#c7beb5'}
+      },
+      hAxis: {
+        title: '',
+        format: 'YYYY-MM',
+        gridlines: {color: '#c7beb5'}
+      },
+    legend: { position: 'none' },
+  });
+print(chart);

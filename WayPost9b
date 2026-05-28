@@ -8,3 +8,28 @@ var aoi = zctas.filter(ee.Filter.eq('ZCTA5CE10', zip));
 Map.centerObject(aoi, 13);
 Map.addLayer(aoi, {color: 'red'}, 'ZIP Code ' + zip);
 
+var image = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+  .filterBounds(aoi)
+  .filterDate('2020-01-01', '2020-12-31')
+  .median()  // Combine the images by taking the median
+  .clip(aoi);
+  
+Map.addLayer(image, {bands:['B4', 'B3', 'B2'], min:0, max:3000}, 'image');
+Map.addLayer(image, {bands:['B8', 'B3', 'B2'], min:0, max:3000}, 'NIR image')
+
+var bands = ['B2', 'B3', 'B4', 'B8'];  // B2 (Blue), B3 (Green), B4 (Red), B8 (NIR)
+var sample = image.select(bands).sample({
+  region: aoi,
+  scale: 30, 
+  numPixels: 5000  // Sample 5000 pixels for clustering
+});
+
+// Create a Clusterer using K-means with the specified number of clusters
+var nClusters = 5;  // Number of clusters
+var maxIterations = 10;  // Maximum iterations
+var clusterer = ee.Clusterer.wekaKMeans(nClusters).train(sample);
+// Apply the clusterer to the image and add the result as a new band
+var clustered = image.select(bands).cluster(clusterer, 'cluster');
+
+Map.centerObject(aoi, 10);
+Map.addLayer(clustered.randomVisualizer(), {}, 'K-means Segmentation');

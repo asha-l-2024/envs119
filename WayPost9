@@ -8,3 +8,10 @@ var image = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
   
 Map.addLayer(image, {bands:['B4', 'B3', 'B2'], min:0, max:3000}, 'image');
 Map.addLayer(image, {bands:['B8', 'B3', 'B2'], min:0, max:3000}, 'NIR image')
+
+var bands = ['B2', 'B3', 'B4', 'B8'];  // B2 (Blue), B3 (Green), B4 (Red), B8 (NIR)
+var sample = image.select(bands).sample({
+  region: aoi,
+  scale: 30, 
+  numPixels: 5000  // Sample 5000 pixels for clustering
+});

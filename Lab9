@@ -15,4 +15,18 @@ var ntlCollection = ee.ImageCollection("NOAA/VIIRS/DNB/ANNUAL_V21");
 // MODIS Land Cover Type Yearly
 var modisLandcover = ee.ImageCollection('MODIS/061/MCD12Q1');
 
+// Select a year
+var year = 2020
+var startDate = ee.Date.fromYMD(year, 1, 1);
+var endDate = startDate.advance(1, 'year');
+
+// Extract the NightTime Lights Image
+
+var band = 'average';
+
+var ntlFiltered = ntlCollection
+  .filter(ee.Filter.date(startDate, endDate))
+  .filter(ee.Filter.bounds(geometry))
+  .select(band);
+var ntlImage = ntlFiltered.first();
 

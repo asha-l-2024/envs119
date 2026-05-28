@@ -1,0 +1,10 @@
+// Load US ZIP Code Tabulation Areas
+var zctas = ee.FeatureCollection('TIGER/2010/ZCTA5');
+// Define the ZIP code of Santa Clara
+var zip = '95051';
+// Filter the collection to that ZIP
+var aoi = zctas.filter(ee.Filter.eq('ZCTA5CE10', zip));
+// Center the map on the ZIP and add it as a layer
+Map.centerObject(aoi, 13);
+Map.addLayer(aoi, {color: 'red'}, 'ZIP Code ' + zip);
+

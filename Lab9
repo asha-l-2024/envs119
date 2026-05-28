@@ -53,3 +53,22 @@ var igbpLandCoverVis = {
   ],
 };
 Map.addLayer(landCoverImage.clip(geometry), igbpLandCoverVis, 'LandCover');
+
+// Calculate sum of nighttime lights within the region
+var projection = ntlImage.projection();
+var resolution = projection.nominalScale();
+print('NTL Image Resolution', resolution);
+
+var ntlStats = ntlImage.reduceRegion({
+  reducer: ee.Reducer.sum(),
+  geometry: geometry,
+  scale: resolution,
+  maxPixels: 1e10,
+  tileScale: 16
+  });
+// The result of reduceRegion() is a dictionary
+// with a key for each band
+print('NTL Stats', ntlStats);
+
+var sol = ntlStats.getNumber(band);
+print('Sum of Nighttime Lights', sol);

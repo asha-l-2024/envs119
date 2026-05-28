@@ -5,3 +5,6 @@ var image = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
   .filterDate('2020-01-01', '2020-12-31')
   .median()  // Combine the images by taking the median
   .clip(aoi);
+  
+Map.addLayer(image, {bands:['B4', 'B3', 'B2'], min:0, max:3000}, 'image');
+Map.addLayer(image, {bands:['B8', 'B3', 'B2'], min:0, max:3000}, 'NIR image')

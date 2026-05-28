@@ -8,3 +8,4 @@ var region = 'California';
 var Cali = Cali.filter(ee.Filter.eq('NAME', region));
 var geometry = Cali.geometry();
 Map.addLayer(Cali, {color: 'gray'}, 'California');
+

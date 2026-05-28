@@ -113,3 +113,10 @@ var agricultureStats = ntlImage.updateMask(agriculture)
 var agricultureSol = agricultureStats.getNumber(band)
 print('Sum of Nighttime Lights for Agriculture Landcover', agricultureSol);
 
+var barrenStats = ntlImage.updateMask(barren).reduceRegion({
+      reducer: ee.Reducer.sum(),
+      geometry: geometry,
+      scale: resolution,
+      maxPixels: 1e10,
+      tileScale: 16
+})

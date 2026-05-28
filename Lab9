@@ -30,3 +30,8 @@ var ntlFiltered = ntlCollection
   .select(band);
 var ntlImage = ntlFiltered.first();
 
+var palette =['#253494','#2c7fb8','#41b6c4','#a1dab4','#ffffcc' ];
+var ntlVis = {min:0, max: 50,  palette: palette};
+Map.addLayer(ntlimage.clip(california), ntlVis, 'Nighttime Lights');
+
+

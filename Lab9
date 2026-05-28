@@ -141,3 +141,47 @@ var projection = ntlFiltered.first().projection();
 var resolution = projection.nominalScale();
 print('NTL Image Resolution', resolution);
 
+var calculateSol = function(image) {
+   var stats = image.reduceRegion({
+    reducer: ee.Reducer.sum(),
+    geometry: geometry,
+    scale: resolution,
+    maxPixels: 1e10,
+    tileScale: 16
+    });
+  var sol = stats.getNumber(band);
+  var feature = ee.Feature(null, {
+    'sol': sol,
+    'system:time_start': image.get('system:time_start')
+  });
+  return feature;
+};
+
+var ntlTimeSeries = ntlFiltered.map(calculateSol);
+print('SOL (Sum-of-Lights) Time Series', ntlTimeSeries);
+
+
+var chart = ui.Chart.feature.byFeature({
+    features: ntlTimeSeries,
+    xProperty: 'system:time_start',
+    yProperties: ['sol']
+  })
+  .setChartType('ColumnChart')
+  .setOptions({
+    title: 'Sum of Nighttime Lights Time Series for ' + region,
+    vAxis: {
+        title: 'SOL', 
+        // Set viewWindow so Y-axis starts from 0
+        viewWindow: {
+          min: 0
+        },
+        gridlines: {color: '#c7beb5'}
+      },
+      hAxis: {
+        title: '',
+        format: 'YYYY-MM',
+        gridlines: {color: '#c7beb5'}
+      },
+    legend: { position: 'none' },
+  });
+print(chart);

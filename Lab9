@@ -9,3 +9,10 @@ var Cali = Cali.filter(ee.Filter.eq('NAME', region));
 var geometry = Cali.geometry();
 Map.addLayer(Cali, {color: 'gray'}, 'California');
 
+// EOG VIIRS Annual Composites
+var ntlCollection = ee.ImageCollection("NOAA/VIIRS/DNB/ANNUAL_V21");
+
+// MODIS Land Cover Type Yearly
+var modisLandcover = ee.ImageCollection('MODIS/061/MCD12Q1');
+
+

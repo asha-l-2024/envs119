@@ -22,3 +22,6 @@ var maxIterations = 10;  // Maximum iterations
 var clusterer = ee.Clusterer.wekaKMeans(nClusters).train(sample);
 // Apply the clusterer to the image and add the result as a new band
 var clustered = image.select(bands).cluster(clusterer, 'cluster');
+
+Map.centerObject(aoi, 10);
+Map.addLayer(clustered.randomVisualizer(), {}, 'K-means Segmentation');

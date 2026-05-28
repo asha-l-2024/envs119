@@ -1,0 +1,3 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var Cali = ee.FeatureCollection("users/alamanqueENVS119/State");
+/***** End of imports. If edited, may not auto-convert in the playground. *****/

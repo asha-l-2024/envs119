@@ -185,3 +185,10 @@ var chart = ui.Chart.feature.byFeature({
     legend: { position: 'none' },
   });
 print(chart);
+
+
+//Question 5 -- Another State -- Washington
+var region = 'Washington';
+var WA = Cali.filter(ee.Filter.eq('NAME', region));
+var geometry = WA.geometry();
+Map.addLayer(WA, {color: 'gray'}, 'Washington');

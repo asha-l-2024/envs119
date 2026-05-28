@@ -15,3 +15,4 @@ var sample = image.select(bands).sample({
   scale: 30, 
   numPixels: 5000  // Sample 5000 pixels for clustering
 });
+

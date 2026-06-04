@@ -38,8 +38,24 @@ var Acadia =
            [-68.33605917063545, 44.26736627791046],
            [-68.34292562571358, 44.28875134785143],
            [-68.33434255686592, 44.30005525077387],
-           [-68.32129629221748, 44.30005525077387]]]]);
+           [-68.32129629221748, 44.30005525077387]]]]),
+    SmokyMountains = 
+    /* color: #538b00 */
+    /* shown: false */
+    ee.Geometry.Polygon(
+        [[[-83.83077009321444, 35.59597518113268],
+          [-83.78133161665194, 35.49093844998696],
+          [-83.70992048383944, 35.45179389401453],
+          [-83.55199201704256, 35.45962432960729],
+          [-83.42976911665194, 35.507708853977356],
+          [-83.31441267133944, 35.57475544699897],
+          [-83.14549787641756, 35.681913350887214],
+          [-83.25261457563631, 35.77221604777208],
+          [-83.39955671430819, 35.73766784932115],
+          [-83.56435163618319, 35.69975903342016]]]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
+//Acadia
+
 // Create a geometry feature for your study area. In this example we are using Joshua Tree
 //Import in the Sentinel 5 data for aerosols
 var acadia_aerosol = ee.ImageCollection('COPERNICUS/S5P/OFFL/L3_AER_AI')
@@ -71,3 +87,37 @@ var meanAerosol = acadia_aerosol_clip.reduceRegion({
 });
 
 print('Mean Aerosol Acadia:', meanAerosol);
+
+//Smoky Mountains
+
+// Create a geometry feature for your study area. In this example we are using Joshua Tree
+//Import in the Sentinel 5 data for aerosols
+var smokyMountains_aerosol = ee.ImageCollection('COPERNICUS/S5P/OFFL/L3_AER_AI')
+ .select('absorbing_aerosol_index')
+ .filterDate('2019-06-01', '2019-06-06')
+ .filterBounds(SmokyMountains);
+
+// Take the mean of your study area and clip the geometry
+var smokyMountains_aerosol_clip = smokyMountains_aerosol.mean().clip(SmokyMountains);
+
+// Create parameters and color palette for your aerosol band 
+var band_viz = {
+ min: -2,
+ max: 2,
+ palette: ['black', 'blue', 'purple', 'cyan', 'green', 'yellow', 'red'] };
+
+// Create your layer for the aerosol in your geometry
+Map.addLayer(smokyMountains_aerosol_clip, band_viz, 'Smoky Mountains Aerosol');
+
+//You can stretch your bands by up to 2 to 3 degrees for better results
+
+//To get your mean Aerosol, reduce the region and print to your console
+
+var meanAerosolSmokyMountains = smokyMountains_aerosol_clip.reduceRegion({
+  reducer: ee.Reducer.mean(),
+  geometry: SmokyMountains,
+  scale: 100,
+  maxPixels: 1e13
+});
+
+print('Mean Aerosol Smoky Mountains:', meanAerosolSmokyMountains);

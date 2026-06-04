@@ -1,31 +1,73 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var Acadia = 
+    /* color: #0cd646 */
+    /* shown: false */
+    ee.Geometry.MultiPolygon(
+        [[[[-68.27299461622823, 44.294594297669526],
+           [-68.26303825636495, 44.29484003337733],
+           [-68.25136528273214, 44.298280225314834],
+           [-68.24140892286886, 44.30614276433803],
+           [-68.22801933546651, 44.30565138649838],
+           [-68.2108531977712, 44.31891714441294],
+           [-68.20364341993917, 44.34200223663354],
+           [-68.20810661573995, 44.35525977610849],
+           [-68.2053600337087, 44.36581456106013],
+           [-68.22595939894308, 44.37882133100815],
+           [-68.23110924025167, 44.37882133100815],
+           [-68.23351249952901, 44.37612205027013],
+           [-68.24140892286886, 44.37612205027013],
+           [-68.25273857374776, 44.377103621299334],
+           [-68.26475487013448, 44.37366805071124],
+           [-68.28466758986104, 44.380293613509146],
+           [-68.28535423536886, 44.37636744457],
+           [-68.29634056349386, 44.3721956016142],
+           [-68.29771385450948, 44.36728717058215],
+           [-68.30698356886495, 44.363360129587775]]],
+         [[[-68.31957967844795, 44.31995466028695],
+           [-68.33399923411201, 44.3133222734256],
+           [-68.34498556223701, 44.313567930751596],
+           [-68.34876211252998, 44.30005525077387],
+           [-68.36112173167061, 44.313076615071274],
+           [-68.3772579011042, 44.32977904064406],
+           [-68.39545400706123, 44.32879667664809],
+           [-68.39202077952217, 44.30447792483099],
+           [-68.38858755198311, 44.29587797490957],
+           [-68.39064748850654, 44.28285279559909],
+           [-68.37828786936592, 44.26982472781644],
+           [-68.36489828196358, 44.26687457558992],
+           [-68.33605917063545, 44.26736627791046],
+           [-68.34292562571358, 44.28875134785143],
+           [-68.33434255686592, 44.30005525077387],
+           [-68.32129629221748, 44.30005525077387]]]]);
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Create a geometry feature for your study area. In this example we are using Joshua Tree
 //Import in the Sentinel 5 data for aerosols
-var josh_aerosol = ee.ImageCollection('COPERNICUS/S5P/OFFL/L3_AER_AI')
+var acadia_aerosol = ee.ImageCollection('COPERNICUS/S5P/OFFL/L3_AER_AI')
  .select('absorbing_aerosol_index')
  .filterDate('2019-06-01', '2019-06-06')
- .filterBounds(Joshua_Tree);
+ .filterBounds(Acadia);
 
 // Take the mean of your study area and clip the geometry
-var josh_aerosol_clip = josh_aerosol.mean().clip(Joshua_Tree);
+var acadia_aerosol_clip = acadia_aerosol.mean().clip(Acadia);
 
 // Create parameters and color palette for your aerosol band 
 var band_viz = {
  min: -2,
- 	 max: 2,
+ max: 2,
  palette: ['black', 'blue', 'purple', 'cyan', 'green', 'yellow', 'red'] };
 
 // Create your layer for the aerosol in your geometry
-Map.addLayer(josh_aerosol_clip, band_viz, 'Joshua Tree Aerosol');
+Map.addLayer(acadia_aerosol_clip, band_viz, 'Acadia Aerosol');
 
 //You can stretch your bands by up to 2 to 3 degrees for better results
 
 //To get your mean Aerosol, reduce the region and print to your console
 
-var meanAerosol = josh_aerosol_clip.reduceRegion({
+var meanAerosol = acadia_aerosol_clip.reduceRegion({
   reducer: ee.Reducer.mean(),
-  geometry: Joshua_Tree,
+  geometry: Acadia,
   scale: 100,
   maxPixels: 1e13
 });
 
-print('Mean Aerosol Joshua Tree:', meanAerosol);
+print('Mean Aerosol Acadia:', meanAerosol);

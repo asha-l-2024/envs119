@@ -1,0 +1,31 @@
+// Create a geometry feature for your study area. In this example we are using Joshua Tree
+//Import in the Sentinel 5 data for aerosols
+var josh_aerosol = ee.ImageCollection('COPERNICUS/S5P/OFFL/L3_AER_AI')
+ .select('absorbing_aerosol_index')
+ .filterDate('2019-06-01', '2019-06-06')
+ .filterBounds(Joshua_Tree);
+
+// Take the mean of your study area and clip the geometry
+var josh_aerosol_clip = josh_aerosol.mean().clip(Joshua_Tree);
+
+// Create parameters and color palette for your aerosol band 
+var band_viz = {
+ min: -2,
+ 	 max: 2,
+ palette: ['black', 'blue', 'purple', 'cyan', 'green', 'yellow', 'red'] };
+
+// Create your layer for the aerosol in your geometry
+Map.addLayer(josh_aerosol_clip, band_viz, 'Joshua Tree Aerosol');
+
+//You can stretch your bands by up to 2 to 3 degrees for better results
+
+//To get your mean Aerosol, reduce the region and print to your console
+
+var meanAerosol = josh_aerosol_clip.reduceRegion({
+  reducer: ee.Reducer.mean(),
+  geometry: Joshua_Tree,
+  scale: 100,
+  maxPixels: 1e13
+});
+
+print('Mean Aerosol Joshua Tree:', meanAerosol);

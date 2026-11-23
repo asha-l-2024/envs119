@@ -1,8 +1,9 @@
 
+var point = ee.Geometry.Point([-121.89496, 37.33939])
 
 
 var collection2015 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-    .filterBounds(PhoenixDataCenters)
+    .filterBounds(point, 12)
     .filterDate('2015-06-01', '2015-08-31')
     .filter(ee.Filter.lt('CLOUD_COVER', 20))
     .median();

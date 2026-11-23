@@ -1,0 +1,14 @@
+
+
+
+var collection2015 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
+    .filterBounds(PhoenixDataCenters)
+    .filterDate('2015-06-01', '2015-08-31')
+    .filter(ee.Filter.lt('CLOUD_COVER', 20))
+    .median();
+
+// Calculate Celsius (Raw * Scale + Offset) - 273.15
+var lst2015 = collection2015.select('ST_B10')
+    .multiply(0.00341802)
+    .add(149.0)
+    .subtract(273.15)

@@ -23,7 +23,7 @@ Export.image.toDrive({
   image: lst,
   description: 'LST_SanJose_2019_09',
   folder: 'EarthEngine_Exports',
-  region: point,
+  region: roi.bounds(),
   scale: 30,
   crs: 'EPSG:2227',
   maxPixels: 1e9

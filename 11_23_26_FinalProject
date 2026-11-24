@@ -1,9 +1,9 @@
 
 var point = ee.Geometry.Point([-121.89496, 37.33939])
-
+var roi = point.buffer(20000)
 
 var collection = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
-    .filterBounds(point.buffer(100))
+    .filterBounds(roi)
     .filterDate('2019-09-24', '2019-09-26')
     .filter(ee.Filter.lt('CLOUD_COVER', 20))
     .median();
@@ -13,9 +13,11 @@ var lst = collection.select('ST_B10')
     .multiply(0.00341802)
     .add(149.0)
     .subtract(273.15)
+    .clip(roi)
+    
     
 
-Map.addLayer(lst, {min: 15, max: 45, palette: ['blue', 'yellow', 'red']}, 'LST (°C)');
+Map.addLayer(lst, {min: 15, max: 45, palette: ['#313695', '#74add1', '#e0f3f8', '#ffffbf', '#fdae61', '#f46d43', '#a50026']}, 'LST (°C)');
 
 Export.image.toDrive({
   image: lst,
@@ -23,6 +25,6 @@ Export.image.toDrive({
   folder: 'EarthEngine_Exports',
   region: point,
   scale: 30,
-  crs: 'EPSG:4326',
+  crs: 'EPSG:2227',
   maxPixels: 1e9
 });

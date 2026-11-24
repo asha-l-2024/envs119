@@ -16,3 +16,13 @@ var lst = collection.select('ST_B10')
     
 
 Map.addLayer(lst, {min: 15, max: 45, palette: ['blue', 'yellow', 'red']}, 'LST (°C)');
+
+Export.image.toDrive({
+  image: lst,
+  description: 'LST_SanJose_2019_09',
+  folder: 'EarthEngine_Exports',
+  region: point,
+  scale: 30,
+  crs: 'EPSG:4326',
+  maxPixels: 1e9
+});

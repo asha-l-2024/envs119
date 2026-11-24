@@ -2,14 +2,14 @@
 var point = ee.Geometry.Point([-121.89496, 37.33939])
 
 
-var collection2015 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
+var collection = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
     .filterBounds(point, 12)
-    .filterDate('2015-06-01', '2015-08-31')
+    .filterDate('09/24/2019', '09/26/2019')
     .filter(ee.Filter.lt('CLOUD_COVER', 20))
     .median();
 
 // Calculate Celsius (Raw * Scale + Offset) - 273.15
-var lst2015 = collection2015.select('ST_B10')
+var lst = collection2015.select('ST_B10')
     .multiply(0.00341802)
     .add(149.0)
     .subtract(273.15)

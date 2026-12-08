@@ -1,6 +1,6 @@
 
 var point = ee.Geometry.Point([-121.86474187208884,37.335122690329236])
-var roi = point.buffer(20500)
+var roi = point.buffer(25000)
 var collection = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
     .filterBounds(roi)
     .filterDate('2019-09-24', '2019-09-25')

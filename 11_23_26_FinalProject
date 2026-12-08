@@ -21,11 +21,13 @@ var scenes = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")
     .filterDate('2019-09-24', '2019-09-25')
     .filter(ee.Filter.lt('CLOUD_COVER', 20));
 
-print('Times (UTC):', 
-      scenes.aggregate_array('SCENE_CENTER_TIME'));
 
 print('Cloud Cover Amount:', 
       scenes.aggregate_array('CLOUD_COVER'));
+      
+      
+print('Times (UTC):', 
+      scenes.aggregate_array('SCENE_CENTER_TIME'));
 
 var utcTime = ee.Date('2019-09-24T18:46:24Z');
 
@@ -34,7 +36,7 @@ var localTime = utcTime.format(
   'America/Los_Angeles'
 );
 
-print('California local time:', localTime);
+print('Local Time in CA:', localTime);
 
 Map.addLayer(lst, {min: 15, max: 45, palette: ['#313695', '#74add1', '#e0f3f8', '#ffffbf', '#fdae61', '#f46d43', '#a50026']}, 'LST (°C)');
 
